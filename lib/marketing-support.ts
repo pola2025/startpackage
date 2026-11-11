@@ -1,4 +1,4 @@
-export const BAS_MARKETING_SUPPORT_WEEKS = 8;
+export const BAS_MARKETING_SUPPORT_WEEKS = 10;
 
 export function getMarketingSupportDurationLabel(): string {
   return `${BAS_MARKETING_SUPPORT_WEEKS}주`;

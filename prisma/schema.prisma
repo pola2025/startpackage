@@ -79,7 +79,7 @@ model User {
   slackChannelId   String? // 슬랙 채널 ID (기수명_이름_브랜드명)
   telegramChatId   String? // 텔레그램 채팅 ID
 
-  // 마케팅 지원 기간 (현재 운영 정책: 8주)
+  // 마케팅 지원 기간 (현재 운영 정책: 10주)
   marketingSupportEnabled   Boolean   @default(false) // 활성화 여부
   marketingSupportStartDate DateTime? // 시작일
   marketingSupportEndDate   DateTime? // 종료일

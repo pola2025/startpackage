@@ -477,7 +477,7 @@
         desc: "광고로 상담 신청이 들어오면 제작한 홈페이지의 관리자 대시보드 상담신청에 쌓입니다. 텔레그램 메시지로도 바로 받습니다.",
         mode: "상담신청 + 텔레그램",
         tone: "keep",
-        note: "Meta 접수 자동 전달은 8주 지원 기간에 작동합니다(11장). Meta에서 직접 보려면 잠재 고객 센터를 엽니다.",
+        note: "Meta 접수 자동 전달은 10주 지원 기간에 작동합니다(11장). Meta에서 직접 보려면 잠재 고객 센터를 엽니다.",
         links: [
           { label: "잠재 고객 센터 열기", href: "https://business.facebook.com/latest/leads_center" },
           { label: "11장 접수 알림 보기", href: "chapter-10-marketing-support.html#/6" },

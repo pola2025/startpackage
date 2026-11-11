@@ -22,7 +22,7 @@ export async function POST(request: Request) {
   try {
     const user = await loginEducationStudent(phone, accountHash, meta);
     if (user.outcome === "not_started") return NextResponse.json({ error: "교육 시작일부터 열람할 수 있습니다.", startAt: user.startAt }, { status: 403 });
-    if (user.outcome === "expired") return NextResponse.json({ error: "8주 열람기간이 종료되었습니다.", expired: true }, { status: 403 });
+    if (user.outcome === "expired") return NextResponse.json({ error: "10주 열람기간이 종료되었습니다.", expired: true }, { status: 403 });
     const session = createEducationSession({ mode: "student", userId: user.id, cohortId: user.cohortId, name: user.name, cohortName: user.cohortName, ipHash: meta.ipHash, accessEndAt: user.endAt });
     const response = NextResponse.json({ ok: true, course: "/education/course/meta-training-chapters.html" });
     response.cookies.set(EDUCATION_COOKIE, session.token, educationCookieOptions(session.expiresAt));

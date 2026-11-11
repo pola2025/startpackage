@@ -5,7 +5,7 @@ import { parsePageSize, signCursor, verifyCursor } from "../read-policy";
 type Input = Record<string, unknown>;
 type Row = Record<string, unknown>;
 const ADMIN_ROLES = new Set(["super", "designer", "operator"]);
-const EIGHT_WEEKS_MS = 56 * 24 * 60 * 60 * 1000;
+const ACCESS_PERIOD_MS = 70 * 24 * 60 * 60 * 1000; // 수업 개강일로부터 10주
 const aggregateCache = new Map<string, { expiresAt: number; value: unknown }>();
 
 function text(input: Input, key: string, max = 512): string {
@@ -54,7 +54,7 @@ function normalizePhone(raw: string): { digits: string; formatted: string } {
 }
 
 async function effectiveAccess(db: Database, userId: string, startAt: number) {
-  const baseEndAt = startAt + EIGHT_WEEKS_MS;
+  const baseEndAt = startAt + ACCESS_PERIOD_MS;
   const approved = await first<{ approvedUntil: number | null }>(db,
     'SELECT MAX("approvedUntil") AS "approvedUntil" FROM "education_extension_requests" WHERE "userId" = ? AND "status" = ? AND "approvedUntil" IS NOT NULL',
     [userId, "approved"],
