@@ -15,6 +15,7 @@ import { SupportContactPopup } from "@/components/ui/support-contact-notice";
 import { loginPathFor } from "@/lib/auth/return-path";
 import { PrintOrderGuideStrip } from "@/components/ui/print-order-guide-notice";
 import { MetaSetupStrip } from "@/components/ui/meta-setup-notice";
+import { GuideVideoDialog } from "@/components/ui/guide-video-notice";
 import type { MetaSetupStage } from "@/lib/submission/parts";
 
 export default function UserLayout({
@@ -29,6 +30,7 @@ export default function UserLayout({
   const [pendingDesignCount, setPendingDesignCount] = useState(0);
   const [showNotificationModal, setShowNotificationModal] = useState(false);
   const [showMoreMenu, setShowMoreMenu] = useState(false);
+  const [showGuideVideo, setShowGuideVideo] = useState(false);
   const [metaSetupStage, setMetaSetupStage] = useState<MetaSetupStage | null>(
     null,
   );
@@ -220,7 +222,11 @@ export default function UserLayout({
         userName={session?.user?.name || "사용자"}
         unreadCount={unreadCount}
         metaSetupStage={metaSetupStage}
+        onGuideVideoOpen={() => setShowGuideVideo(true)}
       />
+
+      {/* 더보기 메뉴에서 여는 시작 안내 영상 */}
+      <GuideVideoDialog open={showGuideVideo} onOpenChange={setShowGuideVideo} />
     </div>
   );
 }

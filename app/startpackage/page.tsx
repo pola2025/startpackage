@@ -343,7 +343,7 @@ export default function StartPackagePage() {
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 md:w-5 md:h-5 text-green-500 flex-shrink-0 mt-0.5" />
                     <span className="whitespace-nowrap">
-                      로고 없이도 인쇄물/홈페이지 제작 가능
+                      로고 확정 후 인쇄물/홈페이지 제작 시작
                     </span>
                   </li>
                 </ul>

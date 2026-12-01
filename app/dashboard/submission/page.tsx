@@ -1108,7 +1108,7 @@ export default function SubmissionPage() {
                     <span className="text-gray-900">
                       2회 초과 추가 수정 시{" "}
                       <span className="font-bold text-red-600">
-                        건당 22,000원
+                        건당 11,000원
                       </span>{" "}
                       (VAT 포함) 결제 후 진행
                     </span>

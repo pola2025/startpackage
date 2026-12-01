@@ -20,6 +20,7 @@ import {
   Copy,
   Check,
 } from "lucide-react";
+import { runAfterGuideVideoAutoOpen } from "@/lib/guide-video";
 
 interface SystemAlert {
   id: string;
@@ -56,7 +57,7 @@ export function SystemAlertModal({
       if (data.success && data.alerts.length > 0) {
         setCurrentAlert(data.alerts[0]);
         setRemainingCount(data.alerts.length - 1);
-        setIsOpen(true);
+        runAfterGuideVideoAutoOpen(() => setIsOpen(true));
       }
     } catch (error) {
       console.error("알림 조회 실패:", error);

@@ -30,6 +30,10 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { SupportContactCard } from "@/components/ui/support-contact-notice";
 import { PrintOrderGuideBanner } from "@/components/ui/print-order-guide-notice";
+import {
+  GuideVideoBanner,
+  GuideVideoDialog,
+} from "@/components/ui/guide-video-notice";
 import { MetaSetupBanner } from "@/components/ui/meta-setup-notice";
 import type { MetaSetupStage } from "@/lib/submission/parts";
 
@@ -63,6 +67,8 @@ export function Sidebar({
   const pathname = usePathname();
   const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  // 서랍 메뉴를 닫거나 메뉴가 다시 그려져도 영상이 닫히지 않게 사이드바가 들고 있다
+  const [guideVideoOpen, setGuideVideoOpen] = useState(false);
 
   // 제작진행 그룹의 하위 경로에 있으면 자동으로 열림
   const isInProductionGroup = [
@@ -312,8 +318,14 @@ export function Sidebar({
         )}
       </nav>
 
-      {/* Meta 설정요청 · 인쇄물 발주 안내 - 문의처 위에 고정 */}
+      {/* Meta 설정요청 · 시작 안내 영상 · 인쇄물 발주 안내 - 문의처 위에 고정 */}
       <MetaSetupBanner stage={metaSetupStage} onClick={closeMobile} />
+      <GuideVideoBanner
+        onOpen={() => {
+          closeMobile?.();
+          setGuideVideoOpen(true);
+        }}
+      />
       <PrintOrderGuideBanner onClick={closeMobile} />
 
       {/* PC 고정 문의처 */}
@@ -386,6 +398,9 @@ export function Sidebar({
           </aside>
         </>
       )}
+
+      {/* 시작 안내 영상 */}
+      <GuideVideoDialog open={guideVideoOpen} onOpenChange={setGuideVideoOpen} />
     </>
   );
 }

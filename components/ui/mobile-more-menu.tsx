@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Sheet,
   SheetContent,
@@ -29,6 +29,7 @@ import {
   Paperclip,
   FileText,
   Smartphone,
+  PlayCircle,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PRINT_ORDER_GUIDE_HREF } from "@/components/ui/print-order-guide-notice";
@@ -40,6 +41,7 @@ interface MobileMoreMenuProps {
   userName: string;
   unreadCount: number;
   metaSetupStage?: MetaSetupStage | null;
+  onGuideVideoOpen?: () => void;
 }
 
 export function MobileMoreMenu({
@@ -48,10 +50,13 @@ export function MobileMoreMenu({
   userName,
   unreadCount,
   metaSetupStage = null,
+  onGuideVideoOpen,
 }: MobileMoreMenuProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [guideOpen, setGuideOpen] = useState(false);
+  // 메뉴가 다 닫힌 뒤에 영상을 연다 (대화상자 위 대화상자는 클릭이 막힐 수 있다)
+  const openGuideVideoAfterClose = useRef(false);
 
   const handleLogout = async () => {
     await signOut({ redirect: false });
@@ -154,6 +159,11 @@ export function MobileMoreMenu({
       <SheetContent
         side="bottom"
         className="rounded-t-2xl max-h-[80vh] pb-safe"
+        onCloseAutoFocus={() => {
+          if (!openGuideVideoAfterClose.current) return;
+          openGuideVideoAfterClose.current = false;
+          onGuideVideoOpen?.();
+        }}
       >
         {/* 드래그 핸들 */}
         <div className="flex justify-center pb-2">
@@ -197,6 +207,18 @@ export function MobileMoreMenu({
               {productionItems.map(renderLink)}
             </div>
           )}
+
+          <button
+            type="button"
+            onClick={() => {
+              openGuideVideoAfterClose.current = true;
+              close();
+            }}
+            className="flex w-full items-center gap-3 px-4 py-3 rounded-xl text-left transition-colors touch-target text-gray-700 hover:bg-gray-100"
+          >
+            <PlayCircle className="w-5 h-5" />
+            <span className="flex-1 font-medium">시작 안내 영상</span>
+          </button>
 
           {renderLink({
             href: PRINT_ORDER_GUIDE_HREF,

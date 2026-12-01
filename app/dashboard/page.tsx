@@ -16,6 +16,9 @@ import ProjectProgress from "@/components/dashboard/project-progress";
 import DashboardAlertsClient from "./_components/dashboard-alerts-client";
 import PrintDeliverableCards from "./_components/print-deliverable-cards";
 import CurrentStageCards from "./_components/current-stage-cards";
+import SubmissionDeadlineLine from "./_components/submission-deadline-line";
+import { GuideVideoAutoOpen } from "@/components/ui/guide-video-notice";
+import { isGuideVideoAutoOpenCohort } from "@/lib/guide-video";
 import {
   isExistingLogo,
   isLogoConfirmed,
@@ -479,20 +482,6 @@ export default async function UserDashboard() {
     completed: notifications.filter((n) => n.type === "success").length,
   };
 
-  // 자료 제출 마감 = 교육시작일 + 4주 (28일). 모든 기수 공통 정책.
-  // 마감 후에는 추가 입력/진행 불가 → 관리자 별도 문의로 유도
-  let submissionDeadline: Date | null = null;
-  let submissionDaysRemaining: number | null = null;
-  let submissionExpired = false;
-  if (user.cohort?.교육시작일) {
-    submissionDeadline = new Date(user.cohort.교육시작일);
-    submissionDeadline.setDate(submissionDeadline.getDate() + 28);
-    submissionDaysRemaining = Math.ceil(
-      (submissionDeadline.getTime() - Date.now()) / (1000 * 60 * 60 * 24),
-    );
-    submissionExpired = submissionDaysRemaining <= 0;
-  }
-
   // 내 진행 단계 카드 (로고 · Meta 설정)
   const stageSubmission = user.submission as Record<string, unknown> | null;
   const logoWorkflow = user.workflows.find((w) => w.type === "로고");
@@ -512,6 +501,11 @@ export default async function UserDashboard() {
 
   return (
     <div className="space-y-6">
+      {/* 시작 안내 영상: 29기(2026-11-25 개강)부터 첫 진입 때 한 번 */}
+      <GuideVideoAutoOpen
+        eligible={isGuideVideoAutoOpenCohort(user.cohort?.교육시작일)}
+      />
+
       {/* 진행 현황과 기존 제출·지원 마감 안내 */}
       <div className="flex items-start justify-between gap-3 px-4 py-3 bg-white border border-gray-200 rounded-lg">
         <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0">
@@ -525,34 +519,8 @@ export default async function UserDashboard() {
             <p className="mt-1 text-sm text-slate-600">
               지금 필요한 일과 품목별 제작 상황을 확인하세요.
             </p>
-            {submissionDeadline && (
-              <p
-                className={`text-[11px] mt-0.5 font-medium ${
-                  submissionExpired
-                    ? "text-amber-700"
-                    : submissionDaysRemaining !== null &&
-                        submissionDaysRemaining <= 7
-                      ? "text-amber-700"
-                      : "text-gray-500"
-                }`}
-              >
-                {submissionExpired ? (
-                  <>
-                    자료 제출 기간 종료 — 추가 진행은{" "}
-                    <a
-                      href="/dashboard/communication"
-                      className="underline font-semibold"
-                    >
-                      관리자 문의
-                    </a>
-                  </>
-                ) : (
-                  <>
-                    자료 제출 마감 D-{submissionDaysRemaining} (교육시작 + 4주)
-                  </>
-                )}
-              </p>
-            )}
+            {/* 자료 제출 마감: 기수에 저장된 자료제출마감일 기준 (없으면 숨김) */}
+            <SubmissionDeadlineLine deadline={user.cohort?.자료제출마감일} />
           </div>
           {user.cohort && (
             <span className="text-xs text-gray-500 font-medium">

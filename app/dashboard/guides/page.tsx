@@ -577,11 +577,11 @@ function GuidesContent() {
                     </span>
                     <div className="flex-1">
                       <p className="text-sm md:text-base font-semibold text-gray-900">
-                        시안 수정은 총 <span className="text-red-600">2회</span>
+                        무료 시안 수정은 총 <span className="text-red-600">2회</span>
                         까지만 제공됩니다
                       </p>
                       <p className="text-[11px] md:text-xs text-gray-600 mt-0.5">
-                        2차 수정안 수신 후 확정 처리되며, 이후 변경은 불가합니다
+                        2차 수정안을 받은 뒤 확정하거나 유료로 추가 수정을 요청할 수 있습니다
                       </p>
                     </div>
                   </div>
@@ -592,12 +592,12 @@ function GuidesContent() {
                     </span>
                     <div className="flex-1">
                       <p className="text-sm md:text-base font-semibold text-gray-900">
-                        2회 수정 이후 추가 수정 시{" "}
-                        <span className="text-red-600">건당 22,000원</span> (VAT
+                        무료 수정 2회 이후에는 추가 수정{" "}
+                        <span className="text-red-600">건당 11,000원</span> (VAT
                         포함)
                       </p>
                       <p className="text-[11px] md:text-xs text-gray-600 mt-0.5">
-                        추가 수정 요청 시 별도 결제 후 진행됩니다
+                        3번째 수정부터 수정할 때마다 별도 결제 후 진행됩니다
                       </p>
                     </div>
                   </div>
@@ -789,13 +789,6 @@ function GuidesContent() {
                     </div>
                   </div>
                 </div>
-              </div>
-
-              {/* 로고 없이 진행 안내 */}
-              <div className="bg-white border border-gray-200 rounded-lg p-3 md:p-4">
-                <p className="text-xs md:text-sm text-gray-700">
-                  ℹ️ 로고 없이도 인쇄물 및 홈페이지 제작은 정상 진행됩니다.
-                </p>
               </div>
 
               {/* 추천 사이트 */}

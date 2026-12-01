@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { FileText, Clock } from "lucide-react";
+import { runAfterGuideVideoAutoOpen } from "@/lib/guide-video";
 
 interface PendingWorkflow {
   id: string;
@@ -62,7 +63,7 @@ export function DesignConfirmationModal({
       if (data.success && data.workflows.length > 0) {
         setCurrentWorkflow(data.workflows[0]); // 첫 번째 시안
         setRemainingCount(data.workflows.length - 1); // 나머지 개수
-        setIsOpen(true);
+        runAfterGuideVideoAutoOpen(() => setIsOpen(true));
       }
     } catch (error) {
       console.error("시안 조회 실패:", error);
