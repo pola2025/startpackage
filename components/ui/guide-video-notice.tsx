@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronRight, PlayCircle } from "lucide-react";
+import { ChevronRight, Maximize2, PlayCircle } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -49,6 +49,20 @@ export function GuideVideoDialog({
     video.play()?.catch(() => {});
   };
 
+  // 작은 화면에서는 목업 글자가 잘 안 보여서 전체 화면 보기를 권한다. iOS Safari는 webkitEnterFullscreen만 된다.
+  const enlarge = () => {
+    const video = videoRef.current as
+      | (HTMLVideoElement & { webkitEnterFullscreen?: () => void })
+      | null;
+    if (!video) return;
+    video.play()?.catch(() => {});
+    if (video.requestFullscreen) {
+      video.requestFullscreen().catch(() => video.webkitEnterFullscreen?.());
+    } else {
+      video.webkitEnterFullscreen?.();
+    }
+  };
+
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="flex max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-5xl flex-col gap-0 overflow-hidden rounded-xl bg-white p-0 sm:rounded-xl">
@@ -60,6 +74,20 @@ export function GuideVideoDialog({
             {GUIDE_VIDEO.durationLabel} · 구간을 누르면 그 장면부터 재생됩니다
           </DialogDescription>
         </DialogHeader>
+
+        <div className="flex items-center gap-2 border-b border-amber-200 bg-amber-50 px-5 py-2 text-xs text-amber-900">
+          <Maximize2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="min-w-0">
+            작게 보면 화면 글자가 잘 보이지 않습니다. 전체 화면으로 크게 보세요.
+          </span>
+          <button
+            type="button"
+            onClick={enlarge}
+            className="ml-auto shrink-0 rounded-md bg-navy-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-navy-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+          >
+            크게 보기
+          </button>
+        </div>
 
         <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
           <div className="flex shrink-0 items-center bg-black lg:flex-1">
