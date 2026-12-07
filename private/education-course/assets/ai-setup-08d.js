@@ -174,7 +174,7 @@ window.AI_SETUP_PARTS.D = (h) => {
   return [
     {
       cover: 1,
-      ey: "CHAPTER 08D · AGENT KIT",
+      ey: "CHAPTER 11 · AGENT KIT",
       title: "에이전트 키트<br><em>연결하기</em>",
       desc: "에이전트 키트를 Codex에게 전달하고 사람이 직접 눌러야 하는 승인과 로그인만 차례로 따라 합니다. 나머지 설치와 점검은 Codex가 맡습니다.",
       route: [
@@ -204,8 +204,8 @@ window.AI_SETUP_PARTS.D = (h) => {
           "에이전트 키트 · 비즈액터스쿨",
           `<span class="d-cwsfav"></span>`,
           `polaai.co.kr<span class="path">/education/course</span>`,
-          `<div class="d-kitpage"><small>CHAPTER 08D</small><h2>에이전트 키트</h2><p>Codex에게 전달할 파일입니다.</p><span class="d-kitbtn">에이전트 키트 내려받기 (zip)</span></div>`,
-          `<div class="dl-bubble"><h6>최근 다운로드 기록</h6>${tg(`<span>${zipIco}</span><span><b>bas_mkt-agent-kit.zip</b><span>117.9 KB · 완료</span></span><span style="color:#5f6368">📁</span>`, n, "bas_mkt-agent-kit.zip 파일", "dl-item", "div")}<div class="all">전체 다운로드 기록</div></div>`,
+          `<div class="d-kitpage"><small>CHAPTER 11</small><h2>에이전트 키트</h2><p>Codex에게 전달할 파일입니다.</p><span class="d-kitbtn">에이전트 키트 내려받기 (zip)</span></div>`,
+          `<div class="dl-bubble"><h6>최근 다운로드 기록</h6>${tg(`<span>${zipIco}</span><span><b>bas_mkt-agent-kit.zip</b><span>118.0 KB · 완료</span></span><span style="color:#5f6368">📁</span>`, n, "bas_mkt-agent-kit.zip 파일", "dl-item", "div")}<div class="all">전체 다운로드 기록</div></div>`,
         ),
     },
     {
@@ -377,15 +377,15 @@ window.AI_SETUP_PARTS.D = (h) => {
     },
     {
       final: 1,
-      ey: "CHAPTER 08D COMPLETE",
+      ey: "CHAPTER 11 COMPLETE",
       title: "에이전트 키트<br><em>연결 완료</em>",
-      desc: "키트 전달, 관리자 승인, ChatGPT 앱 설정, 네이버 첫 로그인까지 마쳤습니다. 08E에서는 네이버 블로그 기본 설정을 진행합니다.",
+      desc: "키트 전달, 관리자 승인, ChatGPT 앱 설정, 네이버 첫 로그인까지 마쳤습니다. 12장에서는 네이버 블로그 기본 설정을 진행합니다.",
       route: [
         "키트 전달",
         "관리자 승인",
         "ChatGPT 앱 설정",
         "네이버 로그인",
-        "08E 이어서",
+        "12장 이어서",
       ],
     },
   ];

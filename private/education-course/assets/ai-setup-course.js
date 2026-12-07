@@ -228,7 +228,7 @@
   };
   const footerTyping = (model) => [
     "",
-    `  [[dim|${model || "GPT-6.1-Sol low"} · 100% context left]]`,
+    `  [[dim|${model || "GPT-6.2-Sol low"} · 100% context left]]`,
     "  [[dim|tab to queue message]]",
   ];
   const DIR = "C:\\bas_mkt";
@@ -237,7 +237,7 @@
     'powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"';
   const head = () => [
     "",
-    `  [[bl|>_ ]][[b|OpenAI Codex]][[dim| (v0.163.0)]]`,
+    `  [[bl|>_ ]][[b|OpenAI Codex]][[dim| (v0.174.0)]]`,
     `     [[dim|${DIR}]]`,
     "",
   ];
@@ -247,7 +247,7 @@
     }));
   const footer = (model) => [
     "",
-    `  [[dim|${model || "GPT-6.1-Sol low"} · 100% context left]]`,
+    `  [[dim|${model || "GPT-6.2-Sol low"} · 100% context left]]`,
     "  [[dim|? for shortcuts]]",
   ];
   const inputLine = (text) =>
@@ -305,7 +305,7 @@
   SC.A = [
     {
       cover: 1,
-      ey: "CHAPTER 08A · AI AUTOMATION",
+      ey: "CHAPTER 08 · AI AUTOMATION",
       title: "AI 자동화 설정<br><em>VS Code 준비</em>",
       desc: "AI 에이전트가 일할 작업 공간을 만듭니다. VS Code를 설치하고 bas_mkt 업무 폴더를 연결하는 데까지 실제 화면 순서대로 따라합니다.",
       route: [
@@ -319,8 +319,8 @@
       concept: 1,
       ey: "BEFORE YOU START",
       title: "시작 전에<br><em>준비할 것</em>",
-      desc: "08장 AI 자동화 전체(블로그, Meta SNS, Meta 광고)에는 노트북과 ChatGPT Plus 이상 구독이 필요합니다. 08A·08B·08C를 순서대로 따라하면 Codex를 켜고 모델과 권한까지 설정한 상태가 됩니다.",
-      html: `<div class="cards two"><div class="card"><small>LAPTOP</small><strong>노트북 (Windows 10 · 11)</strong><p>자동화는 이 노트북이 켜져 있을 때 실행됩니다. 휴대폰으로는 설정할 수 없습니다.</p></div><div class="card"><small>GOOGLE</small><strong>Google 계정</strong><p>VS Code 첫 화면에서 구글로 로그인할 때 사용합니다.</p></div><div class="card on"><small>CHATGPT</small><strong>ChatGPT Plus 이상 구독</strong><p>Codex는 ChatGPT 계정으로 로그인합니다. Plus 이상 구독이 있어야 자동화를 진행할 수 있습니다.</p></div><div class="card"><small>ORDER</small><strong>08A → 08B → 08C</strong><p>VS Code 준비 → Codex 설치·설정 → 세션과 사용 한도 순서입니다.</p></div></div>`,
+      desc: "08~15장 AI 자동화 전체(블로그, Meta SNS, Meta 광고)에는 노트북과 ChatGPT Plus 이상 구독이 필요합니다. 08장·09장·10장을 순서대로 따라하면 Codex를 켜고 모델과 권한까지 설정한 상태가 됩니다.",
+      html: `<div class="cards two"><div class="card"><small>LAPTOP</small><strong>노트북 (Windows 10 · 11)</strong><p>자동화는 이 노트북이 켜져 있을 때 실행됩니다. 휴대폰으로는 설정할 수 없습니다.</p></div><div class="card"><small>GOOGLE</small><strong>Google 계정</strong><p>VS Code 첫 화면에서 구글로 로그인할 때 사용합니다.</p></div><div class="card on"><small>CHATGPT</small><strong>ChatGPT Plus 이상 구독</strong><p>Codex는 ChatGPT 계정으로 로그인합니다. Plus 이상 구독이 있어야 자동화를 진행할 수 있습니다.</p></div><div class="card"><small>ORDER</small><strong>08장 → 09장 → 10장</strong><p>VS Code 준비 → Codex 설치·설정 → 세션과 사용 한도 순서입니다.</p></div></div>`,
     },
     {
       ey: "STEP 01",
@@ -598,7 +598,7 @@
     {
       ey: "STEP 20",
       title: "bas_mkt<br><em>연결 완료</em>",
-      desc: "위쪽 가운데 칸에 Untitled (Workspace)가 표시되면 앞에서 만든 bas_mkt 폴더가 VS Code에 연결된 것입니다. 화면 구성은 바뀌지 않으므로 08B에서는 터미널만 열면 됩니다.",
+      desc: "위쪽 가운데 칸에 Untitled (Workspace)가 표시되면 앞에서 만든 bas_mkt 폴더가 VS Code에 연결된 것입니다. 화면 구성은 바뀌지 않으므로 09장에서는 터미널만 열면 됩니다.",
       mode: "Untitled (Workspace) 확인",
       tone: "keep",
       note: "Untitled는 작업 영역 설정 파일을 따로 저장하지 않았다는 표시입니다. 연결된 폴더는 bas_mkt입니다. 터미널을 열면 첫 줄에 PS C:\\bas_mkt&gt;가 보입니다.",
@@ -614,15 +614,15 @@
     },
     {
       final: 1,
-      ey: "CHAPTER 08A COMPLETE",
+      ey: "CHAPTER 08 COMPLETE",
       title: "작업 공간<br><em>준비 완료</em>",
-      desc: "VS Code에 bas_mkt 폴더가 연결된 상태로 08B를 시작합니다. 08B에서는 터미널을 열고 Codex를 설치합니다.",
+      desc: "VS Code에 bas_mkt 폴더가 연결된 상태로 09장을 시작합니다. 09장에서는 터미널을 열고 Codex를 설치합니다.",
       route: [
         "VS Code 설치",
         "bas_mkt 폴더",
         "구글 로그인",
         "폴더 추가 · 신뢰",
-        "08B 이어서",
+        "09장 이어서",
       ],
     },
   ];
@@ -644,7 +644,7 @@
   SC.B = [
     {
       cover: 1,
-      ey: "CHAPTER 08B · CODEX SETUP",
+      ey: "CHAPTER 09 · CODEX SETUP",
       title: "Codex 설치와<br><em>첫 설정</em>",
       desc: "VS Code 터미널에서 Codex를 설치하고 ChatGPT 계정으로 로그인합니다. 모델과 추론 단계, 사용 권한까지 정합니다.",
       route: [
@@ -685,7 +685,7 @@
       desc: "아래쪽에 터미널이 열렸습니다. 오른쪽 Chat 창은 ✕로 닫고, 터미널 오른쪽 위의 ⛶ 버튼을 눌러 터미널을 크게 키웁니다.",
       mode: "Chat ✕ · 터미널 ⛶",
       tone: "set",
-      note: "터미널 첫 줄에 <b>PS C:\\bas_mkt&gt;</b>가 보여야 합니다. 다른 경로가 보이면 08A의 Add Folder to Workspace를 다시 합니다. 회색 글씨 안내가 함께 보이면 무시합니다.",
+      note: "터미널 첫 줄에 <b>PS C:\\bas_mkt&gt;</b>가 보여야 합니다. 다른 경로가 보이면 08장의 Add Folder to Workspace를 다시 합니다. 회색 글씨 안내가 함께 보이면 무시합니다.",
       screen: (n) =>
         vsc({
           cc: "Untitled (Workspace)",
@@ -941,7 +941,7 @@
       screen: (n) =>
         termBase([
           "",
-          `  [[bl|>_ ]][[b|OpenAI Codex]][[dim| (v0.163.0)]]`,
+          `  [[bl|>_ ]][[b|OpenAI Codex]][[dim| (v0.174.0)]]`,
           tline(`     [[dim|${DIR}]]`, n, "작업 폴더 C:\\bas_mkt"),
           "",
           ...logo(),
@@ -974,29 +974,30 @@
     },
     {
       ey: "STEP 16",
-      title: "모델은<br><em>GPT-6.1-Sol</em>",
-      desc: "모델 목록에서 GPT-6.1-Sol을 고르고 Enter를 누릅니다. 일반 모델 중 가장 높은 모델입니다.",
-      mode: "GPT-6.1-Sol → Enter",
+      title: "모델은<br><em>GPT-6.2-Sol</em>",
+      desc: "모델 목록에서 GPT-6.2-Sol을 고르고 Enter를 누릅니다. 코딩과 일상 업무에 쓰는 최신 기본 모델입니다.",
+      mode: "GPT-6.2-Sol → Enter",
       tone: "set",
-      note: "<b>GPT-6-Astra 같은 최상위 모델은 고르지 않습니다.</b> 사용 한도가 훨씬 빨리 줄어듭니다. 교육 시점에 따라 모델 이름은 바뀔 수 있으니, 설명이 “Latest workhorse model”인 일반 모델을 고릅니다.",
+      note: "<b>2번 GPT-6.2-Astra 같은 최상위 모델은 고르지 않습니다.</b> 사용 한도가 훨씬 빨리 줄어듭니다. 교육 시점에 따라 모델 이름은 바뀔 수 있습니다. 목록 맨 위에 있고 설명이 “Fast, go-to model for coding and everyday work.”인 Sol 모델을 고릅니다.",
       screen: (n) =>
         termBase([
           ...head(),
           "  [[b|Select Model and Effort]]",
           "",
           tline(
-            "› 1. GPT-6.1-Sol (current)",
+            "› 1. GPT-6.2-Sol (current)",
             n,
-            "1. GPT-6.1-Sol",
+            "1. GPT-6.2-Sol",
             "sel",
-            "  Latest workhorse model for coding and everyday work.",
+            "  Fast, go-to model for coding and everyday work.",
           ),
-          "  2. GPT-6-Astra            [[dim|Frontier intelligence for the most demanding work.]]",
-          "  3. GPT-6-Sol              [[dim|Previous generation workhorse model.]]",
-          "  4. GPT-6-Luna             [[dim|Fast and affordable model for easier tasks.]]",
-          "  5. GPT-5.6-Sol            [[dim|Older generation workhorse model.]]",
-          "  6. GPT-5.6-Terra          [[dim|Older balanced model for straightforward work.]]",
-          "  7. GPT-5.6-Luna           [[dim|Older fast and efficient model.]]",
+          "  2. GPT-6.2-Astra          [[dim|Our most capable model for complex coding and professional work.]]",
+          "  3. GPT-6.1 Terra          [[dim|Efficient model that excels at visual understanding and computer use.]]",
+          "  4. GPT-6.1-Sol            [[dim|Previous generation model for coding and everyday work.]]",
+          "  5. GPT-6-Astra            [[dim|Previous generation model for complex coding and professional work.]]",
+          "  6. GPT-6-Sol              [[dim|Legacy model for coding and everyday work.]]",
+          "  7. GPT-6-Luna             [[dim|Fast and affordable model for easier tasks.]]",
+          "  8. GPT-5.6-Luna           [[dim|Legacy fast model for simpler tasks.]]",
           "",
           "  [[b|enter]] [[dim|select ·]] [[b|esc]] [[dim|back]]",
         ]),
@@ -1011,7 +1012,7 @@
       screen: (n) =>
         termBase([
           ...head(),
-          "  [[b|Select Reasoning Level for GPT-6.1-Sol]]",
+          "  [[b|Select Reasoning Level for GPT-6.2-Sol]]",
           "",
           "  1. Low (default)         [[dim|Fast responses with lighter reasoning]]",
           "  2. Medium                [[dim|Balances speed and reasoning depth for everyday tasks]]",
@@ -1031,21 +1032,21 @@
     {
       ey: "STEP 18",
       title: "모델 변경<br><em>확인</em>",
-      desc: "Model changed to gpt-6.1-sol xhigh가 보이면 모델과 추론 설정이 끝난 것입니다. 아래쪽 상태 줄에도 GPT-6.1-Sol xhigh가 표시됩니다.",
-      mode: "GPT-6.1-Sol xhigh 확인",
+      desc: "Model changed to gpt-6.2-sol xhigh가 보이면 모델과 추론 설정이 끝난 것입니다. 아래쪽 상태 줄에도 GPT-6.2-Sol xhigh가 표시됩니다.",
+      mode: "GPT-6.2-Sol xhigh 확인",
       tone: "keep",
       screen: (n) =>
         termBase([
           ...head(),
           tline(
-            "[[dim|•]] Model changed to gpt-6.1-sol xhigh",
+            "[[dim|•]] Model changed to gpt-6.2-sol xhigh",
             n,
-            "Model changed to gpt-6.1-sol xhigh",
+            "Model changed to gpt-6.2-sol xhigh",
           ),
           "",
           "",
           inputLine(),
-          ...footer("GPT-6.1-Sol xhigh"),
+          ...footer("GPT-6.2-Sol xhigh"),
         ]),
     },
     {
@@ -1058,7 +1059,7 @@
       screen: (n) =>
         termBase([
           ...head(),
-          "[[dim|•]] Model changed to gpt-6.1-sol xhigh",
+          "[[dim|•]] Model changed to gpt-6.2-sol xhigh",
           "",
           tline(
             "[[b|›]] /permissions",
@@ -1069,7 +1070,7 @@
           ),
           "",
           inputLine("/permissions"),
-          ...footerTyping("GPT-6.1-Sol xhigh"),
+          ...footerTyping("GPT-6.2-Sol xhigh"),
         ]),
     },
     {
@@ -1143,13 +1144,13 @@
           "",
           "/status",
           "",
-          "  [[bl|>_ ]][[b|OpenAI Codex]][[dim| (v0.163.0)]]",
+          "  [[bl|>_ ]][[b|OpenAI Codex]][[dim| (v0.174.0)]]",
           "",
           "  [[dim|Visit https://chatgpt.com/settings/usage for up-to-date]]",
           "  [[dim|information on rate limits and credits]]",
           "",
           tline(
-            "  Model:               GPT-6.1-Sol (reasoning xhigh, summaries auto)",
+            "  Model:               GPT-6.2-Sol (reasoning xhigh, summaries auto)",
             n,
             "Model · Permissions 줄 확인",
           ),
@@ -1164,20 +1165,20 @@
           "  Weekly limit:        [██████████████████████] 100% left",
           "",
           inputLine(),
-          ...footer("GPT-6.1-Sol xhigh"),
+          ...footer("GPT-6.2-Sol xhigh"),
         ]),
     },
     {
       final: 1,
-      ey: "CHAPTER 08B COMPLETE",
+      ey: "CHAPTER 09 COMPLETE",
       title: "Codex<br><em>사용 준비 완료</em>",
-      desc: "모델 GPT-6.1-Sol, 추론 Extra high, 권한 Full Access로 Codex가 켜졌습니다. 08C에서는 세션과 사용 한도를 설명합니다.",
+      desc: "모델 GPT-6.2-Sol, 추론 Extra high, 권한 Full Access로 Codex가 켜졌습니다. 10장에서는 세션과 사용 한도를 설명합니다.",
       route: [
         "Codex 설치",
         "ChatGPT 로그인",
-        "GPT-6.1-Sol · Extra high",
+        "GPT-6.2-Sol · Extra high",
         "Full Access",
-        "08C 이어서",
+        "10장 이어서",
       ],
     },
   ];
@@ -1186,7 +1187,7 @@
   SC.C = [
     {
       cover: 1,
-      ey: "CHAPTER 08C · SESSION & LIMITS",
+      ey: "CHAPTER 10 · SESSION & LIMITS",
       title: "세션과<br><em>사용 한도</em>",
       desc: "Codex와 오래 일하려면 세션, 컨텍스트, 사용 한도를 알아야 합니다. 노트에 비유해 쉽게 정리합니다.",
       route: ["세션", "컨텍스트", "핸드오프", "사용 한도", "오류 번호"],
@@ -1214,7 +1215,7 @@
           inputLine(),
           "",
           tline(
-            "  [[dim|GPT-6.1-Sol xhigh · ]][[y|18% context left]]",
+            "  [[dim|GPT-6.2-Sol xhigh · ]][[y|18% context left]]",
             n,
             "18% context left · 노트가 거의 다 참",
           ),
@@ -1253,7 +1254,7 @@
           ),
           "  [[typed|완료한 일, 남은 일, 다음에 바로 할 일을 나눠서 적어 줘.]]{CUR}",
           "",
-          "  [[dim|GPT-6.1-Sol xhigh · ]][[y|15% context left]]",
+          "  [[dim|GPT-6.2-Sol xhigh · ]][[y|15% context left]]",
           "  [[dim|? for shortcuts]]",
         ]),
     },
@@ -1279,7 +1280,7 @@
           "",
           inputLine("/clear"),
           "",
-          "  [[dim|GPT-6.1-Sol xhigh · ]][[y|14% context left]]",
+          "  [[dim|GPT-6.2-Sol xhigh · ]][[y|14% context left]]",
           "  [[dim|tab to queue message]]",
         ]),
     },
@@ -1307,7 +1308,7 @@
             "이어서 진행 요청",
           ),
           "",
-          "  [[dim|GPT-6.1-Sol xhigh · 100% context left]]",
+          "  [[dim|GPT-6.2-Sol xhigh · 100% context left]]",
           "  [[dim|? for shortcuts]]",
         ]),
     },
@@ -1350,12 +1351,12 @@
         termBase([
           "/status",
           "",
-          "  [[bl|>_ ]][[b|OpenAI Codex]][[dim| (v0.163.0)]]",
+          "  [[bl|>_ ]][[b|OpenAI Codex]][[dim| (v0.174.0)]]",
           "",
           "  [[dim|Visit https://chatgpt.com/settings/usage for up-to-date]]",
           "  [[dim|information on rate limits and credits]]",
           "",
-          "  Model:               GPT-6.1-Sol (reasoning xhigh, summaries auto)",
+          "  Model:               GPT-6.2-Sol (reasoning xhigh, summaries auto)",
           `  Directory:           ${DIR}`,
           "  Permissions:         Full Access",
           "  Account:             example@gmail.com (Plus)",
@@ -1370,7 +1371,7 @@
           "",
           inputLine(),
           "",
-          "  [[dim|GPT-6.1-Sol xhigh · 62% context left]]",
+          "  [[dim|GPT-6.2-Sol xhigh · 62% context left]]",
         ]),
     },
     {
@@ -1399,15 +1400,15 @@
           "",
           "",
           inputLine(),
-          ...footer("GPT-6.1-Sol xhigh"),
+          ...footer("GPT-6.2-Sol xhigh"),
         ]),
     },
     {
       final: 1,
-      ey: "CHAPTER 08C COMPLETE",
+      ey: "CHAPTER 10 COMPLETE",
       title: "세션 관리<br><em>준비 완료</em>",
-      desc: "VS Code 작업 폴더, Codex 설치와 설정, 세션과 한도 관리까지 마쳤습니다. 08D에서는 에이전트 키트를 Codex에게 전달하고 네이버 첫 로그인까지 진행합니다.",
-      route: ["VS Code", "Codex", "세션 · 핸드오프", "사용 한도", "08D 이어서"],
+      desc: "VS Code 작업 폴더, Codex 설치와 설정, 세션과 한도 관리까지 마쳤습니다. 11장에서는 에이전트 키트를 Codex에게 전달하고 네이버 첫 로그인까지 진행합니다.",
+      route: ["VS Code", "Codex", "세션 · 핸드오프", "사용 한도", "11장 이어서"],
     },
   ];
 
@@ -1497,37 +1498,37 @@
     A: {
       prev: "chapter-07b-ad-form.html#/999",
       next: "chapter-08b-ai-codex.html#/1",
-      nextLabel: "08B 이어서",
+      nextLabel: "09장 이어서",
     },
     B: {
       prev: "chapter-08-ai-vscode.html#/999",
       next: "chapter-08c-ai-session.html#/1",
-      nextLabel: "08C 이어서",
+      nextLabel: "10장 이어서",
     },
     C: {
       prev: "chapter-08b-ai-codex.html#/999",
       next: "chapter-08d-ai-kit.html#/1",
-      nextLabel: "08D 이어서",
+      nextLabel: "11장 이어서",
     },
     D: {
       prev: "chapter-08c-ai-session.html#/999",
       next: "chapter-08e-blog-setup.html#/1",
-      nextLabel: "08E 이어서",
+      nextLabel: "12장 이어서",
     },
     E: {
       prev: "chapter-08d-ai-kit.html#/999",
       next: "chapter-08f-blog-write.html#/1",
-      nextLabel: "08F 이어서",
+      nextLabel: "13장 이어서",
     },
     F: {
       prev: "chapter-08e-blog-setup.html#/999",
       next: "chapter-08g-sns.html#/1",
-      nextLabel: "08G 이어서",
+      nextLabel: "14장 이어서",
     },
     G: {
       prev: "chapter-08f-blog-write.html#/999",
       next: "chapter-08h-ads.html#/1",
-      nextLabel: "08H 이어서",
+      nextLabel: "15장 이어서",
     },
     H: {
       prev: "chapter-08g-sns.html#/999",

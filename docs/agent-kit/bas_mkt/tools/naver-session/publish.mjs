@@ -1,14 +1,14 @@
 // Naver blog publisher. Uses the profile saved by bootstrap.mjs; it never types an ID or password.
 // Editor steps follow our production SmartEditor ONE engine (naver_blog_sectioned_draft.js, 2026-09-15).
 //   node publish.mjs <계정> <글폴더> --check                  format check + preview.html only, no browser
-//   node publish.mjs <계정> <글폴더>                          type the post, then schedule it about 3 hours later (default)
-//   node publish.mjs <계정> <글폴더> --at "YYYY-MM-DD HH:MM"  schedule at that KST time (rounded up to 10 minutes)
-//   node publish.mjs <계정> <글폴더> --now                    publish right away (only when the person asks for it)
+//   node publish.mjs <계정> <글폴더>                          type the post, then schedule it 2 hours later (default)
+//   node publish.mjs <계정> <글폴더> --at "YYYY-MM-DD HH:MM"  schedule at that KST time (rounded up to 10 minutes, at least 2 hours ahead)
 //   node publish.mjs <계정> <글폴더> --repost                 skip only the local ledger block, after the person deleted the reservation
 //   node publish.mjs <계정> <글폴더> --dry-run                do everything up to the last button, then stop: nothing is published or recorded
 // Title and body are typed one character at a time. Never paste into the Naver editor
 // (no clipboard, no DOM writes): pasted text can be flagged as automated.
 // Nothing is published unless the editor shows the title, every paragraph and every image first.
+// Every post is a reservation at least 2 hours ahead; there is no publish-now mode.
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -17,7 +17,7 @@ import { accountArg, openProfile, nidAuth, readMeta, writeMeta, PRIVATE } from "
 const LINE_MAX = 20; // Hangul width units per line (mobile column ~19 chars)
 const PARAGRAPH_MAX_LINES = 4; // longer runs read as a wall of text
 const TAG_MAX = 10;
-const DEFAULT_DELAY_HOURS = 3;
+const MIN_DELAY_HOURS = 2;
 const GAP_HOURS = 3; // minimum distance between this account's reservations
 const RESERVE_LIMIT = 95; // Naver silently drops reservations past 100 (2026-07-21: 32 posts lost)
 const FORBIDDEN = ["## ", "**", "|---"]; // markdown left in a manuscript shows up as raw symbols
@@ -32,13 +32,16 @@ const squash = (s) => String(s || "").split(ZWSP).join("").replace(/\s+/g, " ").
 const acct = accountArg(process.argv);
 const postDir = process.argv[3] ? path.resolve(process.argv[3]) : "";
 const checkOnly = process.argv.includes("--check");
-const nowMode = process.argv.includes("--now");
 const repost = process.argv.includes("--repost"); // Naver-side duplicate checks (reservation list, RSS) still apply
 const dryRun = process.argv.includes("--dry-run");
 const atIndex = process.argv.indexOf("--at");
 const atArg = atIndex > 0 ? process.argv[atIndex + 1] || "" : "";
 if (!postDir || !fs.existsSync(path.join(postDir, "post.json"))) {
-  console.error('사용법: node publish.mjs <계정> <글폴더> [--check | --at "YYYY-MM-DD HH:MM" | --now] [--repost] [--dry-run]  (글폴더 안에 post.json이 있어야 합니다)');
+  console.error('사용법: node publish.mjs <계정> <글폴더> [--check | --at "YYYY-MM-DD HH:MM"] [--repost] [--dry-run]  (글폴더 안에 post.json이 있어야 합니다)');
+  process.exit(64);
+}
+if (process.argv.includes("--now")) {
+  console.error(`바로 발행은 하지 않습니다. 모든 글은 지금부터 ${MIN_DELAY_HOURS}시간 뒤 이후로 예약합니다. --now 없이 다시 실행합니다.`);
   process.exit(64);
 }
 const slug = path.basename(postDir);
@@ -158,13 +161,12 @@ function scheduleTime() {
     const m = atArg.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})$/);
     if (!m) return { error: `--at 형식은 "YYYY-MM-DD HH:MM"입니다(현재 "${atArg}").` };
     const t = ceil10(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) - KST);
-    // Typing the post takes about 10 minutes, so the slot must stay in the future after that.
-    if (t < Date.now() + 30 * 60e3) return { error: "예약 시각은 지금부터 30분 이후여야 합니다." };
+    if (t < Date.now() + MIN_DELAY_HOURS * 3600e3) return { error: `예약 시각은 지금부터 ${MIN_DELAY_HOURS}시간 이후여야 합니다.` };
     const c = clash(t);
     if (c) return { error: `같은 계정의 다른 예약(${kstLabel(c)})과 ${GAP_HOURS}시간 이상 떨어뜨려야 합니다.` };
     return slot(t);
   }
-  let t = daytime(ceil10(Date.now() + DEFAULT_DELAY_HOURS * 3600e3));
+  let t = daytime(ceil10(Date.now() + MIN_DELAY_HOURS * 3600e3));
   for (let i = 0; i < 30; i++) {
     const c = clash(t);
     if (!c) return slot(t);
@@ -172,7 +174,7 @@ function scheduleTime() {
   }
   return { error: "비어 있는 예약 시각을 찾지 못했습니다. --at으로 시각을 정합니다." };
 }
-const sched = nowMode ? null : scheduleTime();
+const sched = scheduleTime();
 if (sched?.error) {
   console.error(`[${slug}] ${sched.error}`);
   process.exit(64);
@@ -211,7 +213,7 @@ if (rss?.ok && (await rss.text()).split("<title>").some((t) => readTitle(t.split
   process.exit(8);
 }
 
-log(`START ${sched ? `예약 ${sched.label}` : "바로 발행"} · ${post.title}`);
+log(`START 예약 ${sched.label} · ${post.title}`);
 let ctx;
 try {
   ctx = await openProfile(acct, { headless: false });
@@ -221,6 +223,7 @@ try {
 }
 const auth = await nidAuth(ctx);
 if (!auth) await stop(ctx, null, 2, "세션 없음 · 다시 로그인하지 않습니다. 사람의 bootstrap.mjs가 필요합니다.");
+if (!auth.ses) await stop(ctx, null, 2, "NID_SES 만료 · 글쓰기 화면에서 로그인 화면이 뜨는 상태라 열지 않습니다. 다시 로그인하지 않습니다. 사람의 bootstrap.mjs가 필요합니다.");
 if (!auth.persistent) await stop(ctx, null, 3, "세션 쿠키 상태라 발행하지 않습니다. 내일 사람이 bootstrap.mjs로 다시 로그인합니다.");
 
 const page = ctx.pages()[0] || (await ctx.newPage());
@@ -267,7 +270,7 @@ if (await challenge()) await stop(ctx, page, 12, "보안문자 또는 보호조�
 const before = await reservations();
 log(`RESERVATIONS ${before ? before.total : "unknown"}`);
 if (before?.rows.some((r) => r.title === squash(post.title))) await stop(ctx, page, 8, "같은 제목의 글이 이미 예약되어 있습니다. 다시 올리지 않습니다.");
-if (sched && before && before.total >= RESERVE_LIMIT) await stop(ctx, page, 15, `예약 대기 글이 ${before.total}건입니다. 100건을 넘으면 네이버가 알림 없이 예약을 버리므로 새로 예약하지 않습니다.`);
+if (before && before.total >= RESERVE_LIMIT) await stop(ctx, page, 15, `예약 대기 글이 ${before.total}건입니다. 100건을 넘으면 네이버가 알림 없이 예약을 버리므로 새로 예약하지 않습니다.`);
 
 const frame = page.frameLocator("iframe#mainFrame");
 const editor = () => page.frames().find((f) => /PostWriteForm|SmartEditor|blog\.editor/i.test(f.url())) || page.frame({ name: "mainFrame" });
@@ -590,18 +593,16 @@ async function setReserve(s) {
   return { ok, reason: `날짜 ${await dateInput.inputValue().catch(() => "")} · ${hv}:${mv}` };
 }
 
-if (sched) {
-  const set = await setReserve(sched);
-  log(`RESERVE ${set.ok ? "ok" : "fail"} ${set.reason}`);
-  if (!set.ok) await stop(ctx, page, 14, `예약 시각을 ${sched.label}로 맞추지 못했습니다(${set.reason}). 발행하지 않았습니다.`);
-  await shot(page, "reserve-set");
-}
+const set = await setReserve(sched);
+log(`RESERVE ${set.ok ? "ok" : "fail"} ${set.reason}`);
+if (!set.ok) await stop(ctx, page, 14, `예약 시각을 ${sched.label}로 맞추지 못했습니다(${set.reason}). 발행하지 않았습니다.`);
+await shot(page, "reserve-set");
 
 if (dryRun) {
   log("DRY_RUN stop before the final button");
   await shot(page, "dry-run");
   warnings.forEach((w) => console.warn(`[${slug}] 주의 · ${w}`));
-  console.log(`[${slug}] 검증 완료 · 발행하지 않았습니다. 제목, 문단 ${textBlocks.length}개, 이미지 ${imageTotal}장, 태그 ${wantTags.length}개를 편집기에서 확인했습니다${sched ? `. 예약 칸은 ${sched.label}로 맞췄습니다` : ""}. 입력한 글은 네이버 임시저장 목록에 남을 수 있습니다.`);
+  console.log(`[${slug}] 검증 완료 · 발행하지 않았습니다. 제목, 문단 ${textBlocks.length}개, 이미지 ${imageTotal}장, 태그 ${wantTags.length}개를 편집기에서 확인했습니다. 예약 칸은 ${sched.label}로 맞췄습니다. 입력한 글은 네이버 임시저장 목록에 남을 수 있습니다.`);
   await sleep(5000);
   await ctx.close().catch(() => {});
   process.exit(0);
@@ -634,58 +635,31 @@ log(`FINAL_CLICK ${clicked}`);
 await page.waitForLoadState("domcontentloaded", { timeout: 45000 }).catch(() => {});
 await sleep(8000);
 await shot(page, "after-click");
-const landed = page.url();
-const logNo = (landed.match(/[?&]logNo=(\d+)/) || landed.match(/\/(\d{6,})(?:[/?#]|$)/) || [])[1] || "";
 const marker = post.title.trim().slice(0, 20);
 
-if (sched) {
-  // After a reservation Naver also lands on PostList…&logNo=…&isAfterWrite=true, so the URL proves nothing.
-  record({ url: blogUrl, scheduledAt: sched.label, verified: false }); // written first so a rerun can never schedule twice
-  let found = null;
-  for (let i = 0; i < 6 && !found; i++) {
-    if (i) await sleep(5000);
-    await page.goto(`https://blog.naver.com/PostList.naver?blogId=${blogId}`, { waitUntil: "domcontentloaded", timeout: 30000 }).catch(() => {});
-    found = (await reservations())?.rows.find((r) => r.title === squash(post.title)) || null;
-  }
-  await ctx.close().catch(() => {});
-  record({ url: blogUrl, scheduledAt: sched.label, reservedAt: found?.at || "", logNo: found?.logNo || "", verified: Boolean(found && found.at === sched.label) });
-  log(`VERIFY ${found ? `${found.at} ${found.logNo}` : "not found"}`);
-  warnings.forEach((w) => console.warn(`[${slug}] 주의 · ${w}`));
-  if (!found) {
-    const res = await fetch(`https://rss.blog.naver.com/${blogId}.xml`, { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" } }).catch(() => null);
-    const publishedNow = Boolean(res?.ok && decode(await res.text()).includes(marker));
-    console.error(publishedNow
-      ? `[${slug}] 예약 목록에는 없고 공개 글에 올라왔습니다. 예약 대신 바로 발행된 것으로 보입니다. 다시 실행하지 말고 사람에게 알립니다(${blogUrl}).`
-      : `[${slug}] 예약 버튼은 눌렀지만 예약 목록에서 제목을 확인하지 못했습니다. 다시 실행하지 말고 글쓰기 화면의 예약 발행 목록을 사람이 확인합니다(${blogUrl}).`);
-    process.exit(9);
-  }
-  if (found.at !== sched.label) {
-    console.error(`[${slug}] 예약은 됐지만 시각이 다릅니다(목표 ${sched.label} · 실제 ${found.at}). 다시 실행하지 말고 사람에게 알립니다.`);
-    process.exit(9);
-  }
-  console.log(`[${slug}] 예약 완료 · ${sched.label} 발행 예정 · ${post.title}`);
-  process.exit(0);
+// After a reservation Naver also lands on PostList…&logNo=…&isAfterWrite=true, so the URL proves nothing.
+record({ url: blogUrl, scheduledAt: sched.label, verified: false }); // written first so a rerun can never schedule twice
+let found = null;
+for (let i = 0; i < 6 && !found; i++) {
+  if (i) await sleep(5000);
+  await page.goto(`https://blog.naver.com/PostList.naver?blogId=${blogId}`, { waitUntil: "domcontentloaded", timeout: 30000 }).catch(() => {});
+  found = (await reservations())?.rows.find((r) => r.title === squash(post.title)) || null;
 }
-
-const url = logNo ? `https://blog.naver.com/PostView.naver?blogId=${blogId}&logNo=${logNo}` : blogUrl;
-record({ url, verified: false }); // written before verification so a rerun can never post twice
 await ctx.close().catch(() => {});
-
-// Public check from outside the logged-in browser.
-let verified = false;
-for (let i = 0; i < 12 && !verified; i++) {
-  await sleep(5000);
-  for (const target of [logNo ? url : "", `https://rss.blog.naver.com/${blogId}.xml`].filter(Boolean)) {
-    const res = await fetch(target, { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" } }).catch(() => null);
-    if (res?.ok && decode(await res.text()).includes(marker)) { verified = true; break; }
-  }
-}
-record({ url, verified });
-log(`VERIFY public=${verified}`);
+record({ url: blogUrl, scheduledAt: sched.label, reservedAt: found?.at || "", logNo: found?.logNo || "", verified: Boolean(found && found.at === sched.label) });
+log(`VERIFY ${found ? `${found.at} ${found.logNo}` : "not found"}`);
 warnings.forEach((w) => console.warn(`[${slug}] 주의 · ${w}`));
-if (!verified) {
-  console.error(`[${slug}] 발행 버튼은 눌렀지만 공개 글에서 제목을 확인하지 못했습니다. 다시 발행하지 말고 블로그(${url})를 사람이 확인합니다.`);
+if (!found) {
+  const res = await fetch(`https://rss.blog.naver.com/${blogId}.xml`, { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" } }).catch(() => null);
+  const publishedNow = Boolean(res?.ok && decode(await res.text()).includes(marker));
+  console.error(publishedNow
+    ? `[${slug}] 예약 목록에는 없고 공개 글에 올라왔습니다. 예약 대신 바로 발행된 것으로 보입니다. 다시 실행하지 말고 사람에게 알립니다(${blogUrl}).`
+    : `[${slug}] 예약 버튼은 눌렀지만 예약 목록에서 제목을 확인하지 못했습니다. 다시 실행하지 말고 글쓰기 화면의 예약 발행 목록을 사람이 확인합니다(${blogUrl}).`);
   process.exit(9);
 }
-console.log(`[${slug}] 발행 완료 · ${url}`);
+if (found.at !== sched.label) {
+  console.error(`[${slug}] 예약은 됐지만 시각이 다릅니다(목표 ${sched.label} · 실제 ${found.at}). 다시 실행하지 말고 사람에게 알립니다.`);
+  process.exit(9);
+}
+console.log(`[${slug}] 예약 완료 · ${sched.label} 발행 예정 · ${post.title}`);
 process.exit(0);

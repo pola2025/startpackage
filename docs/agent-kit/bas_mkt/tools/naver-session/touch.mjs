@@ -20,6 +20,11 @@ if (!before) {
   logLine(acct, "중단 · 세션 없음. 무인 재로그인은 하지 않습니다. 사람에게 알립니다.");
   process.exit(2);
 }
+if (!before.ses) {
+  await ctx.close();
+  logLine(acct, "중단 · NID_SES가 만료되어 연장할 수 없습니다. 무인 재로그인은 하지 않습니다. 사람의 bootstrap.mjs가 필요합니다.");
+  process.exit(2);
+}
 if (!before.persistent) {
   await ctx.close();
   logLine(acct, "중단 · 세션 쿠키라 연장할 수 없습니다.");

@@ -12,7 +12,7 @@ if (hoursSince(meta.lastLoginAt) < 20) {
 
 const ctx = await openProfile(acct, { headless: false });
 const existing = await nidAuth(ctx);
-if (existing?.persistent) {
+if (existing?.persistent && existing.ses) {
   console.log(`[${acct}] 이미 영속 세션이 있습니다(만료 ${formatExpiry(existing.expires)}). 로그인하지 않습니다.`);
   await ctx.close();
   process.exit(0);

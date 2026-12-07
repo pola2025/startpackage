@@ -12,6 +12,10 @@ if (!auth) {
   console.log(`[${acct}] 세션 없음 · 사람의 첫 로그인(bootstrap.mjs)이 필요합니다.`);
   process.exit(2);
 }
+if (!auth.ses) {
+  console.log(`[${acct}] 세션 없음 · NID_SES가 만료되어 글쓰기 화면에서 로그인 화면이 뜹니다. 사람의 첫 로그인(bootstrap.mjs)이 필요합니다.`);
+  process.exit(2);
+}
 if (!auth.persistent) {
   console.log(`[${acct}] 위험 · NID_AUT가 세션 쿠키입니다(로그인 상태 유지 꺼짐). 오늘은 다시 로그인하지 않습니다.`);
   process.exit(3);
@@ -20,7 +24,7 @@ if (!auth.persistent) {
 const daysLeft = Math.floor((auth.expires * 1000 - Date.now()) / 86400000);
 const age = hoursSince(meta.bootstrapAt);
 const ageText = Number.isFinite(age) ? `${age.toFixed(1)}시간` : "기록 없음";
-console.log(`[${acct}] 정상 · NID_AUT 영속 · 만료 ${formatExpiry(auth.expires)} (${daysLeft}일 남음) · 첫 로그인 후 ${ageText}`);
+console.log(`[${acct}] 정상 · NID_AUT 영속 · 만료 ${formatExpiry(auth.expires)} (${daysLeft}일 남음) · NID_SES 만료 ${formatExpiry(auth.sesExpires)} · 첫 로그인 후 ${ageText}`);
 // The kit is usually set up in class on day one, so the daily touch can only be registered on a later run.
 if (age >= 24 && process.platform === "win32") {
   const task = `bas_mkt-naver-touch-${acct}`;

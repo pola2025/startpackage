@@ -63,11 +63,14 @@ export async function openProfile(acct, { headless }) {
   return ctx;
 }
 
-// Reads NID_AUT without opening any page. Never print cookie values.
+// Reads NID_AUT and NID_SES without opening any page. Never print cookie values.
+// NID_SES lasts about 30 days and is renewed by daily use; once it is gone the editor shows the login form
+// even though NID_AUT is still valid (2026-11-02), so both are needed for a usable session.
 export async function nidAuth(ctx) {
   const cookies = await ctx.cookies(["https://nid.naver.com", "https://www.naver.com", "https://blog.naver.com"]);
   const c = cookies.find((x) => x.name === "NID_AUT");
-  return c ? { persistent: c.expires !== -1, expires: c.expires } : null;
+  const s = cookies.find((x) => x.name === "NID_SES");
+  return c ? { persistent: c.expires !== -1, expires: c.expires, ses: Boolean(s), sesExpires: s ? s.expires : 0 } : null;
 }
 
 export const formatExpiry = (seconds) =>

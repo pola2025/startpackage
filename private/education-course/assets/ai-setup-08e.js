@@ -354,7 +354,7 @@
     return [
       {
         cover: 1,
-        ey: "CHAPTER 08E · BLOG SETUP",
+        ey: "CHAPTER 12 · BLOG SETUP",
         title: "네이버 블로그<br><em>기본 설정</em>",
         desc: "Codex가 글을 올리기 전에 블로그의 기본 모습을 직접 갖춥니다. 블로그 아이디를 만들고 배경·프로필·레이아웃을 맞춘 뒤 필요 없는 메뉴를 정리합니다.",
         route: [
@@ -840,15 +840,15 @@
       },
       {
         final: 1,
-        ey: "CHAPTER 08E COMPLETE",
+        ey: "CHAPTER 12 COMPLETE",
         title: "블로그 기본 설정<br><em>완료</em>",
-        desc: "작업 공간, Codex, 에이전트 키트, 블로그 기본 설정까지 마쳤습니다. 08F에서는 기업마당 공고로 첫 블로그 글을 만들어 발행합니다.",
+        desc: "작업 공간, Codex, 에이전트 키트, 블로그 기본 설정까지 마쳤습니다. 13장에서는 기업마당 공고로 첫 블로그 글을 만들어 발행합니다.",
         route: [
           "VS Code",
           "Codex",
           "에이전트 키트",
           "블로그 기본 설정",
-          "08F 이어서",
+          "13장 이어서",
         ],
       },
     ];

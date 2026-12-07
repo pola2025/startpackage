@@ -46,7 +46,7 @@
       "AGENTS.md 7장 순서대로 진행해 줘.",
     ].join("\n");
     const PROMPT_CARDS = [
-      "08F에서 만든 블로그 글로 인스타그램 카드뉴스를 만들어 줘.",
+      "13장에서 만든 블로그 글로 인스타그램 카드뉴스를 만들어 줘.",
       "글폴더: C:\\bas_mkt\\posts\\20261017-changwon-sme-fund",
       "인스타그램과 페이스북 페이지에 함께 올릴 거야.",
     ].join("\n");
@@ -76,7 +76,7 @@
         `<div class="g-mail"><div class="g-mside"><div class="g-compose">✎ 편지쓰기</div><span class="on">받은편지함</span><span>별표편지함</span><span>보낸편지함</span></div>
         <div class="g-mbody"><h4>[폴라애드] Meta 자동화 연결 토큰 안내</h4>
         <div class="g-from"><i>폴</i><div><b>폴라애드</b><span>나에게</span></div></div>
-        <p>대표님, Meta 자동화 실습에 쓰는 토큰 두 개를 보내 드립니다. 08G 화면 순서대로 Codex에게 그대로 붙여 넣으시면 됩니다.</p>
+        <p>대표님, Meta 자동화 실습에 쓰는 토큰 두 개를 보내 드립니다. 14장 화면 순서대로 Codex에게 그대로 붙여 넣으시면 됩니다.</p>
         ${tg(`<div class="g-toks">${TOKEN_BOX("시스템사용자 토큰", "EAAB••••••••••••••••••••••••••••••••ZD")}${TOKEN_BOX("쓰레드 토큰", "THAA••••••••••••••••••••••••••••••••QZ")}</div>`, n, "토큰 두 개 복사", "", "div")}
         <p class="g-dim">이 값은 대표님 계정에서만 쓰입니다. 다른 사람에게 전달하지 마세요.</p></div></div>`,
       );
@@ -156,7 +156,7 @@
     return [
       {
         cover: 1,
-        ey: "CHAPTER 08G · META SNS",
+        ey: "CHAPTER 14 · META SNS",
         title: "Meta SNS<br><em>자동화</em>",
         desc: "인스타그램, 페이스북 페이지, 쓰레드에 콘텐츠를 올리는 일을 Codex에게 맡깁니다. 직접 하는 일은 토큰 전달, 계정 확인, 게시 승인, 앱에서 확인입니다.",
         route: [
@@ -245,7 +245,7 @@
       {
         ey: "STEP 04",
         title: "블로그 글로<br><em>카드뉴스 요청</em>",
-        desc: "08F에서 만든 블로그 글로 카드뉴스를 만들어 달라고 요청합니다. Codex가 블로그의 표지와 메시지 카드를 인스타그램 크기로 다시 그리고 캡션을 씁니다.",
+        desc: "13장에서 만든 블로그 글로 카드뉴스를 만들어 달라고 요청합니다. Codex가 블로그의 표지와 메시지 카드를 인스타그램 크기로 다시 그리고 캡션을 씁니다.",
         mode: "복사 → 글폴더 확인 → Enter",
         tone: "set",
         note: "카드 속 숫자와 사업명은 블로그 글의 사실 카드에 있는 값만 씁니다.",
@@ -258,7 +258,7 @@
             "",
             tline(
               inputLine(
-                "08F에서 만든 블로그 글로 인스타그램 카드뉴스를 만들어 줘. 글폴더: C:\\bas_mkt\\posts\\20261017-changwon-sme-fund",
+                "13장에서 만든 블로그 글로 인스타그램 카드뉴스를 만들어 줘. 글폴더: C:\\bas_mkt\\posts\\20261017-changwon-sme-fund",
               ),
               n,
               "카드뉴스 요청 → Enter",
@@ -483,7 +483,7 @@
       },
       {
         final: 1,
-        ey: "CHAPTER 08G COMPLETE",
+        ey: "CHAPTER 14 COMPLETE",
         title: "Meta SNS<br><em>자동화 완료</em>",
         desc: "토큰 연결부터 인스타그램·페이지 동시 게시, 쓰레드 그날 4편 게시까지 마쳤습니다. 다음은 같은 토큰으로 Meta 광고를 설정합니다.",
         route: [

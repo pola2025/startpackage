@@ -8,8 +8,8 @@ import { fileURLToPath } from "node:url";
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const PRIVATE = path.join(ROOT, ".private");
 export const LOGS = path.join(PRIVATE, "logs");
-export const GRAPH = "https://graph.facebook.com/v21.0";
-export const GRAPH_VIDEO = "https://graph-video.facebook.com/v21.0";
+export const GRAPH = "https://graph.facebook.com/v27.0";
+export const GRAPH_VIDEO = "https://graph-video.facebook.com/v27.0";
 export const THREADS = "https://graph.threads.net/v1.0";
 export const KEYS = { meta: "META_SYSTEM_USER_TOKEN", threads: "THREADS_ACCESS_TOKEN" };
 
