@@ -30,6 +30,8 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   /* config options here */
+  // HEIC 변환 라이브러리(libheif wasm)는 번들하지 않고 그대로 실행한다
+  serverExternalPackages: ["heic-convert"],
   experimental: {
     serverActions: {
       bodySizeLimit: "10mb",

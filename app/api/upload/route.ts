@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import { NextResponse } from "next/server";
 import { fileTypeFromBuffer } from "file-type";
+import heicConvert from "heic-convert";
 import {
   uploadToR2,
   generateFileName,
@@ -115,7 +116,8 @@ export async function POST(request: Request) {
     // 파일 버퍼 읽기
     console.log("[Upload API] 파일 버퍼 읽기 시작");
     const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
+    let buffer = Buffer.from(bytes);
+    let fileName = file.name;
     console.log("[Upload API] 버퍼 크기:", buffer.length);
 
     // 실제 파일 타입 검증 (Magic Number 기반)
@@ -144,8 +146,29 @@ export async function POST(request: Request) {
     console.log("[Upload API] 허용 타입:", allowedTypes);
 
     // MIME 타입 검증 (감지된 타입이 있으면 사용, 없으면 브라우저 타입 사용)
-    const actualMimeType = detectedType?.mime || file.type;
+    let actualMimeType = detectedType?.mime || file.type;
     console.log("[Upload API] 실제 MIME 타입:", actualMimeType);
+
+    // 갤럭시 '고효율 사진'·아이폰 사진은 HEIC라 슬랙·브라우저에서 바로 열리지 않아 JPEG로 바꿔 받는다
+    if (actualMimeType === "image/heic" || actualMimeType === "image/heif") {
+      try {
+        buffer = Buffer.from(
+          await heicConvert({ buffer, format: "JPEG", quality: 0.9 }),
+        );
+      } catch (convertError) {
+        console.error("[Upload API] HEIC 변환 실패:", convertError);
+        return NextResponse.json(
+          {
+            error:
+              "사진을 변환하지 못했습니다. 사진을 화면 캡처해서 다시 올려 주세요.",
+          },
+          { status: 400 },
+        );
+      }
+      actualMimeType = "image/jpeg";
+      fileName = fileName.replace(/\.(heic|heif)$/i, "") + ".jpg";
+      console.log("[Upload API] HEIC → JPEG 변환:", buffer.length);
+    }
 
     if (!allowedTypes.includes(actualMimeType)) {
       console.log("[Upload API] 허용되지 않은 파일 형식:", actualMimeType);
@@ -183,7 +206,7 @@ export async function POST(request: Request) {
       // 메모리에서 바로 슬랙으로 전송
       const label =
         SENSITIVE_FIELD_LABELS[field as keyof typeof SENSITIVE_FIELD_LABELS];
-      const extension = file.name.split(".").pop() || "file";
+      const extension = fileName.split(".").pop() || "file";
       const slackFileName = `${label}_${Date.now()}.${extension}`;
 
       console.log(`🔐 [Upload API] 슬랙 전송 시작: ${slackFileName}`);
@@ -209,7 +232,7 @@ export async function POST(request: Request) {
       // 성공 시 "SLACK_ONLY" 마커 반환 (R2 URL이 아님)
       return NextResponse.json({
         url: SLACK_ONLY_MARKER,
-        filename: file.name,
+        filename: fileName,
         mimeType: actualMimeType,
         sensitive: true,
         message:
@@ -222,7 +245,7 @@ export async function POST(request: Request) {
 
     // 일반 파일: R2에 업로드
     console.log("[Upload API] R2 업로드 시작");
-    const filename = generateFileName(field, file.name);
+    const filename = generateFileName(field, fileName);
 
     const { url, key } = await uploadToR2(
       buffer,
