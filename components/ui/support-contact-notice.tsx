@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronRight, Mail, Palette, Paperclip, Phone } from "lucide-react";
 import {
@@ -55,26 +55,34 @@ const contacts = [
 export function SupportContactPopup() {
   const [isOpen, setIsOpen] = useState(false);
   const [hideToday, setHideToday] = useState(false);
+  // 휴대폰에서는 들어올 때마다 PC 제출 안내를 먼저 띄우고, 닫으면 문의 안내로 넘어간다.
+  const [pcNoticeOpen, setPcNoticeOpen] = useState(false);
+  const contactDismissed = useRef(false);
 
   useEffect(() => {
+    let onPhone = false;
     try {
+      onPhone = window.matchMedia("(max-width: 767px)").matches;
       const dismissedUntil = localStorage.getItem(DISMISSED_UNTIL_KEY);
-      if (dismissedUntil && new Date(dismissedUntil) > new Date()) return;
+      contactDismissed.current =
+        !!dismissedUntil && new Date(dismissedUntil) > new Date();
     } catch {
       // 저장소 접근이 제한된 환경에서도 안내는 정상 노출한다.
     }
+    if (contactDismissed.current && !onPhone) return;
+    const show = () => (onPhone ? setPcNoticeOpen(true) : setIsOpen(true));
     let observer: MutationObserver | null = null;
     const openWhenOtherNoticesClose = () => {
       if (!document.querySelector('[role="dialog"]')) {
         observer?.disconnect();
-        setIsOpen(true);
+        show();
         return;
       }
 
       observer = new MutationObserver(() => {
         if (!document.querySelector('[role="dialog"]')) {
           observer?.disconnect();
-          setIsOpen(true);
+          show();
         }
       });
       observer.observe(document.body, { childList: true, subtree: true });
@@ -100,119 +108,151 @@ export function SupportContactPopup() {
     setIsOpen(false);
   };
 
+  const closePcNotice = () => {
+    setPcNoticeOpen(false);
+    if (!contactDismissed.current) setIsOpen(true);
+  };
+
   return (
-    <Dialog
-      open={isOpen}
-      onOpenChange={(open) => {
-        if (open) setIsOpen(true);
-        else handleClose();
-      }}
-    >
-      <DialogContent className="gap-0 overflow-hidden bg-white p-0 sm:max-w-[440px]">
-        <div className="bg-navy-900 px-6 py-5 text-white">
-          <p className="text-xs font-semibold tracking-[0.14em] text-gold-300">
-            POLARAD
-          </p>
-          <DialogHeader className="mt-1 text-left">
-            <DialogTitle className="text-xl text-white">
-              문의는 채팅으로 남겨주세요
+    <>
+      <Dialog
+        open={pcNoticeOpen}
+        onOpenChange={(open) => {
+          if (!open) closePcNotice();
+        }}
+      >
+        <DialogContent className="w-[calc(100%-1.5rem)] rounded-xl bg-white sm:max-w-[440px]">
+          <DialogHeader className="text-left">
+            <DialogTitle className="text-xl text-navy-900">
+              자료 제출은 PC에서 해 주세요
             </DialogTitle>
-            <DialogDescription className="text-sm text-white/70">
-              남기신 내용은 담당자에게 바로 전달됩니다. 답변과 진행 기록도
-              한곳에 남습니다.
+            <DialogDescription className="text-sm text-gray-600">
+              정보 입력과 파일 첨부는 PC에서 polaai.co.kr에 로그인해 진행해
+              주세요. 휴대폰에서는 진행 상황 확인과 문의를 이용하시면 됩니다.
             </DialogDescription>
           </DialogHeader>
-        </div>
+          <DialogFooter>
+            <Button onClick={closePcNotice} className="w-full">
+              확인
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      <Dialog
+        open={isOpen}
+        onOpenChange={(open) => {
+          if (open) setIsOpen(true);
+          else handleClose();
+        }}
+      >
+        <DialogContent className="gap-0 overflow-hidden bg-white p-0 sm:max-w-[440px]">
+          <div className="bg-navy-900 px-6 py-5 text-white">
+            <p className="text-xs font-semibold tracking-[0.14em] text-gold-300">
+              POLARAD
+            </p>
+            <DialogHeader className="mt-1 text-left">
+              <DialogTitle className="text-xl text-white">
+                문의는 채팅으로 남겨주세요
+              </DialogTitle>
+              <DialogDescription className="text-sm text-white/70">
+                남기신 내용은 담당자에게 바로 전달됩니다. 답변과 진행 기록도
+                한곳에 남습니다.
+              </DialogDescription>
+            </DialogHeader>
+          </div>
 
-        <div className="space-y-3 px-6 py-5">
-          {inquiryLinks.map((link, index) => {
-            const Icon = link.icon;
-            const isPrimary = index === 0;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={handleClose}
-                className={
-                  isPrimary
-                    ? "flex items-center gap-3 rounded-lg bg-navy-900 px-4 py-3 text-white outline-none hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2"
-                    : "flex items-center gap-3 rounded-lg border border-gold-300 bg-gold-50 px-4 py-3 text-navy-900 outline-none hover:bg-gold-100 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2"
-                }
-              >
-                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <span className="min-w-0">
-                  <span className="block text-sm font-bold">{link.label}</span>
-                  <span
-                    className={`block text-xs ${isPrimary ? "text-white/70" : "text-gray-500"}`}
-                  >
-                    {link.hint}
-                  </span>
-                </span>
-                <ChevronRight
-                  className="ml-auto h-4 w-4 shrink-0 opacity-60"
-                  aria-hidden="true"
-                />
-              </Link>
-            );
-          })}
-
-          <p className="text-center">
-            <Link
-              href="/dashboard/communication"
-              onClick={handleClose}
-              className="text-xs font-medium text-navy-700 underline underline-offset-2"
-            >
-              그 밖의 문의 남기기
-            </Link>
-          </p>
-
-          <dl className="space-y-1.5 border-t border-gray-100 pt-3 text-sm">
-            {contacts.map((contact) => {
-              const Icon = contact.icon;
+          <div className="space-y-3 px-6 py-5">
+            {inquiryLinks.map((link, index) => {
+              const Icon = link.icon;
+              const isPrimary = index === 0;
               return (
-                <div key={contact.label} className="flex items-start gap-2">
-                  <dt className="flex w-14 shrink-0 items-center gap-1.5 pt-0.5 text-xs text-gray-500">
-                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                    {contact.label}
-                  </dt>
-                  <dd className="min-w-0">
-                    <a
-                      href={contact.href}
-                      className="break-all font-semibold text-navy-700 hover:underline"
-                    >
-                      {contact.value}
-                    </a>
-                    <span className="block text-xs text-gray-500">
-                      {contact.note}
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={handleClose}
+                  className={
+                    isPrimary
+                      ? "flex items-center gap-3 rounded-lg bg-navy-900 px-4 py-3 text-white outline-none hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2"
+                      : "flex items-center gap-3 rounded-lg border border-gold-300 bg-gold-50 px-4 py-3 text-navy-900 outline-none hover:bg-gold-100 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2"
+                  }
+                >
+                  <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <span className="min-w-0">
+                    <span className="block text-sm font-bold">
+                      {link.label}
                     </span>
-                  </dd>
-                </div>
+                    <span
+                      className={`block text-xs ${isPrimary ? "text-white/70" : "text-gray-500"}`}
+                    >
+                      {link.hint}
+                    </span>
+                  </span>
+                  <ChevronRight
+                    className="ml-auto h-4 w-4 shrink-0 opacity-60"
+                    aria-hidden="true"
+                  />
+                </Link>
               );
             })}
-          </dl>
 
-          <label className="flex cursor-pointer items-center gap-2.5 border-t border-gray-100 pt-3">
-            <Checkbox
-              id="hide-support-contact-today"
-              checked={hideToday}
-              onCheckedChange={(checked) => setHideToday(checked === true)}
-            />
-            <Label
-              htmlFor="hide-support-contact-today"
-              className="cursor-pointer text-sm font-normal text-gray-500"
-            >
-              오늘 하루 보지 않기
-            </Label>
-          </label>
-        </div>
+            <p className="text-center">
+              <Link
+                href="/dashboard/communication"
+                onClick={handleClose}
+                className="text-xs font-medium text-navy-700 underline underline-offset-2"
+              >
+                그 밖의 문의 남기기
+              </Link>
+            </p>
 
-        <DialogFooter className="px-6 pb-5">
-          <Button variant="outline" onClick={handleClose} className="w-full">
-            닫기
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+            <dl className="space-y-1.5 border-t border-gray-100 pt-3 text-sm">
+              {contacts.map((contact) => {
+                const Icon = contact.icon;
+                return (
+                  <div key={contact.label} className="flex items-start gap-2">
+                    <dt className="flex w-14 shrink-0 items-center gap-1.5 pt-0.5 text-xs text-gray-500">
+                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                      {contact.label}
+                    </dt>
+                    <dd className="min-w-0">
+                      <a
+                        href={contact.href}
+                        className="break-all font-semibold text-navy-700 hover:underline"
+                      >
+                        {contact.value}
+                      </a>
+                      <span className="block text-xs text-gray-500">
+                        {contact.note}
+                      </span>
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+
+            <label className="flex cursor-pointer items-center gap-2.5 border-t border-gray-100 pt-3">
+              <Checkbox
+                id="hide-support-contact-today"
+                checked={hideToday}
+                onCheckedChange={(checked) => setHideToday(checked === true)}
+              />
+              <Label
+                htmlFor="hide-support-contact-today"
+                className="cursor-pointer text-sm font-normal text-gray-500"
+              >
+                오늘 하루 보지 않기
+              </Label>
+            </label>
+          </div>
+
+          <DialogFooter className="px-6 pb-5">
+            <Button variant="outline" onClick={handleClose} className="w-full">
+              닫기
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
 

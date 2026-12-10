@@ -15,7 +15,10 @@ import { SupportContactPopup } from "@/components/ui/support-contact-notice";
 import { loginPathFor } from "@/lib/auth/return-path";
 import { PrintOrderGuideStrip } from "@/components/ui/print-order-guide-notice";
 import { MetaSetupStrip } from "@/components/ui/meta-setup-notice";
-import { GuideVideoDialog } from "@/components/ui/guide-video-notice";
+import {
+  GuideVideoBanner,
+  GuideVideoDialog,
+} from "@/components/ui/guide-video-notice";
 import type { MetaSetupStage } from "@/lib/submission/parts";
 
 export default function UserLayout({
@@ -196,6 +199,10 @@ export default function UserLayout({
         {/* Meta 설정요청 · 인쇄물 발주 안내 띠 */}
         <MetaSetupStrip stage={metaSetupStage} />
         <PrintOrderGuideStrip />
+        {/* 사이드바가 없는 화면에서는 본문 위에서 바로 영상을 연다 */}
+        <div className="pt-3 lg:hidden">
+          <GuideVideoBanner onOpen={() => setShowGuideVideo(true)} />
+        </div>
 
         <div className="mx-auto p-3 sm:p-4 md:p-6 lg:max-w-[1200px]">
           {children}

@@ -5,7 +5,7 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   SupportContactCard,
@@ -20,6 +20,34 @@ describe("SupportContactNotice", () => {
   afterEach(() => {
     cleanup();
     localStorage.clear();
+    vi.unstubAllGlobals();
+  });
+
+  it("on a phone asks to submit on a PC every time, then shows the chat popup unless dismissed today", async () => {
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn(() => ({ matches: true })),
+    );
+    const first = render(<SupportContactPopup />);
+    await screen.findByRole("heading", { name: "자료 제출은 PC에서 해 주세요" });
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+
+    fireEvent.click(screen.getByRole("button", { name: "확인" }));
+    await screen.findByRole("heading", { name: "문의는 채팅으로 남겨주세요" });
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+    first.unmount();
+
+    // 문의 안내를 오늘 하루 닫아 두어도 PC 제출 안내는 다시 뜬다
+    localStorage.setItem(
+      "support-contact-notice-dismissed-until-v1",
+      new Date(Date.now() + 3600_000).toISOString(),
+    );
+    render(<SupportContactPopup />);
+    await screen.findByRole("heading", { name: "자료 제출은 PC에서 해 주세요" });
+    fireEvent.click(screen.getByRole("button", { name: "확인" }));
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+    );
   });
 
   it("leads with the chat entry buttons in the dashboard popup", async () => {
