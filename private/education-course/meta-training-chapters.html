@@ -20,13 +20,22 @@
     @media (min-width:851px) and (min-height:851px) and (max-height:1100px){.page{padding-top:2vh;padding-bottom:2vh}.shell{max-width:1540px}header{height:4.7vh;min-height:46px}.intro{padding:1vh 0 1.1vh}.intro h1{font-size:56px;line-height:.9}.intro p{font-size:21px;margin-top:.8vh}.track-guide{margin-bottom:.8vh}.track-guide span{min-height:34px}.chapter{min-height:78px;grid-template-columns:82px 1fr;padding:6px 18px}.chapter .no{font-size:43px}.chapter strong{font-size:24px}.chapter span{font-size:15px;margin-top:2px}footer{padding-top:.8vh}}
     @media(max-width:850px){.page{padding-left:5vw;padding-right:5vw}nav{grid-template-columns:1fr}.chapter{grid-template-columns:82px 1fr;min-height:100px}.chapter .no{font-size:42px}.intro h1{font-size:58px}}
   .chapter .state{position:absolute;right:16px;top:10px;padding:3px 10px;border-radius:999px;background:#ffffff14;color:#cfe0ff;font-size:12px;font-style:normal;font-weight:850;letter-spacing:0}.chapter .state.doing{background:#ffb22e2e;color:#ffd17c}.chapter .state.done{background:#4ce3aa26;color:#9ff0cf}.resume{display:inline-flex;align-items:center;gap:8px;margin-left:14px;vertical-align:middle;padding:7px 14px;border-radius:10px;background:#fff;color:#0b2a63;font-size:clamp(14px,.95vw,17px);font-weight:900;text-decoration:none}.resume:after{content:'→'}.resume:hover,.resume:focus-visible{background:#ffd17c;outline:none}.resume[hidden]{display:none}
+  /* 수업 진행 챕터(08–15)만 빛나게, 나머지는 참고 자료로 낮춘다 */
+  .chapter:not(.in-class){opacity:.5;filter:saturate(.55)}.chapter:not(.in-class):hover,.chapter:not(.in-class):focus-visible{opacity:1;filter:none}
+  .chapter.in-class{z-index:1;overflow:hidden;background:linear-gradient(110deg,#a78bfa38,#7c5cff1f 60%,#ffffff0d);box-shadow:inset 0 0 0 2px #c4b2ff;animation:classGlow 2.4s ease-in-out infinite}.chapter.in-class:before{width:8px}.chapter.in-class .no{white-space:nowrap}.chapter.in-class:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff2e 48%,transparent 66%);transform:translateX(-100%);animation:classShine 3.2s ease-in-out infinite;pointer-events:none}
+  .live{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:3px 10px;border-radius:999px;background:#a78bfa;color:#160b3d;font-size:.5em;font-weight:900;font-style:normal;letter-spacing:0;vertical-align:middle}.live:before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:liveDot 1.2s ease-in-out infinite}
+  .track-guide span:not(.ai){opacity:.55}.track-guide .ai{border-color:#c4b2ff;background:#a78bfa33;box-shadow:0 0 18px #a78bfa66}
+  @keyframes classGlow{0%,100%{box-shadow:inset 0 0 0 2px #c4b2ff,0 0 0 0 #a78bfa00}50%{box-shadow:inset 0 0 0 2px #e4dbff,0 0 34px 4px #a78bfa8c}}
+  @keyframes classShine{0%,35%{transform:translateX(-100%)}75%,100%{transform:translateX(100%)}}
+  @keyframes liveDot{0%,100%{opacity:1}50%{opacity:.25}}
+  @media(prefers-reduced-motion:reduce){.chapter.in-class,.chapter.in-class:after,.live:before{animation:none}.chapter.in-class:after{display:none}}
 </style>
 </head>
 <body>
   <main class="page"><div class="shell">
     <header><b>비즈액터스쿨</b><span>온라인마케팅 교육</span><small>폴라애드 · 교육 및 업무지원</small></header>
-    <section class="intro"><div class="eyebrow">LEARNING HUB</div><h1>각 단계별<br><em>상세진행안내</em></h1><p>본교육과 별도자료를 구분해 원하는 챕터를 선택하세요.<a class="resume" id="resume" hidden></a></p></section>
-    <div class="track-guide" aria-label="교육자료 구분"><span class="main">01–07 · Meta 본교육</span><span class="ai">08–15 · AI 자동화 설정</span><span class="content">16 · 콘텐츠 별도교육</span><span class="support">17–21 · 스타트패키지 업무지원</span></div>
+    <section class="intro"><div class="eyebrow">LEARNING HUB</div><h1>각 단계별<br><em>상세진행안내</em></h1><p>빛나는 08–15장이 수업 진행 챕터이고, 나머지는 참고 자료입니다.<a class="resume" id="resume" hidden></a></p></section>
+    <div class="track-guide" aria-label="교육자료 구분"><span class="main">01–07 · Meta 본교육</span><span class="ai">08–15 · AI 자동화 설정 · 수업 진행</span><span class="content">16 · 콘텐츠 별도교육</span><span class="support">17–21 · 스타트패키지 업무지원</span></div>
     <nav aria-label="교육 챕터">
       <a class="chapter track-main" href="chapter-01-online-db.html"><div class="no">01</div><div><strong>온라인 DB 이해</strong><span>발견형 광고와 고객 반응의 구조</span></div><b>열기</b></a>
       <a class="chapter track-main" href="chapter-02-facebook-page.html"><div class="no">02</div><div><strong>Facebook 페이지 만들기</strong><span>개인 프로필에서 페이지 생성 완료까지</span></div><b>열기</b></a>
@@ -35,7 +44,7 @@
       <a class="chapter track-main" href="chapter-05-ad-payment.html"><div class="no">05</div><div><strong>광고 계정 · 결제 설정</strong><span>광고 계정 만들기부터 결제수단 등록까지</span></div><b>열기</b></a>
       <a class="chapter track-main" href="chapter-06-advertiser-safety.html"><div class="no">06</div><div><strong>Meta 광고운영 주의사항</strong><span>Meta 사칭 피싱 구분과 공식 확인 경로</span></div><b>열기</b></a>
       <a class="chapter track-main" href="chapter-07-ad-settings.html"><div class="no">07</div><div><strong>잠재 고객 광고 설정</strong><span>07A 캠페인 · 광고 세트 → 07B 광고 · 인스턴트 양식</span></div><b>열기</b></a>
-      <a class="chapter track-ai" href="chapter-08-ai-vscode.html"><div class="no range">08–15</div><div><strong>AI 자동화 설정</strong><span>VS Code · Codex · 에이전트 키트 · 블로그 · Meta SNS · Meta 광고</span></div><b>열기</b></a>
+      <a class="chapter track-ai in-class" href="chapter-08-ai-vscode.html"><div class="no range">08–15</div><div><strong>AI 자동화 설정<em class="live">수업 진행</em></strong><span>VS Code · Codex · 에이전트 키트 · 블로그 · Meta SNS · Meta 광고</span></div><b>열기</b></a>
       <a class="chapter track-content" href="social-content-training.html"><div class="no">16</div><div><strong>소셜 콘텐츠 게시 실습</strong><span>Instagram 게시물 · Reels · Threads</span></div><b>열기</b></a>
       <a class="chapter track-support" href="chapter-09-startpackage.html"><div class="no">17</div><div><strong>스타트패키지</strong><span>로고 · 홈페이지 10종 · 인쇄물</span></div><b>열기</b></a>
       <a class="chapter track-support" href="chapter-10-marketing-support.html"><div class="no">18</div><div><strong>Meta 마케팅 지원사항</strong><span>10주 기본 지원 · 광고운영대행 · 콘텐츠대행</span></div><b>열기</b></a>
@@ -51,7 +60,7 @@
   </script>
   <script>
     (()=>{
-      const COUNTS={"chapter-01-online-db.html":36,"chapter-02-facebook-page.html":15,"chapter-03-instagram-account.html":30,"chapter-04-account-integration.html":27,"chapter-05-ad-payment.html":18,"chapter-06-advertiser-safety.html":14,"chapter-07-ad-settings.html":25,"chapter-07b-ad-form.html":18,"chapter-08-ai-vscode.html":23,"chapter-08b-ai-codex.html":24,"chapter-08c-ai-session.html":13,"chapter-08d-ai-kit.html":18,"chapter-08e-blog-setup.html":32,"chapter-08f-blog-write.html":22,"chapter-08g-sns.html":20,"chapter-08h-ads.html":16,"social-01-instagram-post.html":14,"social-02-instagram-reels.html":14,"social-03-threads.html":15,"chapter-09-startpackage.html":21,"chapter-10-marketing-support.html":16,"chapter-11-submission-guide.html":14,"chapter-12-rules-costs.html":20,"chapter-13-alert-setup.html":9};
+      const COUNTS={"chapter-01-online-db.html":36,"chapter-02-facebook-page.html":15,"chapter-03-instagram-account.html":30,"chapter-04-account-integration.html":27,"chapter-05-ad-payment.html":18,"chapter-06-advertiser-safety.html":14,"chapter-07-ad-settings.html":25,"chapter-07b-ad-form.html":18,"chapter-08-ai-vscode.html":29,"chapter-08b-ai-codex.html":24,"chapter-08c-ai-session.html":13,"chapter-08d-ai-kit.html":18,"chapter-08e-blog-setup.html":32,"chapter-08f-blog-write.html":22,"chapter-08g-sns.html":20,"chapter-08h-ads.html":16,"social-01-instagram-post.html":14,"social-02-instagram-reels.html":14,"social-03-threads.html":15,"chapter-09-startpackage.html":21,"chapter-10-marketing-support.html":16,"chapter-11-submission-guide.html":14,"chapter-12-rules-costs.html":20,"chapter-13-alert-setup.html":9};
       const SOCIAL=['social-01-instagram-post.html','social-02-instagram-reels.html','social-03-threads.html'];
       const GROUPS={'chapter-08-ai-vscode.html':['chapter-08-ai-vscode.html','chapter-08b-ai-codex.html','chapter-08c-ai-session.html','chapter-08d-ai-kit.html','chapter-08e-blog-setup.html','chapter-08f-blog-write.html','chapter-08g-sns.html','chapter-08h-ads.html'],'social-content-training.html':SOCIAL,'chapter-07-ad-settings.html':['chapter-07-ad-settings.html','chapter-07b-ad-form.html']};
       let data={};try{data=JSON.parse(localStorage.getItem('polarad-course-progress')||'{}')}catch{}
@@ -71,7 +80,7 @@
       if(last&&last.file){
         const card=cards.find(item=>(GROUPS[item.getAttribute('href')]||[item.getAttribute('href')]).includes(last.file));
         const resume=document.querySelector('#resume');
-        if(card&&resume){resume.href=`${last.file}#/${last.scene}`;resume.textContent=`이어서 보기 · ${card.querySelector('.no').textContent} ${card.querySelector('strong').textContent} ${last.scene}장면`;resume.hidden=false}
+        if(card&&resume){resume.href=`${last.file}#/${last.scene}`;resume.textContent=`이어서 보기 · ${card.querySelector('.no').textContent} ${card.querySelector('strong').firstChild.textContent} ${last.scene}장면`;resume.hidden=false}
       }
     })();
   </script>

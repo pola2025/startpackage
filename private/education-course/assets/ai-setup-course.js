@@ -301,14 +301,28 @@
     "Windows",
   ];
 
+/* ---------- ChatGPT web (chatgpt.com, Korean UI as of 2026-12) ---------- */
+const gptFav =
+  '<span style="display:block;width:100%;height:100%;border-radius:50%;background:#0d0d0d"></span>';
+const gptProfInner =
+  '<span class="av">홍</span><span><b>홍길동</b><small>무료</small></span>';
+const gptHome = (prof, extra = "") =>
+  chrome(
+    "ChatGPT",
+    gptFav,
+    "chatgpt.com",
+    `<div class="gpt"><aside class="gpt-side"><span class="logo" style="border-radius:50%;background:#0d0d0d"></span><div class="it"><i>✎</i>새 채팅</div><div class="it"><i>⌕</i>채팅 검색</div><div class="it"><i>▣</i>라이브러리</div><div class="it"><i>›_</i>Codex</div><div class="it"><i>▤</i>프로젝트</div><h6>채팅</h6><div class="hist">블로그 글 주제 정리</div><div class="hist">정책자금 공고 요약</div><div class="hist">인스타그램 캡션 다듬기</div>${prof || `<div class="gpt-prof">${gptProfInner}</div>`}</aside><main class="gpt-main"><div class="gpt-top"><b>ChatGPT</b> ⌄<span class="ghost">업그레이드</span></div><h2>오늘은 어떤 생각이 드나요?</h2><div class="gpt-ask">＋ 무엇이든 물어보세요<span class="send">↑</span></div></main>${extra}</div>`,
+  );
+
   /* ----- 08A: VS Code ----- */
   SC.A = [
     {
       cover: 1,
       ey: "CHAPTER 08 · AI AUTOMATION",
       title: "AI 자동화 설정<br><em>VS Code 준비</em>",
-      desc: "AI 에이전트가 일할 작업 공간을 만듭니다. VS Code를 설치하고 bas_mkt 업무 폴더를 연결하는 데까지 실제 화면 순서대로 따라합니다.",
+      desc: "AI 에이전트가 일할 작업 공간을 만듭니다. ChatGPT Plus 구독 안내와 AI 기본 용어를 먼저 확인한 뒤, VS Code를 설치하고 bas_mkt 업무 폴더를 연결하는 데까지 실제 화면 순서대로 따라합니다.",
       route: [
+        "Plus 구독 · 용어",
         "VS Code 설치",
         "bas_mkt 폴더 만들기",
         "구글 로그인",
@@ -317,10 +331,76 @@
     },
     {
       concept: 1,
+      ey: "BEFORE CLASS",
+      title: "ChatGPT Plus<br><em>구독 권장</em>",
+      desc: "이 교육은 Codex(ChatGPT) 기준으로 최적화되어 있습니다. 수업에서 AI 자동화를 같이 실습하려면 ChatGPT Plus 구독을 권장합니다.",
+      note: "구독은 의무가 아닙니다. 각자 상황에 맞게 판단해 결정합니다.",
+      html: `<div class="cards two"><div class="card on"><small>RECOMMENDED</small><strong>ChatGPT Plus</strong><p>수업 시간에 강사와 같은 화면으로 자동화를 따라 하려면 Plus 구독이 필요합니다.</p></div><div class="card"><small>YOUR CHOICE</small><strong>구독은 자율 결정</strong><p>다른 AI 에이전트를 이미 쓰고 있거나 구독을 원하지 않으면 각자 판단해 결정합니다.</p></div><div class="card warn"><small>OTHER AGENTS</small><strong>Claude Code · Gemini 등</strong><p>Codex(ChatGPT)가 아닌 다른 구독은 교육 내용을 그대로 적용하기 어려울 수 있습니다.</p></div><div class="card"><small>TIP</small><strong>교육 화면 캡처로 요청</strong><p>교육 화면을 캡처해 쓰고 있는 에이전트에게 주면 같은 작업을 요청해 볼 수는 있습니다. 다만 교육은 Codex 기준으로 만들었습니다.</p></div></div>`,
+    },
+    {
+      concept: 1,
+      ey: "AI TERMS 1",
+      title: "AI 기본 용어<br><em>누가 일하나</em>",
+      desc: "에이전트에게 일을 맡길 때 자주 나오는 말입니다. 수업 중에 모르는 용어가 나오면 이 화면으로 돌아와 확인합니다.",
+      html: `<div class="gloss"><div><b>AI 모델<small>MODEL</small></b><span>질문을 이해하고 답을 만드는 AI의 두뇌입니다. 09장에서 GPT-6.2-Sol 모델을 고릅니다.</span></div><div><b>에이전트<small>AGENT</small></b><span>대답만 하는 채팅과 달리 파일을 만들고 프로그램을 실행해 맡긴 일을 끝까지 처리하는 AI입니다.</span></div><div><b>Codex<small>코덱스</small></b><span>OpenAI가 만든 에이전트입니다. ChatGPT 계정으로 로그인해 VS Code 터미널에서 실행합니다.</span></div><div><b>프롬프트<small>PROMPT</small></b><span>에이전트에게 보내는 요청 문장입니다. 교육 화면에 있는 문장을 복사해 붙여 넣으면 됩니다.</span></div><div><b>터미널<small>TERMINAL</small></b><span>글자로 명령을 입력하는 창입니다. 이 창에 codex를 입력하면 Codex가 켜집니다.</span></div></div>`,
+    },
+    {
+      concept: 1,
+      ey: "AI TERMS 2",
+      title: "AI 기본 용어<br><em>얼마나 쓰나</em>",
+      desc: "구독과 사용량에 관련된 말입니다. 세션과 사용 한도는 10장에서 화면과 함께 자세히 다룹니다.",
+      html: `<div class="gloss"><div><b>구독<small>SUBSCRIPTION</small></b><span>매달 요금을 내고 유료 기능을 쓰는 방식입니다. ChatGPT Plus 구독에 Codex 사용량이 포함됩니다.</span></div><div><b>토큰<small>TOKEN</small></b><span>AI가 글을 읽고 쓰는 단위입니다. 대화와 작업이 길수록 토큰을 많이 써서 사용 한도가 빨리 줄어듭니다.</span></div><div><b>세션<small>SESSION</small></b><span>codex를 실행해 대화를 시작하고 끝낼 때까지가 세션 하나입니다. 한 세션에는 한 가지 일을 맡깁니다.</span></div><div><b>컨텍스트<small>CONTEXT</small></b><span>한 세션에서 Codex가 기억하는 대화 내용입니다. 남은 양은 화면 아래 context left로 확인합니다.</span></div><div><b>사용 한도<small>USAGE LIMIT</small></b><span>요금제마다 정해진 사용량입니다. 5시간 한도와 주간 한도가 있고, 다 쓰면 초기화될 때까지 멈춥니다.</span></div></div>`,
+    },
+    {
+      ey: "PLUS 01",
+      title: "ChatGPT에<br><em>로그인</em>",
+      desc: "Chrome에서 chatgpt.com에 접속해 로그인합니다. 로그인되면 왼쪽 아래 프로필 이름을 누릅니다.",
+      mode: "왼쪽 아래 프로필 이름 클릭",
+      tone: "set",
+      note: "<b>Codex에 로그인할 계정과 같은 계정으로 구독합니다.</b> 화면 위쪽의 업그레이드 버튼을 눌러도 같은 요금제 창이 열립니다.",
+      copy: [{ label: "접속 주소", code: "https://chatgpt.com" }],
+      links: [{ label: "ChatGPT 열기", href: "https://chatgpt.com" }],
+      screen: (n) =>
+        gptHome(tg(gptProfInner, n, "프로필 이름 클릭", "gpt-prof", "div")),
+    },
+    {
+      ey: "PLUS 02",
+      title: "프로필 메뉴에서<br><em>플랜 업그레이드</em>",
+      desc: "프로필 메뉴가 열리면 플랜 업그레이드를 누릅니다. 플랜 업그레이드 창이 열립니다.",
+      mode: "플랜 업그레이드 클릭",
+      tone: "set",
+      note: "계정에 따라 이 자리에 Plus 무료 체험하기나 혜택 받기가 보일 수 있습니다. 그때는 그 항목을 누릅니다.",
+      copy: [
+        {
+          label: "요금제 창 바로 열기 · 로그인한 상태에서",
+          code: "https://chatgpt.com/#pricing",
+        },
+      ],
+      screen: (n) =>
+        gptHome(
+          "",
+          `<div class="gpt-pop"><div class="row"><span class="gpt-prof" style="padding:0;margin:0">${gptProfInner}</span></div><hr>${tg('<i>✦</i>플랜 업그레이드', n, "플랜 업그레이드", "row", "div")}<div class="row"><i>◐</i>개인 설정</div><div class="row"><i>☺</i>프로필</div><div class="row"><i>⚙</i>설정</div><hr><div class="row"><i>?</i>도움말<em>›</em></div><div class="row"><i>↪</i>로그아웃</div></div>`,
+        ),
+    },
+    {
+      ey: "PLUS 03",
+      title: "요금제 창에서<br><em>Plus 선택</em>",
+      desc: "플랜 업그레이드 창의 개인용 탭에서 ChatGPT Plus 카드의 Plus로 업그레이드 버튼을 누릅니다.",
+      mode: "Plus로 업그레이드 클릭 · 결제는 본인 판단",
+      tone: "warn",
+      note: "<b>교육에서 안내하는 범위는 여기까지입니다.</b> 버튼을 누르면 결제 화면으로 넘어가고, 결제는 각자 판단해 진행합니다. 버튼 이름은 Plus 사용하기로 보일 수 있고, 금액은 2026년 12월 기준입니다.",
+      screen: (n) =>
+        gptHome(
+          "",
+          `<div class="gpt-dim"></div><div class="gpt-modal"><span class="x">✕</span><h3>플랜 업그레이드</h3><div class="gpt-seg"><span class="on">개인용</span><span>비즈니스</span></div><div class="gpt-plans" style="grid-template-columns:repeat(2,minmax(0,31cqw));justify-content:center"><div class="gpt-plan"><h4>무료</h4><div class="price"><small>₩</small><b>0</b><small>/ 월</small></div><p>ChatGPT를 사용해 보세요</p><div class="btn cur">현재 플랜</div><ul><li>일상적인 텍스트 채팅 무제한 이용</li><li>이미지 생성 기능 제한적 이용</li><li>제한된 메모리 및 저장 공간</li><li>광고 포함</li></ul></div><div class="gpt-plan pop"><h4>ChatGPT Plus<em>추천</em></h4><div class="price"><small>₩</small><b>29,000</b><small>/ 월<br>(VAT 포함)</small></div><p>고급 기능</p>${tg("Plus로 업그레이드", n, "Plus로 업그레이드", "btn pl", "div")}<ul><li>복잡한 작업을 위한 고급 모델</li><li>코딩 자동화를 위한 Codex</li><li>앱과 파일을 넘나드는 에이전트 작업</li><li>확장된 메모리와 20GB의 저장 공간</li><li>광고 없음</li></ul></div></div><div class="gpt-foot">모든 플랜 보기</div></div>`,
+        ),
+    },
+    {
+      concept: 1,
       ey: "BEFORE YOU START",
       title: "시작 전에<br><em>준비할 것</em>",
-      desc: "08~15장 AI 자동화 전체(블로그, Meta SNS, Meta 광고)에는 노트북과 ChatGPT Plus 이상 구독이 필요합니다. 08장·09장·10장을 순서대로 따라하면 Codex를 켜고 모델과 권한까지 설정한 상태가 됩니다.",
-      html: `<div class="cards two"><div class="card"><small>LAPTOP</small><strong>노트북 (Windows 10 · 11)</strong><p>자동화는 이 노트북이 켜져 있을 때 실행됩니다. 휴대폰으로는 설정할 수 없습니다.</p></div><div class="card"><small>GOOGLE</small><strong>Google 계정</strong><p>VS Code 첫 화면에서 구글로 로그인할 때 사용합니다.</p></div><div class="card on"><small>CHATGPT</small><strong>ChatGPT Plus 이상 구독</strong><p>Codex는 ChatGPT 계정으로 로그인합니다. Plus 이상 구독이 있어야 자동화를 진행할 수 있습니다.</p></div><div class="card"><small>ORDER</small><strong>08장 → 09장 → 10장</strong><p>VS Code 준비 → Codex 설치·설정 → 세션과 사용 한도 순서입니다.</p></div></div>`,
+      desc: "08~15장 AI 자동화 전체(블로그, Meta SNS, Meta 광고)에는 노트북이 필요하고, ChatGPT Plus 구독을 권장합니다. 08장·09장·10장을 순서대로 따라하면 Codex를 켜고 모델과 권한까지 설정한 상태가 됩니다.",
+      html: `<div class="cards two"><div class="card"><small>LAPTOP</small><strong>노트북 (Windows 10 · 11)</strong><p>자동화는 이 노트북이 켜져 있을 때 실행됩니다. 휴대폰으로는 설정할 수 없습니다.</p></div><div class="card"><small>GOOGLE</small><strong>Google 계정</strong><p>VS Code 첫 화면에서 구글로 로그인할 때 사용합니다.</p></div><div class="card on"><small>CHATGPT</small><strong>ChatGPT Plus 구독 권장</strong><p>Codex는 ChatGPT 계정으로 로그인합니다. 수업에서 자동화를 같이 실습하려면 Plus 구독을 권장합니다.</p></div><div class="card"><small>ORDER</small><strong>08장 → 09장 → 10장</strong><p>VS Code 준비 → Codex 설치·설정 → 세션과 사용 한도 순서입니다.</p></div></div>`,
     },
     {
       ey: "STEP 01",
