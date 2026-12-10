@@ -10,6 +10,10 @@
   let cleanupTimer=0;
   let savedNext='';
   let savedPrevious='';
+  // 자동 확대는 기본 꺼짐(수업 중 강사가 직접 넘김). 켜면 장면마다 잠시 뒤 확대하고 첫 다음 클릭도 확대한다.
+  const autoKey='polarad-course-auto-zoom';
+  let auto=false;
+  try{auto=localStorage.getItem(autoKey)==='on'}catch{}
 
   const currentSlide=()=>document.querySelector('.slide.active');
   const slideNumber=slide=>slides.indexOf(slide)+1;
@@ -300,6 +304,7 @@
 
   function scheduleDetail(){
     clearTimeout(autoTimer);
+    if(!auto)return;
     const slide=currentSlide();
     const target=slide&&findSurface(slide)&&findTarget(slide);
     if(!target||targetReadable(target))return;
@@ -309,7 +314,7 @@
   document.addEventListener('click',event=>{
     const target=event.target;
     if(target.closest('#prev')&&layer){event.preventDefault();event.stopImmediatePropagation();closeDetail();return}
-    if(target.closest('#next')){if(layer){releaseDetailForNavigation();return}if(openDetail()){event.preventDefault();event.stopImmediatePropagation()}return}
+    if(target.closest('#next')){if(layer){releaseDetailForNavigation();return}if(auto&&openDetail()){event.preventDefault();event.stopImmediatePropagation()}return}
     if(target.closest('#replay')){closeDetail();setTimeout(scheduleDetail,0);return}
     const action=target.closest('.slide.active [data-go],.slide.active .target,.slide.active .hotspot');
     if(action&&layer){releaseDetailForNavigation();return}
@@ -321,7 +326,7 @@
   document.addEventListener('keydown',event=>{
     if(event.repeat)return;
     if(previousKeys.has(event.key)&&layer){event.preventDefault();event.stopImmediatePropagation();closeDetail();return}
-    if(nextKeys.has(event.key)){if(layer){releaseDetailForNavigation();return}if(openDetail()){event.preventDefault();event.stopImmediatePropagation()}}
+    if(nextKeys.has(event.key)){if(layer){releaseDetailForNavigation();return}if(auto&&openDetail()){event.preventDefault();event.stopImmediatePropagation()}}
   },true);
 
   const observer=new MutationObserver(()=>{
@@ -331,4 +336,20 @@
   });
   slides.forEach(slide=>observer.observe(slide,{attributes:true,attributeFilter:['class']}));
   scheduleDetail();
+
+  const autoButton=document.createElement('button');
+  autoButton.type='button';
+  autoButton.id='auto-zoom';
+  const paintAuto=()=>{autoButton.textContent=auto?'자동 확대 켬':'자동 확대 끔';autoButton.setAttribute('aria-pressed',String(auto));autoButton.title=auto?'누르면 수동 확대로 바꿉니다. 화면 속 표시된 버튼을 누르면 확대됩니다.':'누르면 장면마다 자동으로 확대합니다.'};
+  paintAuto();
+  autoButton.addEventListener('click',()=>{
+    auto=!auto;
+    try{localStorage.setItem(autoKey,auto?'on':'off')}catch{}
+    paintAuto();
+    autoButton.blur();
+    if(auto)scheduleDetail();else clearTimeout(autoTimer);
+  });
+  // chapter-navigation.js 가 하단 버튼 순서를 다시 잡은 뒤에 전체 화면 버튼 옆에 둔다.
+  const placeAuto=()=>{const full=document.querySelector('.bottom #full');if(full)full.after(autoButton);else nextButton.parentElement.append(autoButton)};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',placeAuto,{once:true});else setTimeout(placeAuto,0);
 })();

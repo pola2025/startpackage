@@ -286,3 +286,38 @@
   document.addEventListener('click',()=>{close();closeAssistant()});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'){close();closeAssistant()}});
 })();
+
+// 전체 화면에서 챕터를 옮기면 문서가 바뀌어 전체 화면이 풀린다. 전체 화면일 때는 다음 문서를 같은 화면 위 iframe 에 열어 유지한다.
+// shortcut: Navigation API 가 없는 브라우저는 예전처럼 챕터를 옮길 때 전체 화면이 풀린다.
+(()=>{
+  const host=window.frameElement?.classList.contains('course-stage')?window.parent:null;
+  if(host){
+    // 무대 안에서 페이지 전체 화면을 요청하면 바깥 전체 화면을 끈다(바깥 문서가 지금 챕터로 옮겨 감). 영상 크게 보기 같은 요소 전체 화면은 그대로 둔다.
+    const own=Element.prototype.requestFullscreen;
+    Element.prototype.requestFullscreen=function(...args){return this===document.documentElement||this.contains(document.querySelector('.bottom'))?host.document.exitFullscreen():own.apply(this,args)};
+    return;
+  }
+  if(window.top!==window||!('navigation' in window))return;
+  const folder=location.pathname.slice(0,location.pathname.lastIndexOf('/')+1);
+  let stage=null;
+  navigation.addEventListener('navigate',event=>{
+    if(!document.fullscreenElement||stage||event.destination.sameDocument||!event.cancelable||event.navigationType==='traverse'||event.downloadRequest!==null)return;
+    const url=new URL(event.destination.url);
+    if(url.origin!==location.origin||!url.pathname.startsWith(folder)||!url.pathname.endsWith('.html'))return;
+    event.preventDefault();
+    stage=document.createElement('iframe');
+    stage.className='course-stage';
+    stage.title='교육 화면';
+    stage.allow='fullscreen';
+    stage.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;margin:0;z-index:2147483647;background:#fff';
+    stage.addEventListener('load',()=>stage.contentWindow.focus());
+    stage.src=url.href;
+    document.fullscreenElement.append(stage);
+  });
+  document.addEventListener('fullscreenchange',()=>{
+    if(document.fullscreenElement||!stage)return;
+    let next=null;
+    try{next=stage.contentWindow.location.href}catch{}
+    if(next&&next!=='about:blank')location.href=next;else{stage.remove();stage=null}
+  });
+})();
