@@ -285,6 +285,13 @@
           "prismaRequired": false
         },
         {
+          "name": "guideVideoWatchedAt",
+          "type": "DateTime",
+          "array": false,
+          "nullable": true,
+          "prismaRequired": false
+        },
+        {
           "name": "createdAt",
           "type": "DateTime",
           "array": false,

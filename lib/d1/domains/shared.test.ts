@@ -62,6 +62,14 @@ describe("shared D1 operations", () => {
     })).rejects.toMatchObject({ status: 429 });
   });
 
+  it("keeps the first time the guide video was watched to the end", async () => {
+    const { db, sqlite } = setup();
+    await sharedOperation(db, "shared-domain/guide-video-watched", { userId: "user-a", now: 5_000 });
+    await sharedOperation(db, "shared-domain/guide-video-watched", { userId: "user-a", now: 9_000 });
+    const row = sqlite.prepare("SELECT guideVideoWatchedAt FROM users WHERE id = 'user-a'").get() as { guideVideoWatchedAt: number };
+    expect(row.guideVideoWatchedAt).toBe(5_000);
+  });
+
   it("sends a temporary password even when SMS consent is off", async () => {
     const { db, sqlite } = setup();
     sqlite.exec("UPDATE users SET SMS수신동의 = 0 WHERE id = 'user-a'");

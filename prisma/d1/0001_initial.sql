@@ -49,6 +49,7 @@ CREATE TABLE "users" (
   "naverAdSettingEndDate" INTEGER,
   "homepageCompleted" INTEGER NOT NULL DEFAULT 0 CHECK ("homepageCompleted" IN (0, 1)),
   "homepageCompletedAt" INTEGER,
+  "guideVideoWatchedAt" INTEGER,
   "createdAt" INTEGER NOT NULL DEFAULT (unixepoch('now') * 1000),
   "updatedAt" INTEGER NOT NULL,
   FOREIGN KEY ("cohortId") REFERENCES "cohorts" ("id") ON DELETE RESTRICT ON UPDATE CASCADE

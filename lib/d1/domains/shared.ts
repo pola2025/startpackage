@@ -9,6 +9,7 @@ export type SharedOperation =
   | "profile-user"
   | "notification-user-context"
   | "user-slack-channel-update"
+  | "guide-video-watched"
   | "password-reset-start"
   | "dashboard-context"
   | "scheduled-notification-page"
@@ -196,6 +197,14 @@ async function updateSlackChannel(db: Database, input: SharedInput): Promise<unk
   const slackChannelId = requiredString(input, "slackChannelId", 128);
   await write(db, 'UPDATE "users" SET "slackChannelId" = ?, "updatedAt" = ? WHERE "id" = ?', [slackChannelId, now(input), userId]);
   return profileUser(db, { userId });
+}
+
+// 처음 끝까지 본 시각만 남긴다. 다시 봐도 값이 바뀌지 않는다.
+async function markGuideVideoWatched(db: Database, input: SharedInput): Promise<unknown> {
+  const userId = safeId(input, "userId");
+  const at = now(input);
+  await write(db, 'UPDATE "users" SET "guideVideoWatchedAt" = ?, "updatedAt" = ? WHERE "id" = ? AND "guideVideoWatchedAt" IS NULL', [at, at, userId]);
+  return { success: true };
 }
 
 async function startPasswordReset(db: Database, input: SharedInput): Promise<unknown> {
@@ -399,6 +408,7 @@ export async function sharedOperation(
     case "profile-user": return profileUser(db, input);
     case "notification-user-context": return notificationUserContext(db, input);
     case "user-slack-channel-update": return updateSlackChannel(db, input);
+    case "guide-video-watched": return markGuideVideoWatched(db, input);
     case "password-reset-start": return startPasswordReset(db, input);
     case "dashboard-context": return dashboardContext(db, input);
     case "scheduled-notification-page": return scheduledNotificationPage(db, input);

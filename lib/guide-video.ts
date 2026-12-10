@@ -91,13 +91,23 @@ export function markGuideVideoWatched() {
   } catch {
     // 저장이 막힌 브라우저에서는 기록 없이 넘어간다.
   }
+  // 기기를 바꾸거나 브라우저 기록이 지워져도 다시 묶이지 않게 회원 계정에도 남긴다.
+  try {
+    fetch("/api/user/guide-video-watched", {
+      method: "POST",
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    // 전송 실패는 영상 화면을 막지 않는다.
+  }
 }
 
 /**
  * 휴대폰 화면에서 끝까지 본 기록이 없으면 닫지 못하는 영상으로 띄운다.
- * shortcut: 시청 기록이 기기별 localStorage 라 기기를 바꾸면 다시 본다, 회원별로 한 번만이어야 하면 D1 에 저장한다.
+ * 기록은 회원 계정(users.guideVideoWatchedAt)이 기준이고, 이 기기에 남은 표시도 본 것으로 친다.
  */
-export function needsForcedGuideVideo(): boolean {
+export function needsForcedGuideVideo(watchedOnAccount: boolean): boolean {
+  if (watchedOnAccount) return false;
   try {
     return (
       window.matchMedia("(max-width: 767px)").matches &&

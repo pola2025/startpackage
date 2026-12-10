@@ -504,6 +504,9 @@ export default async function UserDashboard() {
       {/* 시작 안내 영상: 29기(2026-11-25 개강)부터 첫 진입 때 한 번 */}
       <GuideVideoAutoOpen
         eligible={isGuideVideoAutoOpenCohort(user.cohort?.교육시작일)}
+        watched={Boolean(
+          (user as { guideVideoWatchedAt?: unknown }).guideVideoWatchedAt,
+        )}
       />
 
       {/* 진행 현황과 기존 제출·지원 마감 안내 */}

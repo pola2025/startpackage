@@ -199,7 +199,14 @@ export function GuideVideoBanner({ onOpen }: { onOpen: () => void }) {
 
 // 대상 기수의 대시보드 첫 진입 때 한 번만 띄운다. 닫으면 다시 자동으로 뜨지 않는다.
 // 휴대폰에서는 끝까지 본 기록이 생길 때까지 들어올 때마다 닫지 못하게 띄운다.
-export function GuideVideoAutoOpen({ eligible }: { eligible: boolean }) {
+export function GuideVideoAutoOpen({
+  eligible,
+  watched = false,
+}: {
+  eligible: boolean;
+  /** 회원 계정에 끝까지 본 기록이 있는지 */
+  watched?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const [mustWatch, setMustWatch] = useState(false);
 
@@ -207,12 +214,12 @@ export function GuideVideoAutoOpen({ eligible }: { eligible: boolean }) {
     if (!eligible) return;
     // 다른 안내 창이 이미 떠 있으면 겹치지 않게 이번에는 띄우지 않는다.
     if (document.querySelector('[role="dialog"]')) return;
-    const forced = needsForcedGuideVideo();
+    const forced = needsForcedGuideVideo(watched);
     if (!claimGuideVideoAutoOpen() && !forced) return;
     setMustWatch(forced);
     holdOtherAutoPopups();
     setOpen(true);
-  }, [eligible]);
+  }, [eligible, watched]);
 
   // 영상이 떠 있는 채로 화면을 벗어나도 기다리던 팝업이 뜨게 한다.
   useEffect(() => {

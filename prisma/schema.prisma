@@ -102,6 +102,7 @@ model User {
   // 홈페이지 설정 (완료/미완료)
   homepageCompleted   Boolean   @default(false) // 홈페이지 완료 여부
   homepageCompletedAt DateTime? // 홈페이지 완료일 (완료 버튼 누른 시점)
+  guideVideoWatchedAt DateTime? // 시작 안내 영상을 끝까지 본 시각
 
   // 관계
   submission                Submission?

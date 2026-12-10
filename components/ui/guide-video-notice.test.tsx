@@ -209,6 +209,17 @@ describe("GuideVideoNotice", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
+  it("on another phone does not force the video when the account already has a watched record", async () => {
+    localStorage.setItem(GUIDE_VIDEO_SEEN_KEY, "2026-12-01");
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn(() => ({ matches: true })),
+    );
+    render(<GuideVideoAutoOpen eligible watched />);
+    await act(async () => {});
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
   it("keeps the screen working when storage is blocked", async () => {
     vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
       throw new Error("blocked");
