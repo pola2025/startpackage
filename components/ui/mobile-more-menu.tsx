@@ -214,7 +214,7 @@ export function MobileMoreMenu({
               openGuideVideoAfterClose.current = true;
               close();
             }}
-            className="flex w-full items-center gap-3 px-4 py-3 rounded-xl text-left transition-colors touch-target text-gray-700 hover:bg-gray-100"
+            className="flex w-full items-center gap-3 px-4 py-3 rounded-xl text-left transition-colors touch-target border border-gold-300 bg-gold-50 text-navy-900 hover:bg-gold-100"
           >
             <PlayCircle className="w-5 h-5" />
             <span className="flex-1 font-medium">시작 안내 영상</span>

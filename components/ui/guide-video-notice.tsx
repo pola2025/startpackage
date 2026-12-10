@@ -16,23 +16,33 @@ import {
   claimGuideVideoAutoOpen,
   formatChapterTime,
   holdOtherAutoPopups,
+  markGuideVideoWatched,
+  needsForcedGuideVideo,
   releaseOtherAutoPopups,
 } from "@/lib/guide-video";
 
 interface GuideVideoDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** 끝까지 보기 전에는 닫기와 앞으로 건너뛰기를 막는다 */
+  mustWatch?: boolean;
+  onWatched?: () => void;
 }
 
 // 왼쪽(모바일은 위) 영상, 오른쪽(모바일은 아래) 구간 목록
 export function GuideVideoDialog({
   open,
   onOpenChange,
+  mustWatch = false,
+  onWatched,
 }: GuideVideoDialogProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [active, setActive] = useState(0);
+  // 이어서 재생해 도달한 가장 먼 위치. 건너뛰기로는 늘지 않는다.
+  const watchedUntil = useRef(0);
 
   const handleOpenChange = (next: boolean) => {
+    if (!next && mustWatch) return;
     if (!next) {
       videoRef.current?.pause();
       setActive(0);
@@ -65,13 +75,20 @@ export function GuideVideoDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="flex max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-5xl flex-col gap-0 overflow-hidden rounded-xl bg-white p-0 sm:rounded-xl">
+      <DialogContent
+        className={cn(
+          "flex max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-5xl flex-col gap-0 overflow-hidden rounded-xl bg-white p-0 sm:rounded-xl",
+          mustWatch && "[&>button:last-child]:hidden",
+        )}
+      >
         <DialogHeader className="border-b border-gray-200 px-5 py-4 pr-12 text-left">
           <DialogTitle className="text-base text-navy-900">
             {GUIDE_VIDEO.title}
           </DialogTitle>
           <DialogDescription className="text-xs">
-            {GUIDE_VIDEO.durationLabel} · 구간을 누르면 그 장면부터 재생됩니다
+            {mustWatch
+              ? `${GUIDE_VIDEO.durationLabel} · 처음 한 번은 끝까지 보셔야 닫을 수 있습니다`
+              : `${GUIDE_VIDEO.durationLabel} · 구간을 누르면 그 장면부터 재생됩니다`}
           </DialogDescription>
         </DialogHeader>
 
@@ -98,9 +115,22 @@ export function GuideVideoDialog({
               controls
               playsInline
               preload="metadata"
-              onTimeUpdate={(e) =>
-                setActive(activeChapterIndex(e.currentTarget.currentTime))
-              }
+              onTimeUpdate={(e) => {
+                const video = e.currentTarget;
+                const ahead = video.currentTime - watchedUntil.current;
+                if (!video.seeking && ahead > 0 && ahead < 2)
+                  watchedUntil.current = video.currentTime;
+                setActive(activeChapterIndex(video.currentTime));
+              }}
+              onSeeking={(e) => {
+                const video = e.currentTarget;
+                if (mustWatch && video.currentTime > watchedUntil.current + 1)
+                  video.currentTime = watchedUntil.current;
+              }}
+              onEnded={() => {
+                markGuideVideoWatched();
+                onWatched?.();
+              }}
               className="aspect-video w-full"
             />
           </div>
@@ -168,14 +198,18 @@ export function GuideVideoBanner({ onOpen }: { onOpen: () => void }) {
 }
 
 // 대상 기수의 대시보드 첫 진입 때 한 번만 띄운다. 닫으면 다시 자동으로 뜨지 않는다.
+// 휴대폰에서는 끝까지 본 기록이 생길 때까지 들어올 때마다 닫지 못하게 띄운다.
 export function GuideVideoAutoOpen({ eligible }: { eligible: boolean }) {
   const [open, setOpen] = useState(false);
+  const [mustWatch, setMustWatch] = useState(false);
 
   useEffect(() => {
     if (!eligible) return;
     // 다른 안내 창이 이미 떠 있으면 겹치지 않게 이번에는 띄우지 않는다.
     if (document.querySelector('[role="dialog"]')) return;
-    if (!claimGuideVideoAutoOpen()) return;
+    const forced = needsForcedGuideVideo();
+    if (!claimGuideVideoAutoOpen() && !forced) return;
+    setMustWatch(forced);
     holdOtherAutoPopups();
     setOpen(true);
   }, [eligible]);
@@ -190,6 +224,8 @@ export function GuideVideoAutoOpen({ eligible }: { eligible: boolean }) {
   return (
     <GuideVideoDialog
       open={open}
+      mustWatch={mustWatch}
+      onWatched={() => setMustWatch(false)}
       onOpenChange={(next) => {
         setOpen(next);
         // 닫는 것과 같은 렌더에서 기다리던 팝업을 열어 문의 팝업이 끼어들지 않게 한다.

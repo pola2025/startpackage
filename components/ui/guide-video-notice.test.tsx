@@ -12,6 +12,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   GUIDE_VIDEO_SEEN_KEY,
+  GUIDE_VIDEO_WATCHED_KEY,
   releaseOtherAutoPopups,
 } from "@/lib/guide-video";
 import {
@@ -164,6 +165,48 @@ describe("GuideVideoNotice", () => {
 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(localStorage.getItem(GUIDE_VIDEO_SEEN_KEY)).toBeNull();
+  });
+
+  it("on a phone keeps the video open until it has been watched to the end, even after an earlier auto-open", async () => {
+    localStorage.setItem(GUIDE_VIDEO_SEEN_KEY, "2026-12-01");
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn(() => ({ matches: true })),
+    );
+    render(<GuideVideoAutoOpen eligible />);
+    await screen.findByRole("heading", { name: VIDEO_TITLE });
+
+    // 닫기 버튼·Esc 로 닫히지 않는다
+    fireEvent.click(screen.getByText("Close"));
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+
+    // 이어서 본 곳보다 앞으로 건너뛰면 되돌린다
+    const video = videoElement();
+    video.currentTime = 1;
+    fireEvent.timeUpdate(video);
+    video.currentTime = 200;
+    fireEvent.seeking(video);
+    expect(video.currentTime).toBe(1);
+
+    fireEvent.ended(video);
+    expect(localStorage.getItem(GUIDE_VIDEO_WATCHED_KEY)).toBeTruthy();
+    fireEvent.click(screen.getByText("Close"));
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+    );
+  });
+
+  it("on a phone does not force the video once it has been watched", async () => {
+    localStorage.setItem(GUIDE_VIDEO_SEEN_KEY, "2026-12-01");
+    localStorage.setItem(GUIDE_VIDEO_WATCHED_KEY, "2026-12-01");
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn(() => ({ matches: true })),
+    );
+    render(<GuideVideoAutoOpen eligible />);
+    await act(async () => {});
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("keeps the screen working when storage is blocked", async () => {

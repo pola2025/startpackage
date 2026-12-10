@@ -82,6 +82,32 @@ export function claimGuideVideoAutoOpen(): boolean {
   }
 }
 
+/** 영상을 끝까지 본 기기에 남기는 표시 */
+export const GUIDE_VIDEO_WATCHED_KEY = "sp-guide-video-01-watched";
+
+export function markGuideVideoWatched() {
+  try {
+    localStorage.setItem(GUIDE_VIDEO_WATCHED_KEY, new Date().toISOString());
+  } catch {
+    // 저장이 막힌 브라우저에서는 기록 없이 넘어간다.
+  }
+}
+
+/**
+ * 휴대폰 화면에서 끝까지 본 기록이 없으면 닫지 못하는 영상으로 띄운다.
+ * shortcut: 시청 기록이 기기별 localStorage 라 기기를 바꾸면 다시 본다, 회원별로 한 번만이어야 하면 D1 에 저장한다.
+ */
+export function needsForcedGuideVideo(): boolean {
+  try {
+    return (
+      window.matchMedia("(max-width: 767px)").matches &&
+      !localStorage.getItem(GUIDE_VIDEO_WATCHED_KEY)
+    );
+  } catch {
+    return false;
+  }
+}
+
 // ── 다른 자동 팝업과 겹치지 않게 ──
 // 영상이 자동으로 떠 있는 동안 기수 마감 팝업·시안 확인 팝업은 영상이 닫힐 때까지 기다린다.
 // 문의 팝업은 원래 다른 대화상자가 모두 닫힌 뒤에 뜨므로 따로 손대지 않는다.
