@@ -724,26 +724,6 @@ button {
   background: #2d2e30;
   color: #fff;
 }
-.vsc-burger {
-  width: 2.4cqw;
-  height: 2.2cqw;
-  margin-left: 0.6cqw;
-  display: grid;
-  place-items: center;
-  border-radius: 0.35cqw;
-}
-.vsc-burger i {
-  display: block;
-  width: 1.15cqw;
-  height: 0.12cqw;
-  background: #cccccc;
-  box-shadow:
-    0 0.36cqw 0 #cccccc,
-    0 -0.36cqw 0 #cccccc;
-}
-.vsc-burger.open {
-  background: #2d2e30;
-}
 .vsc-nav {
   display: flex;
   gap: 1cqw;

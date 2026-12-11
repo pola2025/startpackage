@@ -133,20 +133,8 @@
       })
       .join("")}</div>`;
   }
-  function burgerPop(subOpen) {
-    const rows = MENUS.map(
-      (m) =>
-        `<div class="${m === subOpen ? "hl" : ""}"><span>${m}</span><span class="chev">›</span></div>`,
-    ).join("");
-    return `<div class="vsc-menu-pop" style="left:.9cqw;top:2.9cqw;min-width:17cqw">${rows}</div>`;
-  }
   function vscTitle(o) {
-    const menu =
-      o.menu !== "full"
-        ? o.burgerTarget
-          ? tg("<i></i>", o.burgerTarget, "☰ 메뉴", "vsc-burger")
-          : `<span class="vsc-burger ${o.burgerOpen ? "open" : ""}"><i></i></span>`
-        : `<div class="vsc-menu">${MENUS.map((m) => `<span class="${o.menuOpen === m ? "open" : ""}">${m}</span>`).join("")}</div>`;
+    const menu = `<div class="vsc-menu">${MENUS.map((m) => (o.menuTarget?.[0] === m ? tg(m, o.menuTarget[1], m) : `<span class="${o.menuOpen === m ? "open" : ""}">${m}</span>`)).join("")}</div>`;
     const close = o.closeTarget
       ? tg("✕", o.closeTarget, "VS Code 닫기 ✕", "x", "i")
       : '<i class="x">✕</i>';
@@ -616,32 +604,29 @@ const gptHome = (prof, extra = "") =>
     },
     {
       ey: "STEP 16",
-      title: "왼쪽 위<br><em>☰ 메뉴</em>",
-      desc: "VS Code 왼쪽 위의 삼선(☰) 메뉴를 누릅니다. 창이 넓으면 ☰ 대신 File · Edit · Selection 메뉴가 그대로 보이는데, 그때는 File을 바로 누릅니다.",
-      mode: "☰ 클릭",
+      title: "맨 위 메뉴에서<br><em>File</em>",
+      desc: "VS Code 맨 위 메뉴 줄에서 File을 누릅니다. 창이 좁아 File · Edit · Selection 메뉴가 보이지 않으면 그 자리에 있는 ···를 누른 뒤 File을 고릅니다.",
+      mode: "File 클릭",
       tone: "set",
       note: "오른쪽 아래에 “언어 팩을 설치하여 표시 언어를 한국어(으)로 변경합니다.” 알림이 뜨면 ✕로 닫습니다. 메뉴를 영어로 유지해야 교육 화면과 같습니다.",
       screen: (n) =>
-        vsc({ menu: "burger", burgerTarget: n, cc: "Search", signed: true }),
+        vsc({ menuTarget: ["File", n], cc: "Search", signed: true }),
     },
     {
       ey: "STEP 17",
       title: "File에서<br><em>Add Folder to Workspace</em>",
-      desc: "☰ 메뉴의 File에 마우스를 올리고, 오른쪽에 펼쳐진 목록에서 Add Folder to Workspace...를 누릅니다.",
+      desc: "펼쳐진 File 메뉴에서 Add Folder to Workspace...를 누릅니다.",
       mode: "File → Add Folder to Workspace...",
       tone: "set",
       note: "Open Folder...가 아니라 그 아래쪽의 Add Folder to Workspace...를 누릅니다. 이렇게 하면 화면 구성이 바뀌지 않아 터미널만 열면 됩니다.",
       screen: (n) =>
         vsc({
-          menu: "burger",
-          burgerOpen: true,
+          menuOpen: "File",
           cc: "Search",
           signed: true,
-          overlay:
-            burgerPop("File") +
-            menuPop(
+          overlay: menuPop(
               FILE_MENU,
-              "left:18.4cqw;top:2.9cqw;min-width:30cqw",
+              "left:2.95cqw;top:2.9cqw;min-width:30cqw",
               "Add Folder to Workspace...",
               n,
               "Add Folder to Workspace...",
@@ -737,22 +722,19 @@ const gptHome = (prof, extra = "") =>
     },
     {
       ey: "STEP 01",
-      title: "☰ → Terminal<br><em>New Terminal</em>",
-      desc: "bas_mkt가 연결된 VS Code에서 ☰ 메뉴의 Terminal에 마우스를 올리고 New Terminal을 누릅니다.",
+      title: "Terminal에서<br><em>New Terminal</em>",
+      desc: "bas_mkt가 연결된 VS Code에서 맨 위 메뉴의 Terminal을 누르고 New Terminal을 누릅니다. 메뉴가 ···로 접혀 있으면 ···를 먼저 누릅니다.",
       mode: "Terminal → New Terminal",
       tone: "set",
       note: "단축키 Ctrl + Shift + ` 로도 열 수 있습니다.",
       screen: (n) =>
         vsc({
-          menu: "burger",
-          burgerOpen: true,
+          menuOpen: "Terminal",
           cc: "Untitled (Workspace)",
           signed: true,
-          overlay:
-            burgerPop("Terminal") +
-            menuPop(
+          overlay: menuPop(
               TERM_MENU,
-              "left:18.4cqw;top:15.5cqw;min-width:30cqw",
+              "left:23.35cqw;top:2.9cqw;min-width:30cqw",
               "New Terminal",
               n,
               "New Terminal",
@@ -822,7 +804,7 @@ const gptHome = (prof, extra = "") =>
       desc: "방금 설치한 codex 명령을 터미널이 알아보도록 VS Code를 오른쪽 위 ✕로 완전히 닫았다가 바탕 화면 아이콘으로 다시 엽니다. bas_mkt 연결은 그대로 유지됩니다.",
       mode: "✕ 닫기 → 다시 실행",
       tone: "warn",
-      note: "다시 연 뒤 ☰ → Terminal → New Terminal로 터미널을 열고 ⛶로 크게 키웁니다.",
+      note: "다시 연 뒤 Terminal → New Terminal로 터미널을 열고 ⛶로 크게 키웁니다.",
       screen: (n) =>
         vsc({
           cc: "Untitled (Workspace)",
@@ -1395,7 +1377,7 @@ const gptHome = (prof, extra = "") =>
     {
       ey: "NEXT DAY",
       title: "다음 날<br><em>다시 시작하기</em>",
-      desc: "VS Code를 열면 bas_mkt 연결이 그대로 유지됩니다. ☰ → Terminal → New Terminal로 터미널을 열고 codex를 입력합니다. 어제 세션을 그대로 이어가려면 codex resume --last를 입력합니다.",
+      desc: "VS Code를 열면 bas_mkt 연결이 그대로 유지됩니다. Terminal → New Terminal로 터미널을 열고 codex를 입력합니다. 어제 세션을 그대로 이어가려면 codex resume --last를 입력합니다.",
       mode: "codex 또는 codex resume --last",
       tone: "set",
       copy: [
