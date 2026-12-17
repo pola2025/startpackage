@@ -1,5 +1,5 @@
 // Bizinfo (기업마당) collector.
-//   node bizinfo.mjs list "<목록 주소>" [--pages 2] [--json]   공고 목록과 접수 상태
+//   node bizinfo.mjs list ["<목록 주소>" | all] [--pages 2] [--json]   공고 목록과 접수 상태(주소가 없으면 금융 분야, all은 전체)
 //   node bizinfo.mjs get "<공고 주소 또는 PBLN_번호>" <글폴더>   공고 요약·본문·첨부를 글폴더\source에 저장
 import fs from "node:fs";
 import path from "node:path";
@@ -7,6 +7,7 @@ import { extractText, htmlToText } from "./lib/extract.mjs";
 
 const HOST = "https://www.bizinfo.go.kr";
 const LIST_BASE = `${HOST}/sii/siia/selectSIIA200View.do`;
+const FINANCE = `${LIST_BASE}?hashCode=01`; // 금융 = 정책자금
 const VIEW_BASE = `${HOST}/sii/siia/selectSIIA200Detail.do`;
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36";
 const MAX_PAGES = 5; // one run reads at most 5 list pages (75 rows)
@@ -58,7 +59,7 @@ function parseList(html) {
 }
 
 function pageUrl(url, page) {
-  const u = new URL(url || LIST_BASE);
+  const u = new URL(url === "all" ? LIST_BASE : url || FINANCE);
   if (!/selectSIIA200View|list\.do/.test(u.pathname)) throw new Error("기업마당 지원사업 목록 주소가 아닙니다.");
   if (/list\.do/.test(u.pathname)) return `${LIST_BASE}?rows=15&cpage=${page}`;
   u.searchParams.set("rows", "15");
@@ -172,7 +173,7 @@ const opt = (name, def) => {
   return i > 0 ? process.argv[i + 1] : def;
 };
 try {
-  if (cmd === "list") await list(a1, Math.min(MAX_PAGES, Math.max(1, +opt("--pages", 1) || 1)), process.argv.includes("--json"));
+  if (cmd === "list") await list(a1?.startsWith("--") ? "" : a1, Math.min(MAX_PAGES, Math.max(1, +opt("--pages", 1) || 1)), process.argv.includes("--json"));
   else if (cmd === "get" && a1 && a2) await get(a1, path.resolve(a2));
   else {
     console.error('사용법: node bizinfo.mjs list "<목록 주소>" [--pages 2] [--json]\n       node bizinfo.mjs get "<공고 주소 또는 PBLN_번호>" <글폴더>');

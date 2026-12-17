@@ -19,6 +19,16 @@ if (existing?.persistent && existing.ses) {
 }
 
 const page = ctx.pages()[0] || (await ctx.newPage());
+// Without "로그인 상태 유지" the session dies with the window and the day is lost, so the login button turns it on first.
+await page.addInitScript(() => {
+  const ensure = (e) => {
+    const box = document.querySelector("#loginStay");
+    const submit = e.type === "click" ? e.target.closest?.("#loginBtn_row, #loginBtn_column") : e.key === "Enter";
+    if (submit && box && !box.checked) box.click();
+  };
+  document.addEventListener("click", ensure, true);
+  document.addEventListener("keydown", ensure, true);
+});
 await page.goto(
   "https://nid.naver.com/nidlogin.login?mode=form&url=" + encodeURIComponent("https://blog.naver.com/MyBlog.naver"),
   { waitUntil: "domcontentloaded" },
@@ -58,6 +68,15 @@ if (!closed) await ctx.close();
 
 if (!auth.persistent) {
   console.error(`[${acct}] 실패 · NID_AUT가 세션 쿠키입니다(로그인 상태 유지 꺼짐). 오늘은 다시 로그인하지 말고 내일 다시 진행합니다.`);
+  process.exit(3);
+}
+
+// Proof that it survives: open the same profile again in the background and read the cookies from disk.
+const again = await openProfile(acct, { headless: true });
+const saved = await nidAuth(again).catch(() => null);
+await again.close();
+if (!saved?.persistent || !saved.ses) {
+  console.error(`[${acct}] 실패 · 로그인은 됐지만 세션이 저장되지 않았습니다. 오늘은 다시 로그인하지 말고 내일 다시 진행합니다.`);
   process.exit(3);
 }
 

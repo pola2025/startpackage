@@ -12,8 +12,8 @@ export const NEED_THREADS = ["threads_basic", "threads_content_publish"];
 
 export async function checkConnection({ api, env, pageId = "" }) {
   const metaToken = env[KEYS.meta], threadsToken = env[KEYS.threads];
-  const missing = [!metaToken && KEYS.meta, !threadsToken && KEYS.threads].filter(Boolean);
-  if (missing.length) return { code: 2, msg: `.env에 ${missing.join(", ")} 값이 없습니다.` };
+  // The Threads token is optional: the course asks for it only when Threads starts.
+  if (!metaToken) return { code: 2, msg: `.env에 ${KEYS.meta} 값이 없습니다.` };
 
   let granted;
   try {
@@ -35,8 +35,8 @@ export async function checkConnection({ api, env, pageId = "" }) {
   const ig = page.instagram_business_account;
   if (!ig?.id) return { code: 5, msg: `페이지 '${page.name}'에 인스타그램 프로페셔널 계정이 연결되어 있지 않습니다.` };
 
-  let th;
-  try {
+  let th = null;
+  if (threadsToken) try {
     th = await api("GET", `${THREADS}/me`, { params: { fields: "id,username", access_token: threadsToken } });
   } catch (e) {
     return { code: 6, msg: `쓰레드 토큰을 Meta가 받지 않았습니다(${e.code || e.status}): ${e.message}` };
@@ -45,10 +45,10 @@ export async function checkConnection({ api, env, pageId = "" }) {
     checkedAt: new Date().toISOString(),
     page: { id: page.id, name: page.name },
     instagram: { id: ig.id, username: ig.username || "" },
-    threads: { id: th.id, username: th.username || "" },
+    threads: th && { id: th.id, username: th.username || "" },
     ads: NEED_ADS.every((p) => granted.includes(p)),
   };
-  return { code: 0, accounts, msg: `[연결 정상] 페이지 '${page.name}' · 인스타 @${accounts.instagram.username} · 쓰레드 @${accounts.threads.username} · 광고 권한 ${accounts.ads ? "있음" : "없음"}` };
+  return { code: 0, accounts, msg: `[연결 정상] 페이지 '${page.name}' · 인스타 @${accounts.instagram.username} · 쓰레드 ${th ? `@${accounts.threads.username}` : "아직 연결 전"} · 광고 권한 ${accounts.ads ? "있음" : "없음"}` };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {

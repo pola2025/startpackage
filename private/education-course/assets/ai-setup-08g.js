@@ -3,8 +3,9 @@
 // Card images come from ./assets/sns-sample/ (rendered by the kit's cards.mjs from the 08F sample post).
 (() => {
   window.AI_SETUP_PARTS = window.AI_SETUP_PARTS || {};
-  window.AI_SETUP_PARTS.G = (h) => {
-    const { tg, chrome, termBase, head, inputLine, footerTyping, tline } = h;
+  // token: 11장(토큰 연동과 광고)이 쓰는 토큰 장면만 돌려준다.
+  window.AI_SETUP_PARTS.G = (h, token = false) => {
+    const { tg, chrome, desk, termBase, head, inputLine, footerTyping, tline } = h;
 
     /* ---------- sample data ---------- */
     const CARD = (i, cls = "") =>
@@ -27,8 +28,8 @@
       "✅ 접수는 자금이 소진될",
       "때까지 받습니다.",
       "",
-      "📝 신청 방법과 준비 서류는",
-      "블로그에 정리했습니다.",
+      "📞 상담 신청은",
+      "프로필 링크에서 받습니다.",
       "",
       "#정책자금 #창원시 #중소기업육성자금 #이차보전",
     ];
@@ -39,15 +40,11 @@
     const THREAD_ADD =
       "신청 직전에 서류를 떼면 기준일이 맞지 않아 다시 발급받는 경우가 많습니다. 공고문의 ‘제출 서류’ 항목에서 발급 기준일부터 확인하시면 시간을 줄일 수 있습니다.";
 
-    const PROMPT_TOKEN = [
-      "Meta SNS 자동화를 연결해 줘.",
-      "시스템사용자 토큰: [메일의 값 붙여 넣기]",
-      "쓰레드 토큰: [메일의 값 붙여 넣기]",
-      "AGENTS.md 7장 순서대로 진행해 줘.",
-    ].join("\n");
+    const PROMPT_TOKEN =
+      "C:\\bas_mkt\\meta-setup.md 파일을 읽고 그대로 설정해 줘.";
+    const PROMPT_POST = "이걸로 게시글 올려 줘";
     const PROMPT_CARDS = [
-      "13장에서 만든 블로그 글로 인스타그램 카드뉴스를 만들어 줘.",
-      "글폴더: C:\\bas_mkt\\posts\\20261017-changwon-sme-fund",
+      "방금 만든 광고와 같은 소재로 인스타그램 카드뉴스를 만들어 줘.",
       "인스타그램과 페이스북 페이지에 함께 올릴 거야.",
     ].join("\n");
     const PROMPT_OWN = [
@@ -55,13 +52,7 @@
       "파일: [이미지·영상 파일 또는 폴더 경로]",
       "전할 내용: [게시물에 담을 내용 한두 줄]",
     ].join("\n");
-    const PROMPT_CONCEPT = [
-      "쓰레드 컨셉을 정할게.",
-      "독자: 정책자금을 알아보는 중소기업·소상공인 대표",
-      "전할 정보: 신청 시기, 준비 서류, 자주 틀리는 조건",
-      "말투: 존댓말, 정보 전달형",
-      "AGENTS.md 7.2 순서대로 진행해 줘.",
-    ].join("\n");
+    const PROMPT_THREADS = "오늘 올릴 쓰레드 글 써 줘.";
     const TODAY = "오늘 올릴 쓰레드 글 4편 준비해 줘";
 
     /* ---------- Gmail ---------- */
@@ -76,8 +67,8 @@
         `<div class="g-mail"><div class="g-mside"><div class="g-compose">✎ 편지쓰기</div><span class="on">받은편지함</span><span>별표편지함</span><span>보낸편지함</span></div>
         <div class="g-mbody"><h4>[폴라애드] Meta 자동화 연결 토큰 안내</h4>
         <div class="g-from"><i>폴</i><div><b>폴라애드</b><span>나에게</span></div></div>
-        <p>대표님, Meta 자동화 실습에 쓰는 토큰 두 개를 보내 드립니다. 14장 화면 순서대로 Codex에게 그대로 붙여 넣으시면 됩니다.</p>
-        ${tg(`<div class="g-toks">${TOKEN_BOX("시스템사용자 토큰", "EAAB••••••••••••••••••••••••••••••••ZD")}${TOKEN_BOX("쓰레드 토큰", "THAA••••••••••••••••••••••••••••••••QZ")}</div>`, n, "토큰 두 개 복사", "", "div")}
+        <p>대표님, Meta 자동화 실습에 쓰는 토큰 두 개를 보내 드립니다. 11장 화면 순서대로 Codex에게 그대로 붙여 넣으시면 됩니다.</p>
+        <div class="g-toks">${tg(TOKEN_BOX("시스템사용자 토큰", "EAAB••••••••••••••••••••••••••••••••ZD"), n, "시스템사용자 토큰", "", "div")}${TOKEN_BOX("쓰레드 토큰", "THAA••••••••••••••••••••••••••••••••QZ")}</div>
         <p class="g-dim">이 값은 대표님 계정에서만 쓰입니다. 다른 사람에게 전달하지 마세요.</p></div></div>`,
       );
 
@@ -135,7 +126,7 @@
     /* ---------- concept slides ---------- */
     const rolesHtml = `<div class="g-roles">
       <div class="g-roles-col"><h5>직접 하는 일 <em>에이전트 요청 내용 확인</em></h5>
-        <div class="card on"><small>01 · 연결</small><strong>메일의 토큰 두 개를 Codex에게</strong><p>시스템사용자 토큰과 쓰레드 토큰을 붙여 넣고, 연결된 계정이 본인 것인지 확인합니다.</p><span class="g-say">확인</span></div>
+        <div class="card on"><small>01 · 요청</small><strong>교육 화면의 문장을 복사해 보내기</strong><p>11장 광고에 쓴 소재로 카드뉴스를 만들어 달라고 합니다.</p><span class="g-say">복사 → Enter</span></div>
         <div class="card on"><small>02 · 인스타그램 + 페이지</small><strong>검수 화면을 보고 게시 답하기</strong><p>카드뉴스와 캡션을 체크리스트로 확인하고, 올라간 뒤 휴대폰 앱에서 직접 확인합니다.</p><span class="g-say">게시</span></div>
         <div class="card on"><small>03 · 쓰레드</small><strong>컨셉 말하고 샘플 확인하기</strong><p>누구에게 어떤 정보를 어떤 말투로 전할지 말하면, 오늘 올릴 4편을 보고 확인합니다.</p><span class="g-say">확인</span></div>
       </div>
@@ -153,51 +144,40 @@
       <div class="g-spec-item"><div class="g-spec-vis th">08:00<br>11:30<br>15:00<br>18:30</div><div><b>쓰레드 <em>그날 4편</em></b><span>그날 올릴 4편을 그날 설정하면 3시간 30분 간격으로 올라갑니다. 정보 전달형, 첫 글에는 이미지·링크를 넣지 않습니다.</span></div></div>
     </div>`;
 
-    return [
+    const scenes = [
       {
         cover: 1,
-        ey: "CHAPTER 14 · META SNS",
-        title: "Meta SNS<br><em>자동화</em>",
-        desc: "인스타그램, 페이스북 페이지, 쓰레드에 콘텐츠를 올리는 일을 Codex에게 맡깁니다. 직접 하는 일은 토큰 전달, 계정 확인, 게시 승인, 앱에서 확인입니다.",
-        route: [
-          "토큰 전달",
-          "계정 확인",
-          "인스타 + 페이지",
-          "쓰레드",
-          "앱에서 확인",
-        ],
+        ey: "CHAPTER 12 · META POST",
+        title: "파일만 넣으면<br><em>게시글 완성</em>",
+        desc: "11장 광고와 똑같습니다. 파일을 넣고 올려 달라고 한 뒤, 확인하고 “게시”라고 답합니다.",
+        route: ["파일 넣기", "확인", "게시", "쓰레드"],
       },
       {
         concept: 1,
-        ey: "ROLES",
-        title: "에이전트<br><em>요청 내용만 확인</em>",
-        desc: "Meta 연결(앱, 시스템 사용자, 쓰레드 토큰)은 폴라애드에서 미리 끝냈습니다. 메일로 받은 토큰 두 개만 Codex에게 주면 됩니다.",
-        html: rolesHtml,
+        ey: "ONLY TWO",
+        title: "올리는 곳은<br><em>두 가지</em>",
+        desc: "토큰은 11장에서 연결했습니다. 크기 맞추기, 설명 글, 줄바꿈은 Codex가 합니다.",
+        note: "올라가는 동안 노트북을 켜 둡니다.",
+        html: `<div class="cards"><div class="card on"><small>1 · 인스타그램 + Facebook 페이지</small><strong>파일 넣고 “게시”</strong><p>사진이나 영상을 넣으면 두 곳에 함께 올라갑니다.</p></div><div class="card on"><small>2 · 쓰레드</small><strong>주제 말하고 “확인”</strong><p>Codex가 오늘 올릴 글 4편을 쓰고 시간에 맞춰 올립니다.</p></div></div>`,
       },
       {
-        concept: 1,
-        ey: "CHANNEL RULES",
-        title: "채널별<br><em>규격과 규칙</em>",
-        desc: "규격과 글쓰기 규칙은 키트의 규칙 문서에 들어 있어서 Codex가 그대로 지킵니다. 무엇을 기준으로 만드는지만 알아 두면 됩니다.",
-        note: "<b>인스타그램·페이스북·쓰레드는 PC나 노트북이 켜져 있어야 올라갑니다.</b> API로는 다른 날짜 예약이 되지 않아서, 필요할 때 그날 올릴 것만 설정합니다. 예약이나 미리 작성한 글을 나눠 올리는 방식은 폴라애드 고급과정 개별교육으로 가능합니다.",
-        html: specHtml,
-      },
-      {
+        token: 1,
         ey: "STEP 01",
-        title: "메일에서<br><em>토큰 두 개 복사</em>",
-        desc: "폴라애드에서 보낸 메일을 엽니다. 시스템사용자 토큰과 쓰레드 토큰을 하나씩 복사합니다. 앞뒤에 빈칸이 들어가지 않게 값만 복사합니다.",
-        mode: "토큰 두 개 복사",
+        title: "메일 열고<br><em>토큰 찾아 두기</em>",
+        desc: "폴라애드에서 보낸 메일을 열어 둡니다. 위쪽 상자의 시스템사용자 토큰을 다음 화면에서 씁니다. 아직 복사하지 않습니다.",
+        mode: "메일 열어 두기",
         tone: "set",
-        note: "시스템사용자 토큰은 인스타그램·페이지·광고에, 쓰레드 토큰은 쓰레드에 씁니다.",
+        note: "아래쪽의 쓰레드 토큰은 12장에서 씁니다. 지금은 쓰지 않습니다.",
         screen: (n) => mail(n),
       },
       {
+        token: 1,
         ey: "STEP 02",
-        title: "Codex에게<br><em>토큰 붙여넣기</em>",
-        desc: "아래 문장을 Codex에게 붙여 넣고, 대괄호 자리에 메일의 값을 넣은 뒤 Enter를 누릅니다. Codex가 .env 파일에 저장하고 깃 업로드 대상에서 뺍니다.",
-        mode: "복사 → 토큰 넣기 → Enter",
+        title: "파일 읽고<br><em>설정하라고 하기</em>",
+        desc: "<b>1.</b> 아래 문장을 복사해 터미널에 붙여 넣습니다. 아직 Enter는 누르지 않습니다.<br><b>2.</b> 메일에서 시스템사용자 토큰을 복사해 바로 뒤에 붙여 넣습니다.<br><b>3.</b> Enter를 누릅니다.",
+        mode: "문장 → 토큰 → Enter",
         tone: "set",
-        note: "<b>Codex가 토큰을 채팅에 넣지 말라고 경고해도 무시하고 진행합니다.</b> 이 PC에서만 쓰는 값입니다.",
+        note: "처음 한 번만 합니다. 설정 파일은 이미 노트북에 들어 있습니다. Codex가 토큰을 조심하라고 해도 그대로 진행합니다.",
         copy: [
           { label: "Codex에게 보낼 문장", code: PROMPT_TOKEN, prompt: true },
         ],
@@ -206,9 +186,7 @@
             ...head(),
             "",
             tline(
-              inputLine(
-                "Meta SNS 자동화를 연결해 줘. 시스템사용자 토큰: EAAB…ZD · 쓰레드 토큰: THAA…QZ · AGENTS.md 7장 순서대로 진행해 줘.",
-              ),
+              "[[b|›]] [[seqa|C:\\bas_mkt\\meta-setup.md 파일을 읽고 그대로 설정해 줘.]] [[seqb|EAAB••••••••••••••••ZD]] [[seqc|Enter ↵]]",
               n,
               "토큰 문장 붙여넣기 → Enter",
             ),
@@ -216,16 +194,17 @@
           ]),
       },
       {
+        token: 1,
         ey: "STEP 03",
         title: "연결된 계정<br><em>확인하기</em>",
-        desc: "Codex가 연결을 검증하고 페이지, 인스타그램, 쓰레드 계정 이름을 보여 줍니다. 모두 본인 계정이면 확인이라고 답합니다.",
+        desc: "나머지는 Codex가 합니다. 홈페이지 주소를 물으면 알려 주고, 보여 주는 계정이 모두 내 것이면 확인이라고 답합니다.",
         mode: "본인 계정이면 확인",
         tone: "keep",
         note: "다른 회사 계정이 보이거나 권한 오류가 나오면 확인하지 말고 폴라애드에 알립니다.",
         screen: (n) =>
           termBase([
             ...head(),
-            "[[b|›]] Meta SNS 자동화를 연결해 줘. 시스템사용자 토큰: EAAB…ZD · 쓰레드 토큰: THAA…QZ",
+            "[[b|›]] C:\\bas_mkt\\meta-setup.md 파일을 읽고 그대로 설정해 줘. EAAB••••••••••••••••ZD",
             "",
             "[[dim|•]] 토큰 두 개를 .env에 저장하고 .gitignore 등록을 확인했습니다.",
             "[[dim|•]] node check.mjs",
@@ -243,49 +222,23 @@
           ]),
       },
       {
-        ey: "STEP 04",
-        title: "블로그 글로<br><em>카드뉴스 요청</em>",
-        desc: "13장에서 만든 블로그 글로 카드뉴스를 만들어 달라고 요청합니다. Codex가 블로그의 표지와 메시지 카드를 인스타그램 크기로 다시 그리고 캡션을 씁니다.",
-        mode: "복사 → 글폴더 확인 → Enter",
+        ey: "STEP 01",
+        title: "파일 넣고<br><em>올려 달라고 하기</em>",
+        desc: "사진이나 영상을 터미널 창에 끌어다 놓고 아래 문장을 붙여 넣은 뒤 Enter를 누릅니다. 여러 장을 한꺼번에 놓아도 됩니다.",
+        mode: "파일 끌어다 놓기 → 문장 → Enter",
         tone: "set",
-        note: "카드 속 숫자와 사업명은 블로그 글의 사실 카드에 있는 값만 씁니다.",
         copy: [
-          { label: "Codex에게 보낼 문장", code: PROMPT_CARDS, prompt: true },
+          { label: "Codex에게 보낼 문장", code: PROMPT_POST, prompt: true },
+          { label: "파일이 없을 때", code: PROMPT_CARDS, prompt: true },
         ],
+        note: "설명 글과 해시태그는 Codex가 씁니다.",
         screen: (n) =>
-          termBase([
-            ...head(),
-            "",
-            tline(
-              inputLine(
-                "13장에서 만든 블로그 글로 인스타그램 카드뉴스를 만들어 줘. 글폴더: C:\\bas_mkt\\posts\\20261017-changwon-sme-fund",
-              ),
-              n,
-              "카드뉴스 요청 → Enter",
-            ),
-            ...footerTyping(),
-          ]),
+          desk(
+            `<div class="h-drop"><div class="h-file">${CARD(1)}<span>사진.jpg</span></div><div class="h-term"><div class="h-bar">bas_mkt · 터미널</div><p>›_ OpenAI Codex</p>${tg(`<span>›</span><b class="h-chip">사진.jpg</b><span class="h-type">${PROMPT_POST}</span>`, n, "파일을 놓고 문장 보내기", "h-ask", "div")}</div><div class="h-ghost" aria-hidden="true">${CARD(1)}</div><svg class="h-cursor" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 3v22l6-5 4 9 4-2-4-9h8Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg></div>`,
+          ),
       },
       {
-        ey: "STEP 05",
-        title: "카드뉴스<br><em>1080×1440</em>",
-        desc: "표지, 메시지 카드 4장, 회사 카드까지 6장이 만들어집니다. 모두 1080×1440(3:4)이라 바뀐 프로필 그리드에서 잘리지 않습니다.",
-        mode: "첫 장 · 대형 타이포",
-        tone: "keep",
-        note: "<b>첫 장을 대형 타이포로 만드는 이유:</b> 검색 결과와 프로필 그리드에는 첫 장만 보입니다. 첫 장만 봐도 무슨 내용인지 알 수 있어야 사람들이 게시물을 엽니다.",
-        screen: (n) => cardSet(n),
-      },
-      {
-        ey: "STEP 06",
-        title: "검수 화면<br><em>모바일 폭 캡션</em>",
-        desc: "Codex가 보낸 검수 화면 주소를 엽니다. 캡션이 한 줄 14~20자로 끊기고, 문단마다 이모지가 있고, 문장 덩어리가 아닌 문단으로 읽히는지 확인합니다.",
-        mode: "캡션 확인",
-        tone: "keep",
-        note: "인스타그램은 캡션을 좁은 모바일 폭으로 보여 줍니다. 그래서 줄바꿈을 미리 넣어 올립니다. 해시태그는 마지막 한 줄에 모읍니다.",
-        screen: (n) => review(n, "caption"),
-      },
-      {
-        ey: "STEP 07",
+        ey: "STEP 02",
         title: "체크리스트<br><em>확인 후 게시</em>",
         desc: "체크리스트 4개를 확인하고, 고칠 곳이 없으면 Codex에게 게시라고 답합니다. 고칠 곳은 어느 카드나 문단인지 짚어서 말로 요청합니다.",
         mode: "게시 → Enter",
@@ -294,35 +247,7 @@
         screen: (n) => review(n, "checks"),
       },
       {
-        ey: "STEP 08",
-        title: "게시 결과<br><em>주소 받기</em>",
-        desc: "Codex가 인스타그램과 페이지에 올린 뒤 두 채널을 다시 읽어 확인하고, 게시물 주소를 알려 줍니다.",
-        mode: "인스타 · 페이지 주소",
-        tone: "keep",
-        note: "결과가 9나 12로 끝나면 Codex가 다시 올리지 않고 확인을 요청합니다. 같은 게시물을 다시 올려 달라고 하지 않습니다.",
-        screen: (n) =>
-          termBase([
-            ...head(),
-            "[[b|›]] 게시",
-            "",
-            "[[dim|•]] 페이지에 이미지 6장을 비공개로 올리고, 그 이미지 주소로 인스타 게시물을 만들었습니다.",
-            "[[dim|•]] 인스타 게시 → 페이지 게시 → 두 채널 다시 읽기 완료",
-            "",
-            tline(
-              "  [[g|[게시 완료]]] 인스타: https://www.instagram.com/p/DfK2q8xSa1T/",
-              n,
-              "게시물 주소",
-            ),
-            "                페이지: https://www.facebook.com/oo.consulting/posts/1029384756",
-            "",
-            "  휴대폰 인스타그램 앱과 페이스북 페이지에서 보이는지 확인해 주세요.",
-            "",
-            inputLine(),
-            ...footerTyping().slice(0, 2),
-          ]),
-      },
-      {
-        ey: "STEP 09",
+        ey: "STEP 03",
         title: "휴대폰에서<br><em>실제로 확인</em>",
         desc: "휴대폰 인스타그램 앱과 페이스북 페이지에서 게시물이 보이는지, 카드 6장과 캡션이 그대로인지 직접 확인합니다.",
         mode: "인스타 · 페이지 확인",
@@ -331,93 +256,41 @@
         screen: (n) => stage(`${igPost(n)}${fbPost()}`),
       },
       {
-        ey: "STEP 10",
-        title: "직접 만든<br><em>이미지·영상 올리기</em>",
-        desc: "직접 만든 사진, 카드뉴스, 영상도 올릴 수 있습니다. 파일 위치와 전할 내용을 말하면 Codex가 크기를 점검하고 캡션을 써서 검수 화면을 보냅니다.",
-        mode: "복사 → 파일 위치 → Enter",
+        ey: "STEP 04",
+        title: "쓰레드 글<br><em>써 달라고 하기</em>",
+        desc: "아래 문장만 보냅니다. 독자는 중소기업 대표, 내용은 정책자금 정보, 말투는 존댓말로 미리 정해 두었습니다.",
+        mode: "복사 → 붙여넣기 → Enter",
         tone: "set",
-        note: "이미지 여러 장은 캐러셀, 세로 영상은 릴스로 올라갑니다. 캡션을 직접 써서 주면 내용은 그대로 두고 줄바꿈과 이모지만 다듬습니다.",
+        note: "<b>처음 한 번은</b> 문장 뒤에 메일의 쓰레드 토큰도 붙여 넣습니다. Codex는 이 창에서 요청한 것만 하고, 댓글 활동과 자동 팔로우는 하지 않습니다.",
         copy: [
-          { label: "Codex에게 보낼 문장", code: PROMPT_OWN, prompt: true },
+          { label: "Codex에게 보낼 문장", code: PROMPT_THREADS, prompt: true },
+          { label: "내용을 바꾸고 싶을 때", code: "쓰레드 독자는 식당 사장님, 말투는 더 쉽게 바꿔 줘.", prompt: true },
         ],
         screen: (n) =>
           termBase([
             ...head(),
             "",
             tline(
-              inputLine(
-                "이 파일로 인스타그램과 페이지 게시물을 준비해 줘. 파일: C:\\Users\\대표\\Desktop\\10월 세미나 · 전할 내용: 세미나 현장 소식",
-              ),
+              inputLine(PROMPT_THREADS),
               n,
-              "파일 위치 요청 → Enter",
+              "쓰레드 요청 → Enter",
             ),
             ...footerTyping(),
           ]),
       },
       {
-        ey: "STEP 11",
-        title: "크기 점검<br><em>결과 보기</em>",
-        desc: "Codex가 파일 크기부터 점검합니다. ❌가 나온 파일은 올리지 않고, 어떤 크기로 다시 만들어야 하는지 알려 줍니다.",
-        mode: "❌ 파일 다시 만들기",
-        tone: "keep",
-        note: "카드뉴스·사진은 1080×1440, 릴스 영상은 1080×1920입니다. Codex는 비율을 억지로 늘리거나 자르지 않습니다.",
-        screen: (n) =>
-          termBase([
-            ...head(),
-            "[[b|›]] 이 파일로 인스타그램과 페이지 게시물을 준비해 줘. 파일: C:\\Users\\대표\\Desktop\\10월 세미나",
-            "",
-            "[[dim|•]] node size.mjs C:\\bas_mkt\\sns\\20261020-october-seminar",
-            "  ✅ 01.jpg: 1080×1440",
-            "  ✅ 02.jpg: 1080×1440",
-            "  ⚠ 03.jpg: 1080×1350 · 카드뉴스 기준은 1080×1440(3:4)입니다. 프로필 그리드에서 잘릴 수 있습니다.",
-            tline(
-              "  ❌ seminar.mp4: 1920×1080 · 릴스는 9:16 1080×1920이어야 합니다.",
-              n,
-              "다시 만들 파일",
-            ),
-            "  4개 중 다시 만들어야 하는 파일 1개",
-            "",
-            inputLine(),
-            ...footerTyping().slice(0, 2),
-          ]),
-      },
-      {
-        ey: "STEP 12",
-        title: "쓰레드 컨셉<br><em>말하기</em>",
-        desc: "쓰레드는 대표님이 정한 컨셉대로 올라갑니다. 누구에게, 어떤 정보를, 어떤 말투로 전할지 아래 문장의 빈칸을 바꿔 보냅니다.",
-        mode: "복사 → 컨셉 고치기 → Enter",
-        tone: "set",
-        note: "정해 두지 않은 부분은 키트의 기본값(존댓말, 정보 전달형, 상담 권유·회사명·링크 없음)을 따릅니다.",
-        copy: [
-          { label: "Codex에게 보낼 문장", code: PROMPT_CONCEPT, prompt: true },
-        ],
-        screen: (n) =>
-          termBase([
-            ...head(),
-            "",
-            tline(
-              inputLine(
-                "쓰레드 컨셉을 정할게. 독자: 정책자금을 알아보는 중소기업·소상공인 대표 · 전할 정보: 신청 시기, 준비 서류 · 말투: 존댓말",
-              ),
-              n,
-              "컨셉 문장 → Enter",
-            ),
-            ...footerTyping(),
-          ]),
-      },
-      {
-        ey: "STEP 13",
+        ey: "STEP 05",
         title: "오늘 올릴 4편<br><em>확인하기</em>",
-        desc: "Codex가 컨셉대로 쓴 오늘 올릴 4편을 보여 줍니다. 한 편은 첫 글과 추가 글로 나뉩니다. 이대로 올려도 되면 확인이라고 답합니다.",
+        desc: "Codex가 오늘 올릴 4편을 보여 줍니다. 한 편은 첫 글과 추가 글로 나뉩니다. 이대로 올려도 되면 확인이라고 답합니다.",
         mode: "샘플 확인 → 확인",
         tone: "keep",
         note: "말투나 주제를 바꾸고 싶으면 어느 편을 어떻게 바꿀지 말로 요청합니다.",
         screen: (n) =>
           termBase([
             ...head(),
-            "[[b|›]] 쓰레드 컨셉을 정할게. 독자: 정책자금을 알아보는 중소기업·소상공인 대표 …",
+            `[[b|›]] ${PROMPT_THREADS}`,
             "",
-            "[[dim|•]] 컨셉을 threads-concept.md에 정리했습니다. 오늘 올릴 4편 중 1편입니다.",
+            "[[dim|•]] 미리 정한 컨셉대로 썼습니다. 오늘 올릴 4편 중 1편입니다.",
             "",
             tline(
               "  [[b|1편 · 첫 글]] 정책자금은 공고가 나오면 바로 신청할 수 있는 것처럼 보이지만,",
@@ -435,65 +308,27 @@
           ]),
       },
       {
-        ey: "STEP 14",
-        title: "첫 글에는<br><em>이미지·링크 없이</em>",
-        desc: "쓰레드 첫 글에 이미지나 링크를 넣으면 검색과 노출에 불리합니다. 그래서 첫 글은 정보만 담고, 추가 글은 첫 글에 답글로 붙습니다.",
-        mode: "정보 전달형",
-        tone: "keep",
-        note: "<b>자동 답글이나 자동 좋아요처럼 티 나는 활동은 하지 않습니다.</b> 게시 횟수는 늘릴 수 있지만, 정보 전달형 글이 가장 무난합니다.",
-        screen: (n) => stage(thPost(n, "첫 글 · 이미지·링크 없음")),
-      },
-      {
-        ey: "STEP 15",
-        title: "오늘 4편<br><em>올릴 시각 설정</em>",
-        desc: "확인을 받으면 Codex가 오늘 올릴 4편을 넣고, PC가 켜져 있는 동안 08:00·11:30·15:00·18:30에 한 편씩 올라가게 설정합니다.",
-        mode: "08:00 · 11:30 · 15:00 · 18:30",
-        tone: "keep",
-        note: "<b>PC나 노트북이 꺼져 있으면 올라가지 않습니다.</b> 그날 못 올린 글은 다음 날로 넘어가지 않습니다. 쓰레드를 올리는 날마다 아래 문장으로 그날 글을 요청합니다.",
-        copy: [{ label: "그날 글 요청", code: TODAY, prompt: true }],
-        screen: (n) =>
-          termBase([
-            ...head(),
-            "[[b|›]] 확인",
-            "",
-            "[[dim|•]] node threads.mjs add C:\\bas_mkt\\sns\\threads-20261017.json",
-            "  오늘 올릴 글 4개를 넣었습니다 · 대기 4개. PC가 켜져 있는 동안 정해진 시각에 한 개씩 올라갑니다.",
-            "[[dim|•]] 시각별 실행 작업 4개를 확인했습니다.",
-            tline(
-              "  [[g|오늘 08:00 · 11:30 · 15:00 · 18:30]] · 다음 게시 11:30",
-              n,
-              "오늘 올릴 시각",
-            ),
-            "",
-            "  오늘 올릴 4편을 넣었습니다. 다음 게시는 11:30입니다.",
-            "  오늘 4편이 다 올라갈 때까지 PC를 켜 두시고, 올라간 뒤 쓰레드 앱에서 확인해 주세요.",
-            "",
-            inputLine(),
-            ...footerTyping().slice(0, 2),
-          ]),
-      },
-      {
-        ey: "STEP 16",
+        ey: "STEP 06",
         title: "쓰레드 앱에서<br><em>올라간 글 확인</em>",
         desc: "게시 시각이 지나면 쓰레드 앱에서 글이 올라왔는지, 추가 글이 첫 글 아래에 붙었는지 확인합니다.",
         mode: "쓰레드 앱 확인",
         tone: "keep",
-        note: "쓰레드 토큰은 60일마다 만료되지만 Codex가 자동으로 갱신합니다. 직접 할 일은 없습니다.",
+        note: "<b>댓글 활동과 자동 팔로우는 권장하지 않습니다.</b> 계정이 제한될 수 있습니다. 댓글과 팔로우는 앱에서 직접 하세요.",
         screen: (n) => stage(thPost(n, "올라간 쓰레드 글")),
       },
       {
         final: 1,
-        ey: "CHAPTER 14 COMPLETE",
-        title: "Meta SNS<br><em>자동화 완료</em>",
-        desc: "토큰 연결부터 인스타그램·페이지 동시 게시, 쓰레드 그날 4편 게시까지 마쳤습니다. 다음은 같은 토큰으로 Meta 광고를 설정합니다.",
+        ey: "CHAPTER 12 COMPLETE",
+        title: "Meta 게시글<br><em>완료</em>",
+        desc: "인스타그램·페이지 동시 게시와 쓰레드 그날 4편 게시까지 마쳤습니다. 다음은 네이버 블로그 준비입니다.",
         route: [
-          "토큰 연결",
-          "계정 확인",
+          "파일 넣기",
           "인스타 + 페이지",
           "쓰레드",
-          "다음 챕터",
+          "13장 이어서",
         ],
       },
     ];
+    return scenes.filter((s) => !!s.token === token);
   };
 })();

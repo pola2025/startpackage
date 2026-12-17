@@ -10,7 +10,8 @@
 
   /* ---------- icons ---------- */
   const I = {
-    vsc: '<svg viewBox="0 0 100 100"><path fill="#0065a9" d="M96.5 10.8 75.9.9a6.2 6.2 0 0 0-7.1 1.2L29.4 38 12.2 25a4.2 4.2 0 0 0-5.3.2l-5.5 5a4.2 4.2 0 0 0 0 6.2L16.3 50 1.4 63.6a4.2 4.2 0 0 0 0 6.2l5.5 5a4.2 4.2 0 0 0 5.3.2l17.2-13 39.4 36a6.2 6.2 0 0 0 7.1 1.2l20.6-9.9a6.2 6.2 0 0 0 3.5-5.6V16.4a6.2 6.2 0 0 0-3.5-5.6ZM75 72.7 45.1 50 75 27.3Z"/><path fill="#007acc" d="M96.5 10.8 75.9.9a6.2 6.2 0 0 0-7.1 1.2L29.4 38l45.6 34.7V27.3l-.1.1Z" opacity=".55"/></svg>',
+    app: '<svg viewBox="0 0 256 256"><rect x="8" y="8" width="240" height="240" rx="56" fill="#2563eb"/><rect x="40" y="56" width="102" height="144" rx="18" fill="#fff"/><rect x="154" y="56" width="62" height="144" rx="18" fill="#fff" opacity=".42"/><path d="m66 98 30 30-30 30" fill="none" stroke="#1d4ed8" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M185 101c3 17 9 23 25 27-16 4-22 10-25 27-3-17-9-23-25-27 16-4 22-10 25-27Z" fill="#fff"/></svg>',
+    muse: '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1c2b4a"/><text x="24" y="32" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="Segoe UI,sans-serif">M</text></svg>',
     folder:
       '<svg viewBox="0 0 48 48"><path fill="#e8a33d" d="M4 10a3 3 0 0 1 3-3h11l4 4h19a3 3 0 0 1 3 3v24a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z"/><path fill="#f8c95c" d="M4 16h40v20a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z"/></svg>',
     drive:
@@ -18,155 +19,14 @@
     pc: '<svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="24" rx="2" fill="#3b8fe0"/><rect x="9" y="11" width="30" height="18" fill="#9fd0ff"/><rect x="18" y="34" width="12" height="3" fill="#7b8794"/><rect x="13" y="37" width="22" height="3" rx="1" fill="#9aa6b5"/></svg>',
     bin: '<svg viewBox="0 0 48 48"><path fill="#cfd8e3" d="M12 12h24l-2.5 30h-19Z"/><path fill="#9aa6b5" d="M10 9h28v4H10z"/><path d="M18 17v20M24 17v20M30 17v20" stroke="#9aa6b5" stroke-width="2"/></svg>',
     g: '<svg viewBox="0 0 48 48"><path fill="#fbbc05" d="M10.5 28.6A13.9 13.9 0 0 1 10.1 24c0-1.6.3-3.1.8-4.6L4 14.1A23.8 23.8 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7Z"/><path fill="#ea4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.5l6.8-6.8A23.6 23.6 0 0 0 24 0 24 24 0 0 0 2.6 13.3l7.9 6.1A14.3 14.3 0 0 1 24 9.5Z"/><path fill="#34a853" d="M24 38.5c-6.3 0-11.6-4-13.5-9.9l-7.9 6.1A24 24 0 0 0 24 48c6.2 0 11.9-2.2 16.1-6.1l-7.5-5.8a14.6 14.6 0 0 1-8.6 2.4Z"/><path fill="#4285f4" d="M47.5 24.5c0-1.6-.2-3.3-.5-4.9H24v9.3h13.2a11.3 11.3 0 0 1-4.6 7.2l7.5 5.8c4.4-4 7.4-10 7.4-17.4Z"/></svg>',
-    gh: '<svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.6 0 0 3.6 0 8a8 8 0 0 0 5.5 7.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 16 8c0-4.4-3.6-8-8-8Z"/></svg>',
     apple:
       '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8a4.6 4.6 0 0 0-3.6-2c-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9a4.9 4.9 0 0 0-4.1 2.5c-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4a10.7 10.7 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.5-4.1ZM14 5.2A4.3 4.3 0 0 0 15 2a4.4 4.4 0 0 0-2.9 1.5 4.1 4.1 0 0 0-1 3.1A3.7 3.7 0 0 0 14 5.2Z"/></svg>',
     win: '<svg viewBox="0 0 24 24"><path fill="#0078d4" d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>',
-    winw: '<svg viewBox="0 0 24 24"><path fill="#fff" d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>',
     chrome:
       '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#db4437"/><path fill="#0f9d58" d="M24 46a22 22 0 0 1-19-33l11 19a9 9 0 0 0 15.6 0l-6.5 14Z"/><path fill="#ffcd40" d="M43 13a22 22 0 0 1-18.9 33l11-19a9 9 0 0 0 0-9Z"/><circle cx="24" cy="24" r="9.5" fill="#fff"/><circle cx="24" cy="24" r="7.5" fill="#4285f4"/></svg>',
     codex:
       '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14.2" fill="none" stroke="#000" stroke-width="2.4"/><path d="m10.2 12.3 3.4 3.7-3.4 3.7" fill="none" stroke="#000" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.4 20h5.6" stroke="#000" stroke-width="2.3" stroke-linecap="round"/></svg>',
-    exe: '<svg viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="36" rx="3" fill="#e9eef5" stroke="#9aa6b5"/><rect x="8" y="6" width="32" height="7" rx="3" fill="#3b8fe0"/><path d="M17 27l5 5 9-11" fill="none" stroke="#2c7be5" stroke-width="3"/></svg>',
-    shield:
-      '<svg class="ic" viewBox="0 0 24 24"><path fill="none" stroke="#4daafc" stroke-width="1.6" d="M12 2.8 4.5 5.6v5.6c0 4.7 3.2 8.9 7.5 10 4.3-1.1 7.5-5.3 7.5-10V5.6Z"/><path d="M12 7.5v5M12 15.4v.2" stroke="#4daafc" stroke-width="1.8" stroke-linecap="round"/></svg>',
   };
-  const act = (n) => {
-    const p = [
-      "M5 3h9l5 5v13H5zM14 3v5h5",
-      "M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13ZM15.5 16l5 5",
-      "M7 5a2 2 0 1 1 0 .1M7 7v10M7 21a2 2 0 1 1 0-.1M17 9a2 2 0 1 1 0-.1M17 11c0 4-10 2-10 6",
-      "M7 4l12 8-12 8z",
-      "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM15 13l5 5M20 13l-5 5",
-    ];
-    return (
-      p
-        .map(
-          (d, i) =>
-            `<i class="${i === n ? "on" : ""}"><svg viewBox="0 0 24 24"><path d="${d}" fill="none" stroke="#cccccc" stroke-width="1.3" stroke-linejoin="round"/></svg></i>`,
-        )
-        .join("") +
-      '<span class="grow"></span><i><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4" fill="none" stroke="#ccc" stroke-width="1.3"/><path d="M4.5 20c1.2-4 4-5.5 7.5-5.5s6.3 1.5 7.5 5.5" fill="none" stroke="#ccc" stroke-width="1.3"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="#ccc" stroke-width="1.3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="#ccc" stroke-width="1.3"/></svg></i>'
-    );
-  };
-  const lnkIco = {
-    file: '<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M12 11v6M9 14h6" fill="none" stroke="#4daafc" stroke-width="1.3"/></svg>',
-    open: '<svg viewBox="0 0 24 24"><path d="M5 4h9l5 5v11H5zM9 13h6M12 10v6" fill="none" stroke="#4daafc" stroke-width="1.3"/></svg>',
-    folder:
-      '<svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z" fill="none" stroke="#4daafc" stroke-width="1.3"/></svg>',
-    git: '<svg viewBox="0 0 24 24"><path d="M7 5a2 2 0 1 1 0 .1M7 7v10M7 21a2 2 0 1 1 0-.1M17 9a2 2 0 1 1 0-.1M17 11c0 4-10 2-10 6" fill="none" stroke="#4daafc" stroke-width="1.3"/></svg>',
-    remote:
-      '<svg viewBox="0 0 24 24"><path d="M4 4l7 7-7 7M20 6l-6 6 6 6" fill="none" stroke="#4daafc" stroke-width="1.3"/></svg>',
-    gen: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM15 2l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="none" stroke="#4daafc" stroke-width="1.3"/></svg>',
-  };
-
-  /* ---------- VS Code window ---------- */
-  const MENUS = [
-    "File",
-    "Edit",
-    "Selection",
-    "View",
-    "Go",
-    "Run",
-    "Terminal",
-    "Help",
-  ];
-  const FILE_MENU = [
-    ["New Text File", "Ctrl+N"],
-    ["New File...", "Ctrl+Alt+Windows+N"],
-    ["New Window", "Ctrl+Shift+N"],
-    ["New Window with Profile", "›"],
-    "-",
-    ["Open File...", "Ctrl+O"],
-    ["Open Folder...", "Ctrl+K Ctrl+O"],
-    ["Open Workspace from File...", ""],
-    ["Open Recent", "›"],
-    "-",
-    ["Add Folder to Workspace...", ""],
-    ["Save Workspace As...", ""],
-    ["Duplicate Workspace", ""],
-    "-",
-    ["Save", "Ctrl+S"],
-    ["Save As...", "Ctrl+Shift+S"],
-    ["!Save All", "Ctrl+K S"],
-    "-",
-    ["Share", "›"],
-    "-",
-    ["Auto Save", ""],
-    ["Preferences", "›"],
-    "-",
-    ["Revert File", ""],
-    ["Close Editor", "Ctrl+F4"],
-    ["Close Window", "Alt+F4"],
-    "-",
-    ["Exit", ""],
-  ];
-  const TERM_MENU = [
-    ["New Terminal", "Ctrl+Shift+`"],
-    ["!Split Terminal", "Ctrl+Shift+5"],
-    ["!New Terminal Window", "Ctrl+Shift+Alt+`"],
-    "-",
-    ["Run Task...", ""],
-    ["Run Build Task...", "Ctrl+Shift+B"],
-    ["Run Active File", ""],
-    ["Run Selected Text", ""],
-    "-",
-    ["!Show Running Tasks...", ""],
-    ["!Restart Running Task...", ""],
-    ["!Terminate Task...", ""],
-    "-",
-    ["Configure Tasks...", ""],
-    ["Configure Default Build Task...", ""],
-  ];
-  function menuPop(items, style, pick, n, label) {
-    return `<div class="vsc-menu-pop" style="${style}">${items
-      .map((it) => {
-        if (it === "-") return "<hr>";
-        let [name, key] = it;
-        const dis = name.startsWith("!");
-        if (dis) name = name.slice(1);
-        const k =
-          key === "›" ? '<span class="chev">›</span>' : `<kbd>${key}</kbd>`;
-        const row = `<span>${name}</span>${k}`;
-        if (name === pick) return tg(row, n, label, "hl", "div");
-        return `<div class="${dis ? "dis" : ""}">${row}</div>`;
-      })
-      .join("")}</div>`;
-  }
-  function vscTitle(o) {
-    const menu = `<div class="vsc-menu">${MENUS.map((m) => (o.menuTarget?.[0] === m ? tg(m, o.menuTarget[1], m) : `<span class="${o.menuOpen === m ? "open" : ""}">${m}</span>`)).join("")}</div>`;
-    const close = o.closeTarget
-      ? tg("✕", o.closeTarget, "VS Code 닫기 ✕", "x", "i")
-      : '<i class="x">✕</i>';
-    return `<div class="vsc-title"><span class="vsc-logo">${I.vsc}</span>${menu}<span class="vsc-nav">←&nbsp;→</span><div class="vsc-cc">${o.cc || "Search"}</div><span class="vsc-chatbtn">💬 ▾</span><span class="vsc-sign">${o.signed ? "홍" : "Sign In"}</span><span class="vsc-layout"><i></i><i></i><i></i><i></i></span><div class="wctl"><i>—</i><i>▢</i>${close}</div></div>`;
-  }
-  const welcome = (recent) =>
-    `<div class="welcome"><h2>Visual Studio Code<small>Editing evolved</small></h2><div><h3>Start</h3><div class="lnk">${lnkIco.file}New File...</div><div class="lnk">${lnkIco.open}Open File...</div><div class="lnk">${lnkIco.folder}Open Folder...</div><div class="lnk">${lnkIco.git}Clone Git Repository...</div><div class="lnk">${lnkIco.remote}Connect to...</div><div class="lnk">${lnkIco.gen}Generate New Workspace...</div><div class="recent"><h3>Recent</h3>${recent || "You have no recent folders, <a>open a folder</a> to start."}</div></div><div><h3>Walkthroughs</h3><div class="walk"><b>★ Get started with VS Code</b><span>Customize your editor, learn the basics, and start coding</span></div><div class="walk"><b>💡 Learn the Fundamentals</b></div></div></div>`;
-  function vsc(o = {}) {
-    const side = o.folder
-      ? `<aside class="vsc-side"><h4>Explorer <span>···</span></h4><div class="vsc-tree"><div class="root">⌄ ${o.folder}</div>${(o.files || []).map((f) => `<div>&nbsp;&nbsp;&nbsp;${f}</div>`).join("")}</div><div class="foot"><div>› Outline</div><div>› Timeline</div></div></aside>`
-      : "";
-    const chat =
-      o.chat === false
-        ? ""
-        : `<aside class="vsc-chat"><div class="head"><b>Chat</b><span style="margin-left:auto;color:#bbb;font-size:1cqw">＋ ⋯ ⛶ ✕</span></div><div class="mid"><div>💬<b>Build with Agent</b>AI responses may be inaccurate</div></div><div class="box">Describe what to build<div><span>＋</span><span>Agent</span><span>Models</span><span style="margin-left:auto">🎤 ↑</span></div></div></aside>`;
-    const maxBtn = o.maxTarget
-      ? tg("⛶", o.maxTarget, "터미널 크게 보기 ⛶")
-      : "<span>⛶</span>";
-    const panel =
-      o.term !== undefined
-        ? `<div class="vsc-panel" style="${o.panelMax ? "" : "height:" + (o.panelH || 22) + "cqw"}"><div class="vsc-ptabs"><span>Problems</span><span>Output</span><span>Debug Console</span><span class="on">Terminal</span><span>Ports</span><span class="tools"><span>⌨ powershell</span><span>＋ ▾</span><span>⧉</span><span>🗑</span><span>⋯</span>${maxBtn}<span>✕</span></span></div><div class="term">${o.term}</div></div>`
-        : "";
-    const center = o.panelMax
-      ? `<div class="vsc-center" style="grid-template-rows:minmax(0,1fr)">${panel}</div>`
-      : `<div class="vsc-center" style="grid-template-rows:2.6cqw minmax(0,1fr) ${o.term !== undefined ? "auto" : ""}"><div class="vsc-tabs"><div class="vsc-tab"><span class="vsc-logo" style="width:1.1cqw;height:1.1cqw">${I.vsc}</span>Welcome <span class="x">✕</span></div><div class="tools">◫ ⋯</div></div><div class="vsc-editor">${o.editor || welcome(o.recent)}</div>${panel}</div>`;
-    const cols = `3.3cqw ${o.folder ? "auto" : ""} minmax(0,1fr) ${o.chat === false ? "" : "auto"}`;
-    const banner = o.restricted
-      ? `<div class="vsc-banner">${I.shield}<span>Restricted Mode is intended for safe code browsing. Trust this folder to enable all features.</span><u>Manage</u><u>Learn More</u><span class="sp"></span>✕</div>`
-      : "";
-    return `<div class="screen"><div class="vsc" style="grid-template-rows:3.05cqw ${o.restricted ? "2.2cqw" : ""} minmax(0,1fr) 1.9cqw">${vscTitle(o)}${banner}<div class="vsc-main" style="grid-template-columns:${cols}"><nav class="vsc-act">${act(o.folder ? 0 : -1)}</nav>${side}${center}${chat}</div><div class="vsc-status">${o.restricted ? '<span class="rm">🛡 Restricted Mode</span>' : "<span>⟩⟨</span>"}<span>ⓧ 0 ⚠ 0</span><span class="sp"></span><span>🔔</span></div></div>${o.overlay || ""}</div>`;
-  }
-
   /* ---------- terminal ---------- */
   const LOGO = [
     "          ⣀⣤⣤⣤⣀⣀",
@@ -216,13 +76,10 @@
   };
   const footerTyping = (model) => [
     "",
-    `  [[dim|${model || "GPT-6.2-Sol low"} · 100% context left]]`,
+    `  [[dim|${model || "GPT-6.2-Sol xhigh"} · 100% context left]]`,
     "  [[dim|tab to queue message]]",
   ];
   const DIR = "C:\\bas_mkt";
-  const PS = `PS ${DIR}> `;
-  const INSTALL =
-    'powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"';
   const head = () => [
     "",
     `  [[bl|>_ ]][[b|OpenAI Codex]][[dim| (v0.174.0)]]`,
@@ -235,7 +92,7 @@
     }));
   const footer = (model) => [
     "",
-    `  [[dim|${model || "GPT-6.2-Sol low"} · 100% context left]]`,
+    `  [[dim|${model || "GPT-6.2-Sol xhigh"} · 100% context left]]`,
     "  [[dim|? for shortcuts]]",
   ];
   const inputLine = (text) =>
@@ -251,15 +108,25 @@
   const deskIcon = (ico, name, style) =>
     `<div class="dicon" style="${style}"><span>${ico}</span><b>${name}</b></div>`;
 
-  /* ---------- Inno setup (Korean, Default.ko.isl) ---------- */
-  const INNO = { title: "Microsoft Visual Studio Code (User) 설치" };
-  const innoWin = (headB, headS, body, buttons) =>
-    `<div class="inno"><div class="inno-title"><span class="ico" style="width:1.2cqw;height:1.2cqw">${I.vsc}</span><span>${INNO.title}</span><div class="wctl"><i>—</i><i class="x">✕</i></div></div><div class="inno-head"><div><b>${headB}</b><span>${headS}</span></div>${I.vsc}</div><div class="inno-body">${body}</div><div class="inno-foot">${buttons}</div></div>`;
+  /* ---------- AI 작업실 ---------- */
+  const SETUP = "AI-Workroom-Setup.exe";
+  const MANAGER_URL = "https://www.facebook.com/bluesaiko";
+  const SETUP_URL = "/education/downloads/" + SETUP;
+  const termWin = (body, cls = "") =>
+    `<div class="tw ${cls}"><div class="tw-bar"><i>›_</i><span>bas_mkt · 터미널</span><div class="wctl"><i>—</i><i>▢</i><i class="x">✕</i></div></div><div class="term">${body}</div></div>`;
+  const DBL =
+    '<svg class="dbl-cur" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 3v22l6-5 4 9 4-2-4-9h8Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>';
+  const museChat = (body) =>
+    `<div class="w11 muse-chat">${wTitle(I.muse, "Muse")}<div class="muse-msgs">${body}</div><div class="muse-input">메시지 입력</div></div>`;
+  const room = (o = {}) => {
+    const row = `<b>bas_mkt</b><span>${DIR}</span>`;
+    return `<div class="w11 room ${o.side ? "side" : ""}">${wTitle(I.app, "AI 작업실")}<div class="room-body"><h6>작업 폴더</h6><p>폴더를 더블클릭하면 터미널이 열립니다.</p><div class="room-list">${o.folder ? tg(row + DBL, o.folder, "bas_mkt 더블클릭", "room-row", "div") : `<div class="room-row">${row}</div>`}</div><div class="room-btns">${o.add ? tg("폴더 추가", o.add, "폴더 추가") : "<span>폴더 추가</span>"}<span>목록에서 빼기</span><span>좌우 정렬</span><span class="pri">터미널 열기</span></div></div></div>`;
+  };
 
   /* ---------- Chrome ---------- */
   const chrome = (tabTitle, fav, url, body, extra = "") =>
     `<div class="screen light"><div class="chr"><div class="chr-tabs"><div class="chr-tab"><span class="fav">${fav}</span>${tabTitle}</div><span class="plus">＋</span><div class="wctl"><i>—</i><i>▢</i><i class="x">✕</i></div></div><div class="chr-bar"><span class="nav">←&nbsp;→&nbsp;⟳</span><div class="chr-url"><span class="lock">⊜</span><span class="host">${url}</span></div><span class="icons">☆ ⤓ ⋮</span></div><div class="chr-body">${body}</div>${extra}</div></div>`;
-  const vfav = `<span style="display:block;width:100%;height:100%">${I.vsc}</span>`;
+
 
   /* ---------- links: buttons that open the real page in a new tab ---------- */
   const linkBlock = (items) =>
@@ -273,21 +140,90 @@
       ? `<div class="copy-list">${items.map((c) => `<div class="copy-item">${c.label ? `<small>${c.label}</small>` : ""}<div class="copy-row"><code class="${c.prompt ? "prompt" : ""}">${esc(c.code)}</code><button type="button" class="copy-btn" data-copy="${esc(c.code)}">복사</button></div></div>`).join("")}</div>`
       : "";
 
+  /* ---------- AI 용어 그림 ---------- */
+  const TERMS = [
+    ["터미널", "AI와 대화하는 창입니다.", "카카오톡 대화창처럼 여기에 글을 쓰면 AI가 답합니다."],
+    ["에이전트", "일을 대신 해 주는 AI입니다.", "대답만 하지 않고 파일까지 직접 만듭니다. 우리는 Codex를 씁니다."],
+    ["프롬프트", "내가 AI에게 시키는 말입니다.", "어렵게 쓰지 않아도 됩니다. 교육 화면의 문장을 복사해 붙여 넣으면 됩니다."],
+    ["모델", "AI의 두뇌입니다.", "똑똑한 정도와 빠르기가 다릅니다. 미리 맞춰 두어서 고르지 않아도 됩니다."],
+    ["결과", "AI가 완성한 파일입니다.", "이미지와 글이 내 노트북의 bas_mkt 폴더에 저장됩니다."],
+  ];
+  const pin = (n) =>
+    `<button type="button" class="pin" data-term="${n}" aria-label="${TERMS[n - 1][0]} 설명 보기">${n}</button>`;
+  const TERMS_SCREEN = `<div class="terms" data-on="1"><div class="live"><div class="live-win" data-part="1"><div class="live-bar"><em>›_</em>bas_mkt · 터미널 ${pin(1)}<span>—&emsp;▢&emsp;✕</span></div><div class="live-body"><p data-part="2"><b>&gt;_ OpenAI Codex</b> ${pin(2)}</p><p class="ask" data-part="3">› 정책자금 광고 이미지 하나 만들어 줘. ${pin(3)}</p><p>• 공고 내용을 읽었습니다.</p><p>• 광고 문구를 정했습니다.</p><p>• 이미지를 만들어 폴더에 저장했습니다.</p><p class="ok">✓ 완료했습니다. ad.jpg</p><p class="st" data-part="4">GPT-6.2-Sol xhigh ${pin(4)}</p></div></div><figure data-part="5"><img src="./assets/ads-sample/ad.jpg" alt="Codex가 만든 정책자금 광고 이미지 예시">${pin(5)}</figure></div><div class="live-key">${TERMS.map(([name], i) => `<button type="button" data-term="${i + 1}"><i>${i + 1}</i>${name}</button>`).join("")}</div><div class="live-say" aria-live="polite"></div></div>`;
+  function showTerm(box, n) {
+    const [name, main, more] = TERMS[n - 1];
+    box.dataset.on = n;
+    box.querySelectorAll("[data-part]").forEach((el) => el.classList.toggle("lit", el.dataset.part === String(n)));
+    box.querySelectorAll("[data-term]").forEach((el) => el.setAttribute("aria-pressed", el.dataset.term === String(n)));
+    box.querySelector(".live-say").innerHTML = `<b>${name}</b><strong>${main}</strong><span>${more}</span>`;
+  }
+  /* ---------- 수업 전에 미리 할 것 ---------- */
+  const PRE = [
+    ["plus", "ChatGPT Plus 구독", "권장 사항이며 각자 판단해 결정합니다.", 3],
+    ["muse", "Muse 설치와 로그인", "휴대폰과 노트북에 같은 Facebook 계정으로 로그인합니다.", 7],
+    ["page", "Facebook 페이지 만들기", "문장을 복사해 Muse에게 보냅니다.", 10],
+    ["friend", "담당자 이재호 친구 추가", "이름과 주소를 확인한 뒤 추가합니다.", 12],
+    ["admin", "페이지 관리자 초대", "친구 추가를 하고 1시간쯤 뒤에 보냅니다.", 14],
+    ["file", "설치 파일 받아 두기", "노트북의 다운로드 폴더에 받아 둡니다.", 15],
+  ];
+  const PRE_LIST = `<div class="pre-list">${PRE.map(([key, name, text, page]) => `<div><label><input type="checkbox" data-pre="${key}"><span><b>${name}</b><small>${text}</small></span></label><button type="button" data-go="${page - 1}">화면 보기</button></div>`).join("")}<p class="pre-count" aria-live="polite"></p></div>`;
+  const preTag = (s) => (s.pre ? '<em class="pre-tag">수업 전 미리</em>' : "");
+  function setupPreList(box) {
+    const KEY = "polarad-course-preclass";
+    const inputs = [...box.querySelectorAll("[data-pre]")];
+    const count = () => {
+      const n = inputs.filter((i) => i.checked).length;
+      box.querySelector(".pre-count").textContent = n === inputs.length ? "수업 준비가 모두 끝났습니다." : `${inputs.length}개 중 ${n}개 완료`;
+    };
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
+    inputs.forEach((i) => { i.checked = saved.includes(i.dataset.pre); });
+    box.addEventListener("change", () => {
+      try { localStorage.setItem(KEY, JSON.stringify(inputs.filter((i) => i.checked).map((i) => i.dataset.pre))); } catch {}
+      count();
+    });
+    count();
+  }
+  const TERMS_USAGE = [
+    [
+      "<rect x=\"30\" y=\"20\" width=\"140\" height=\"70\" rx=\"10\" fill=\"#f59e0b\"/><path d=\"M128 20v70\" stroke=\"#fff\" stroke-width=\"4\" stroke-dasharray=\"7 6\"/><text x=\"78\" y=\"64\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"800\" fill=\"#fff\">한 달</text>",
+      "구독",
+      "한 달 이용권",
+      "매달 요금을 내고 씁니다."
+    ],
+    [
+      "<g font-size=\"24\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#fff\"><rect x=\"14\" y=\"34\" width=\"52\" height=\"44\" rx=\"8\" fill=\"#2563eb\"/><text x=\"40\" y=\"64\">광고</text><rect x=\"74\" y=\"34\" width=\"52\" height=\"44\" rx=\"8\" fill=\"#7c3aed\"/><text x=\"100\" y=\"64\">만들</text><rect x=\"134\" y=\"34\" width=\"52\" height=\"44\" rx=\"8\" fill=\"#0d9488\"/><text x=\"160\" y=\"64\">어줘</text></g>",
+      "토큰",
+      "글자 조각",
+      "AI는 글을 조각내어 읽고 씁니다."
+    ],
+    [
+      "<rect x=\"56\" y=\"10\" width=\"88\" height=\"90\" rx=\"8\" fill=\"#2563eb\"/><rect x=\"72\" y=\"10\" width=\"8\" height=\"90\" fill=\"#1e40af\"/><rect x=\"90\" y=\"32\" width=\"42\" height=\"24\" rx=\"4\" fill=\"#fff\"/>",
+      "세션",
+      "노트 한 권",
+      "한 권에는 한 가지 일만 적습니다."
+    ],
+    [
+      "<rect x=\"62\" y=\"8\" width=\"76\" height=\"94\" rx=\"6\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"3\"/><path d=\"M74 22h52\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M74 33h52\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M74 44h52\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M74 55h52\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M74 66h52\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M74 77h52\" stroke=\"#dbe3ef\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M74 88h52\" stroke=\"#dbe3ef\" stroke-width=\"5\" stroke-linecap=\"round\"/>",
+      "컨텍스트",
+      "노트 한 바닥",
+      "꽉 차면 정리하고 새로 폅니다."
+    ],
+    [
+      "<rect x=\"38\" y=\"28\" width=\"116\" height=\"54\" rx=\"10\" fill=\"#fff\" stroke=\"#475569\" stroke-width=\"5\"/><rect x=\"156\" y=\"44\" width=\"10\" height=\"22\" rx=\"3\" fill=\"#475569\"/><rect x=\"46\" y=\"36\" width=\"30\" height=\"38\" rx=\"4\" fill=\"#22c55e\"/><rect x=\"80\" y=\"36\" width=\"30\" height=\"38\" rx=\"4\" fill=\"#22c55e\"/>",
+      "사용 한도",
+      "배터리",
+      "다 쓰면 다시 찰 때까지 쉽니다."
+    ]
+  ];
+
   /* ================= SCENES ================= */
   const SC = {};
   const explorerTop = (title, crumb, searchLabel) =>
     `${wTitle(title === "내 PC" ? I.pc : I.drive, title)}<div class="exp-bar"><span class="nav">←&nbsp;→&nbsp;↑&nbsp;⟳</span><div class="exp-addr"><span style="width:1.2cqw">${I.pc}</span>${crumb}</div><div class="exp-search">${searchLabel} 검색</div></div>`;
-  const expNav = (onC) =>
-    `<nav class="exp-nav"><div>🏠 홈</div><div>🖼 갤러리</div><hr><div>🖥 바탕 화면</div><div>⤓ 다운로드</div><div>📄 문서</div><div>🖼 사진</div><hr><div class="${onC ? "" : "on"}">💻 내 PC</div>${onC ? '<div class="on" style="padding-left:1.6cqw">💽 로컬 디스크 (C:)</div>' : ""}<div>🌐 네트워크</div></nav>`;
   const cmdBar = (newOn) =>
     `<div class="exp-cmd"><span class="new" ${newOn ? 'style="background:#e5e5e5"' : ""}><b>⊕</b>새로 만들기 ⌄</span><span>✂</span><span>⧉</span><span>📋</span><span>⇅ 정렬 ⌄</span><span>☰ 보기 ⌄</span><span>⋯</span></div>`;
-  const cFolders = [
-    "PerfLogs",
-    "Program Files",
-    "Program Files (x86)",
-    "Users",
-    "Windows",
-  ];
 
 /* ---------- ChatGPT web (chatgpt.com, Korean UI as of 2026-12) ---------- */
 const gptFav =
@@ -302,22 +238,32 @@ const gptHome = (prof, extra = "") =>
     `<div class="gpt"><aside class="gpt-side"><span class="logo" style="border-radius:50%;background:#0d0d0d"></span><div class="it"><i>✎</i>새 채팅</div><div class="it"><i>⌕</i>채팅 검색</div><div class="it"><i>▣</i>라이브러리</div><div class="it"><i>›_</i>Codex</div><div class="it"><i>▤</i>프로젝트</div><h6>채팅</h6><div class="hist">블로그 글 주제 정리</div><div class="hist">정책자금 공고 요약</div><div class="hist">인스타그램 캡션 다듬기</div>${prof || `<div class="gpt-prof">${gptProfInner}</div>`}</aside><main class="gpt-main"><div class="gpt-top"><b>ChatGPT</b> ⌄<span class="ghost">업그레이드</span></div><h2>오늘은 어떤 생각이 드나요?</h2><div class="gpt-ask">＋ 무엇이든 물어보세요<span class="send">↑</span></div></main>${extra}</div>`,
   );
 
-  /* ----- 08A: VS Code ----- */
+  /* ----- 08A: 설치 ----- */
   SC.A = [
     {
       cover: 1,
       ey: "CHAPTER 08 · AI AUTOMATION",
-      title: "AI 자동화 설정<br><em>VS Code 준비</em>",
-      desc: "AI 에이전트가 일할 작업 공간을 만듭니다. ChatGPT Plus 구독 안내와 AI 기본 용어를 먼저 확인한 뒤, VS Code를 설치하고 bas_mkt 업무 폴더를 연결하는 데까지 실제 화면 순서대로 따라합니다.",
+      title: "AI 자동화<br><em>설치하기</em>",
+      desc: "앞부분은 수업 전에 집에서 미리 할 일이고, 뒷부분은 수업에서 함께 할 일입니다. 설치 파일을 더블클릭하면 필요한 것이 한 번에 준비됩니다.",
       route: [
-        "Plus 구독 · 용어",
-        "VS Code 설치",
-        "bas_mkt 폴더 만들기",
-        "구글 로그인",
-        "작업 폴더 열기",
+        "수업 전 미리 할 것",
+        "AI 기본 용어",
+        "설치 파일 더블클릭",
+        "bas_mkt 더블클릭",
+        "Codex 자동 설치",
       ],
     },
     {
+      pre: 1,
+      concept: 1,
+      ey: "BEFORE CLASS",
+      title: "수업 전날까지<br><em>미리 해 둘 것</em>",
+      desc: "아래 여섯 가지는 집에서 미리 해 둡니다. 화면 보기를 누르면 따라 할 화면이 나오고, 끝낸 일은 네모를 눌러 체크합니다.",
+      note: "Windows 노트북이 필요합니다. 체크한 내용은 이 브라우저에 저장됩니다.",
+      html: PRE_LIST,
+    },
+    {
+      pre: 1,
       concept: 1,
       ey: "BEFORE CLASS",
       title: "ChatGPT Plus<br><em>구독 권장</em>",
@@ -326,20 +272,7 @@ const gptHome = (prof, extra = "") =>
       html: `<div class="cards two"><div class="card on"><small>RECOMMENDED</small><strong>ChatGPT Plus</strong><p>수업 시간에 강사와 같은 화면으로 자동화를 따라 하려면 Plus 구독이 필요합니다.</p></div><div class="card"><small>YOUR CHOICE</small><strong>구독은 자율 결정</strong><p>다른 AI 에이전트를 이미 쓰고 있거나 구독을 원하지 않으면 각자 판단해 결정합니다.</p></div><div class="card warn"><small>OTHER AGENTS</small><strong>Claude Code · Gemini 등</strong><p>Codex(ChatGPT)가 아닌 다른 구독은 교육 내용을 그대로 적용하기 어려울 수 있습니다.</p></div><div class="card"><small>TIP</small><strong>교육 화면 캡처로 요청</strong><p>교육 화면을 캡처해 쓰고 있는 에이전트에게 주면 같은 작업을 요청해 볼 수는 있습니다. 다만 교육은 Codex 기준으로 만들었습니다.</p></div></div>`,
     },
     {
-      concept: 1,
-      ey: "AI TERMS 1",
-      title: "AI 기본 용어<br><em>누가 일하나</em>",
-      desc: "에이전트에게 일을 맡길 때 자주 나오는 말입니다. 수업 중에 모르는 용어가 나오면 이 화면으로 돌아와 확인합니다.",
-      html: `<div class="gloss"><div><b>AI 모델<small>MODEL</small></b><span>질문을 이해하고 답을 만드는 AI의 두뇌입니다. 09장에서 GPT-6.2-Sol 모델을 고릅니다.</span></div><div><b>에이전트<small>AGENT</small></b><span>대답만 하는 채팅과 달리 파일을 만들고 프로그램을 실행해 맡긴 일을 끝까지 처리하는 AI입니다.</span></div><div><b>Codex<small>코덱스</small></b><span>OpenAI가 만든 에이전트입니다. ChatGPT 계정으로 로그인해 VS Code 터미널에서 실행합니다.</span></div><div><b>프롬프트<small>PROMPT</small></b><span>에이전트에게 보내는 요청 문장입니다. 교육 화면에 있는 문장을 복사해 붙여 넣으면 됩니다.</span></div><div><b>터미널<small>TERMINAL</small></b><span>글자로 명령을 입력하는 창입니다. 이 창에 codex를 입력하면 Codex가 켜집니다.</span></div></div>`,
-    },
-    {
-      concept: 1,
-      ey: "AI TERMS 2",
-      title: "AI 기본 용어<br><em>얼마나 쓰나</em>",
-      desc: "구독과 사용량에 관련된 말입니다. 세션과 사용 한도는 10장에서 화면과 함께 자세히 다룹니다.",
-      html: `<div class="gloss"><div><b>구독<small>SUBSCRIPTION</small></b><span>매달 요금을 내고 유료 기능을 쓰는 방식입니다. ChatGPT Plus 구독에 Codex 사용량이 포함됩니다.</span></div><div><b>토큰<small>TOKEN</small></b><span>AI가 글을 읽고 쓰는 단위입니다. 대화와 작업이 길수록 토큰을 많이 써서 사용 한도가 빨리 줄어듭니다.</span></div><div><b>세션<small>SESSION</small></b><span>codex를 실행해 대화를 시작하고 끝낼 때까지가 세션 하나입니다. 한 세션에는 한 가지 일을 맡깁니다.</span></div><div><b>컨텍스트<small>CONTEXT</small></b><span>한 세션에서 Codex가 기억하는 대화 내용입니다. 남은 양은 화면 아래 context left로 확인합니다.</span></div><div><b>사용 한도<small>USAGE LIMIT</small></b><span>요금제마다 정해진 사용량입니다. 5시간 한도와 주간 한도가 있고, 다 쓰면 초기화될 때까지 멈춥니다.</span></div></div>`,
-    },
-    {
+      pre: 1,
       ey: "PLUS 01",
       title: "ChatGPT에<br><em>로그인</em>",
       desc: "Chrome에서 chatgpt.com에 접속해 로그인합니다. 로그인되면 왼쪽 아래 프로필 이름을 누릅니다.",
@@ -352,6 +285,7 @@ const gptHome = (prof, extra = "") =>
         gptHome(tg(gptProfInner, n, "프로필 이름 클릭", "gpt-prof", "div")),
     },
     {
+      pre: 1,
       ey: "PLUS 02",
       title: "프로필 메뉴에서<br><em>플랜 업그레이드</em>",
       desc: "프로필 메뉴가 열리면 플랜 업그레이드를 누릅니다. 플랜 업그레이드 창이 열립니다.",
@@ -371,6 +305,7 @@ const gptHome = (prof, extra = "") =>
         ),
     },
     {
+      pre: 1,
       ey: "PLUS 03",
       title: "요금제 창에서<br><em>Plus 선택</em>",
       desc: "플랜 업그레이드 창의 개인용 탭에서 ChatGPT Plus 카드의 Plus로 업그레이드 버튼을 누릅니다.",
@@ -384,508 +319,330 @@ const gptHome = (prof, extra = "") =>
         ),
     },
     {
-      concept: 1,
-      ey: "BEFORE YOU START",
-      title: "시작 전에<br><em>준비할 것</em>",
-      desc: "08~15장 AI 자동화 전체(블로그, Meta SNS, Meta 광고)에는 노트북이 필요하고, ChatGPT Plus 구독을 권장합니다. 08장·09장·10장을 순서대로 따라하면 Codex를 켜고 모델과 권한까지 설정한 상태가 됩니다.",
-      html: `<div class="cards two"><div class="card"><small>LAPTOP</small><strong>노트북 (Windows 10 · 11)</strong><p>자동화는 이 노트북이 켜져 있을 때 실행됩니다. 휴대폰으로는 설정할 수 없습니다.</p></div><div class="card"><small>GOOGLE</small><strong>Google 계정</strong><p>VS Code 첫 화면에서 구글로 로그인할 때 사용합니다.</p></div><div class="card on"><small>CHATGPT</small><strong>ChatGPT Plus 구독 권장</strong><p>Codex는 ChatGPT 계정으로 로그인합니다. 수업에서 자동화를 같이 실습하려면 Plus 구독을 권장합니다.</p></div><div class="card"><small>ORDER</small><strong>08장 → 09장 → 10장</strong><p>VS Code 준비 → Codex 설치·설정 → 세션과 사용 한도 순서입니다.</p></div></div>`,
-    },
-    {
-      ey: "STEP 01",
-      title: "VS Code<br><em>내려받기</em>",
-      desc: "Chrome에서 code.visualstudio.com에 접속해 파란색 Download for Windows 버튼을 누릅니다.",
-      mode: "Download for Windows",
+      pre: 1,
+      ey: "MUSE 01",
+      title: "휴대폰에<br><em>Muse 설치</em>",
+      desc: "휴대폰의 App Store 또는 Play 스토어에서 Muse를 검색해 설치합니다. 만든 회사가 Meta인지 확인합니다.",
+      mode: "Muse 검색 → 설치",
       tone: "set",
-      copy: [{ label: "접속 주소", code: "https://code.visualstudio.com" }],
-      screen: (n) =>
-        chrome(
-          "Visual Studio Code - The open...",
-          vfav,
-          "code.visualstudio.com",
-          `<div class="vsweb"><div class="vsweb-nav"><b>${I.vsc} Visual Studio Code</b><span>Docs</span><span>Updates</span><span>Blog</span><span>API</span><span>Extensions</span><span>MCP</span><span>FAQ</span><span class="dl">Download</span></div><div class="vsweb-hero"><div><h2>The open source<br>AI code editor</h2><p>Your home for multi-agent development</p>${tg(`<span style="width:1.4cqw;display:inline-block">${I.winw}</span><span>Download for Windows</span>`, n, "Download for Windows", "vsweb-btn")}<div class="terms"><a>Web</a>, <a>Insiders edition</a>, or <a>other platforms</a><br>By using VS Code, you agree to its <a>license</a> and <a>privacy statement</a>.</div></div><div class="vsweb-shot"><i></i><i></i><div>function greet() {<br>&nbsp;&nbsp;// hello<br>&nbsp;&nbsp;return "Hi"<br>}</div></div></div></div>`,
-        ),
-    },
-    {
-      ey: "STEP 02",
-      title: "내려받은 파일<br><em>실행하기</em>",
-      desc: "오른쪽 위에 다운로드 창이 열리면 VSCodeUserSetup으로 시작하는 파일을 누릅니다.",
-      mode: "다운로드 목록에서 클릭",
-      tone: "set",
-      note: "다운로드 창이 사라졌다면 Chrome 오른쪽 위의 ⤓ 아이콘을 누르면 다시 보입니다.",
-      screen: (n) =>
-        chrome(
-          "Visual Studio Code - Code E...",
-          vfav,
-          "code.visualstudio.com/thank-you?dv=win64user",
-          `<div class="vsweb"><div class="vsweb-nav"><b>${I.vsc} Visual Studio Code</b><span>Docs</span><span>Updates</span><span>Blog</span><span>API</span><span>Extensions</span><span class="dl">Download</span></div><div class="vsweb-hero" style="grid-template-columns:1fr"><div><h2 style="font-size:2.6cqw">Your download of Visual Studio Code<br>should start shortly.</h2><p><a style="color:#0066b8">Direct download link.</a></p></div></div></div>`,
-          `<div class="dl-bubble"><h6>최근 다운로드 기록</h6>${tg(`<span>${I.exe}</span><span><b>VSCodeUserSetup-x64-1.142.0.exe</b><span>완료</span></span><span style="color:#5f6368">📁</span>`, n, "VSCodeUserSetup-x64 파일 열기", "dl-item", "div")}<div class="all">전체 다운로드 기록</div></div>`,
-        ),
-    },
-    {
-      ey: "STEP 03",
-      title: "사용권 계약에<br><em>동의</em>",
-      desc: "설치 창이 열리면 “동의합니다”를 선택하고 다음 버튼을 누릅니다.",
-      mode: "동의합니다 → 다음",
-      tone: "set",
+      note: "Muse는 Facebook과 Instagram을 만든 Meta의 AI 앱입니다. 이름이 비슷한 다른 앱을 받지 않도록 만든 회사를 꼭 확인합니다.",
       screen: (n) =>
         desk(
-          innoWin(
-            "사용권 계약",
-            "계속하기 전에 다음의 중요 정보를 읽어보십시오.",
-            `<div>다음 사용권 계약을 읽어보십시오, 설치를 계속하려면 이 계약에 동의해야 합니다.</div><div class="box">이 라이선스는 Visual Studio 코드 제품에 적용됩니다. Visual Studio 코드의 소스 코드는 MIT 라이선스 계약 아래 https://github.com/Microsoft/vscode에 나와 있습니다.<br><br>MICROSOFT 소프트웨어 라이선스 계약서<br>MICROSOFT VISUAL STUDIO 코드<br><br>본 라이선스 계약은 귀하와 Microsoft Corporation(또는 거주 지역에 따라 계열사 중 하나) 간에 체결되는 계약입니다...</div>${tg('<i class="on"></i>동의합니다(A)', n, "동의합니다(A)", "radio", "div")}<div class="radio"><i></i>동의하지 않습니다(D)</div>`,
-            '<span class="def">다음(N) &gt;</span><span>취소</span>',
-          ),
-        ),
-    },
-    {
-      ey: "STEP 04",
-      title: "설치 위치는<br><em>그대로 다음</em>",
-      desc: "설치 위치 화면은 바꾸지 않고 다음을 누릅니다. 이어서 나오는 시작 메뉴 폴더 화면에서도 그대로 다음을 누릅니다.",
-      mode: "그대로 다음 · 두 번",
-      tone: "keep",
-      screen: (n) =>
-        desk(
-          innoWin(
-            "설치 위치 선택",
-            "Visual Studio Code의 설치 위치를 선택하십시오.",
-            `<div style="display:flex;gap:1cqw;align-items:center"><span style="width:2.6cqw">${I.folder}</span>다음 폴더에 Visual Studio Code을(를) 설치합니다.</div><div style="margin-top:1cqw">계속하려면 "다음"을, 다른 폴더를 선택하려면 "찾아보기"를 클릭하십시오.</div><div style="display:flex;gap:.6cqw;margin-top:1cqw"><div style="flex:1;padding:.35cqw .6cqw;border:1px solid #a0a0a0;background:#fff">C:\\Users\\사용자\\AppData\\Local\\Programs\\Microsoft VS Code</div><span style="padding:.35cqw .8cqw;border:1px solid #adadad;background:#e1e1e1">찾아보기(R)...</span></div>`,
-            `<span>&lt; 뒤로(B)</span>${tg("다음(N) &gt;", n, "다음(N) >", "def")}<span>취소</span>`,
-          ),
-        ),
-    },
-    {
-      ey: "STEP 05",
-      title: "바탕 화면<br><em>바로가기 체크</em>",
-      desc: "추가 작업 화면에서 “바탕 화면에 바로가기 만들기”를 체크합니다. 맨 아래 “PATH에 추가”는 처음부터 체크되어 있으니 그대로 두고 다음을 누릅니다.",
-      mode: "바로가기 체크 → 다음",
-      tone: "set",
-      note: "<b>“PATH에 추가”는 체크를 풀지 않습니다.</b> 체크가 풀리면 터미널에서 code 명령을 쓸 수 없습니다.",
-      screen: (n) =>
-        desk(
-          innoWin(
-            "추가 작업 선택",
-            "수행할 추가 작업을 선택하십시오.",
-            `<div>Visual Studio Code 설치 과정에 포함할 추가 작업을 선택한 후, "다음"을 클릭하십시오.</div><div class="grp">아이콘 추가:</div>${tg('<i class="on"></i>바탕 화면에 바로가기 만들기(D)', n, "바탕 화면에 바로가기 만들기 · 체크", "chk", "div")}<div class="grp">기타:</div><div class="chk"><i></i>"Code(으)로 열기" 작업을 Windows 탐색기 파일의 상황에 맞는 메뉴에 추가</div><div class="chk"><i></i>"Code(으)로 열기" 작업을 Windows 탐색기 디렉터리의 상황에 맞는 메뉴에 추가</div><div class="chk"><i class="on"></i>Code을(를) 지원되는 파일 형식에 대한 편집기로 등록합니다.</div><div class="chk"><i class="on"></i>PATH에 추가(다시 시작한 후 사용 가능)</div>`,
-            '<span>&lt; 뒤로(B)</span><span class="def">다음(N) &gt;</span><span>취소</span>',
-          ),
-        ),
-    },
-    {
-      ey: "STEP 06",
-      title: "설치<br><em>시작하기</em>",
-      desc: "설치 준비 완료 화면에서 설치 버튼을 누릅니다. 1분 정도 걸립니다.",
-      mode: "설치 클릭",
-      tone: "set",
-      screen: (n) =>
-        desk(
-          innoWin(
-            "설치 준비 완료",
-            "귀하의 컴퓨터에 Visual Studio Code을(를) 설치할 준비가 되었습니다.",
-            `<div>설치를 계속하려면 "설치"를, 설정을 변경하거나 검토하려면 "뒤로"를 클릭하십시오.</div><div class="box" style="height:16cqw">설치 위치:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;C:\\Users\\사용자\\AppData\\Local\\Programs\\Microsoft VS Code<br><br>시작 메뉴 폴더:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Visual Studio Code<br><br>추가 작업:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;아이콘 추가:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;바탕 화면에 바로가기 만들기(D)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Code을(를) 지원되는 파일 형식에 대한 편집기로 등록합니다.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PATH에 추가(다시 시작한 후 사용 가능)</div>`,
-            `<span>&lt; 뒤로(B)</span>${tg("설치(I)", n, "설치(I)", "def")}<span>취소</span>`,
-          ),
-        ),
-    },
-    {
-      ey: "STEP 07",
-      title: "실행 체크를<br><em>끄고 종료</em>",
-      desc: "설치가 끝나면 “Visual Studio Code 실행” 체크를 끄고 종료 버튼을 누릅니다. 작업 폴더를 먼저 만든 뒤에 실행합니다.",
-      mode: "체크 해제 → 종료",
-      tone: "set",
-      screen: (n) =>
-        desk(
-          `<div class="inno done-page"><div class="inno-title"><span class="ico" style="width:1.2cqw;height:1.2cqw">${I.vsc}</span><span>${INNO.title}</span><div class="wctl"><i>—</i><i class="x">✕</i></div></div><div class="inno-split"><div class="art">${I.vsc}</div><div class="txt"><h6>Visual Studio Code 설치 마법사 완료</h6><p>귀하의 컴퓨터에 Visual Studio Code이(가) 설치되었습니다, 응용프로그램은 설치된 아이콘을 선택하여 시작할 수 있습니다.</p><p>설치를 끝내려면 "종료"를 클릭하십시오.</p><div class="inno-body" style="padding:0">${tg("<i></i>Visual Studio Code 실행", n, "Visual Studio Code 실행 · 체크 해제", "chk", "div")}</div></div></div><div class="inno-foot"><span class="def">종료(F)</span></div></div>`,
-        ),
-    },
-    {
-      ey: "STEP 08",
-      title: "탐색기에서<br><em>C 드라이브 열기</em>",
-      desc: "키보드의 Windows 키와 E를 함께 눌러 파일 탐색기를 엽니다. 왼쪽에서 내 PC를 고르고 로컬 디스크 (C:)를 두 번 누릅니다.",
-      mode: "⊞ + E → 로컬 디스크 (C:)",
-      tone: "set",
-      screen: (n) =>
-        desk(
-          `<div class="w11 exp">${explorerTop("내 PC", "›&nbsp;내 PC&nbsp;›", "내 PC")}${cmdBar()}<div class="exp-body">${expNav(false)}<div class="exp-main"><h6>⌄ 장치 및 드라이브</h6><div class="drives">${tg(`${I.drive}<div style="flex:1"><b>로컬 디스크 (C:)</b><div class="bar"><i></i></div><span>212GB 사용 가능/476GB</span></div>`, n, "로컬 디스크 (C:)", "drive", "div")}</div></div></div></div>`,
-        ),
-    },
-    {
-      ey: "STEP 09",
-      title: "새 폴더<br><em>만들기</em>",
-      desc: "C 드라이브가 열리면 위쪽의 새로 만들기를 누르고 폴더를 선택합니다.",
-      mode: "새로 만들기 → 폴더",
-      tone: "set",
-      screen: (n) =>
-        desk(
-          `<div class="w11 exp">${explorerTop("로컬 디스크 (C:)", "›&nbsp;내 PC&nbsp;›&nbsp;로컬 디스크 (C:)&nbsp;›", "로컬 디스크 (C:)")}${cmdBar(true)}<div class="exp-body">${expNav(true)}<div class="exp-main"><div class="files">${cFolders.map((f) => `<div class="fi">${I.folder}<span>${f}</span></div>`).join("")}</div></div></div><div class="ctx" style="left:1.2cqw;top:10.9cqw">${tg(`<span class="ico">${I.folder}</span>폴더`, n, "새로 만들기 → 폴더", "hl", "div")}<div>🔗 바로 가기</div><hr><div>🖼 비트맵 이미지</div><div>📄 텍스트 문서</div><div>🗜 압축(ZIP) 폴더</div></div></div>`,
-        ),
-    },
-    {
-      ey: "STEP 10",
-      title: "이름을<br><em>bas_mkt로</em>",
-      desc: "새 폴더 이름 칸에 bas_mkt를 입력하고 Enter를 누릅니다. 밑줄(_)까지 정확히 입력합니다.",
-      mode: "bas_mkt 입력 → Enter",
-      tone: "set",
-      copy: [{ label: "폴더 이름", code: "bas_mkt" }],
-      note: "영문 소문자와 밑줄만 씁니다. 한글이나 띄어쓰기를 넣지 않습니다.",
-      screen: (n) =>
-        desk(
-          `<div class="w11 exp">${explorerTop("로컬 디스크 (C:)", "›&nbsp;내 PC&nbsp;›&nbsp;로컬 디스크 (C:)&nbsp;›", "로컬 디스크 (C:)")}${cmdBar()}<div class="exp-body">${expNav(true)}<div class="exp-main"><div class="files">${cFolders.map((f) => `<div class="fi">${I.folder}<span>${f}</span></div>`).join("")}${tg(`${I.folder}<span class="rename">bas_mkt</span>`, n, "bas_mkt 입력 후 Enter", "fi on", "div")}</div></div></div></div>`,
-        ),
-    },
-    {
-      ey: "STEP 11",
-      title: "VS Code<br><em>실행하기</em>",
-      desc: "바탕 화면의 Visual Studio Code 아이콘을 두 번 누릅니다.",
-      mode: "아이콘 더블클릭",
-      tone: "set",
-      note: "아이콘이 없으면 작업 표시줄 검색에 visual studio code를 입력하고 열기를 누릅니다.",
-      screen: (n) =>
-        desk(
-          `<div class="dicons">${deskIcon(I.bin, "휴지통", "")}${deskIcon(I.chrome, "Google Chrome", "")}${tg(`<span>${I.vsc}</span><b>Visual Studio Code</b>`, n, "Visual Studio Code 아이콘", "dicon", "div")}</div>`,
-        ),
-    },
-    {
-      ey: "STEP 12",
-      title: "첫 화면에서<br><em>구글로 로그인</em>",
-      desc: "Welcome to VS Code 창이 뜨면 파란 GitHub 버튼 오른쪽의 G(구글) 버튼을 누릅니다.",
-      mode: "G 버튼 클릭",
-      tone: "set",
-      note: "Continue with GitHub 버튼은 누르지 않습니다. 이 창은 처음 실행할 때 한 번만 나옵니다.",
-      screen: (n) =>
-        vsc({
-          cc: "Search",
-          overlay: `<div class="vsc-shade"></div><div class="onboard"><div class="dots"><i class="on"></i><i></i></div><span class="cls">✕</span><div class="hello">${I.vsc}<div><h6>Welcome to VS Code</h6><p>Sign in to use GitHub Copilot.</p><div class="sso"><span class="gh">${I.gh}Continue with GitHub</span>${tg(I.g, n, "Google로 로그인 (G 버튼)")}<span>${I.apple}</span><span>GHE</span></div></div></div><div class="legal">By signing in, you agree to GitHub's <a>Terms</a> and <a>Privacy Statement</a>. GitHub Copilot may show <a>public code</a> suggestions and use your data to improve the product. You can change these <a>settings</a> anytime.</div><div class="foot"><span>Continue without Signing In</span></div></div>`,
-        }),
-    },
-    {
-      ey: "STEP 13",
-      title: "구글 계정<br><em>선택하기</em>",
-      desc: "브라우저에 Google 로그인 화면이 열립니다. 사용할 구글 계정을 누릅니다. 계정 목록이 없으면 이메일 또는 휴대전화 칸에 구글 이메일을 넣고 다음을 누릅니다.",
-      mode: "내 구글 계정 클릭",
-      tone: "set",
-      note: "GitHub 계정이 없으면 이어서 GitHub 가입 화면이 나올 수 있습니다. 안내에 따라 사용자 이름을 정하고 계속 진행합니다.",
-      screen: (n) =>
-        chrome(
-          "로그인 - Google 계정",
-          I.g,
-          "accounts.google.com",
-          `<div class="gpage"><div class="gcard"><div class="ghead"><span style="width:1.3cqw">${I.g}</span>Google 계정으로 로그인</div><div class="gbody"><span style="display:inline-block;width:3cqw;color:#1f2328">${I.gh}</span><h6>계정 선택</h6><div class="to"><a>GitHub</a>(으)로 이동</div><div class="gacc">${tg('<span class="av">홍</span><span><b>홍길동</b><span>example@gmail.com</span></span>', n, "사용할 구글 계정", "", "div")}<div><span class="av" style="background:#e8eaed;color:#444">＋</span><span>다른 계정 사용</span></div></div><div class="gnote">앱을 사용하기 전에 GitHub의 <a>개인정보처리방침</a> 및 <a>서비스 약관</a>을 검토하세요.</div></div></div></div>`,
-        ),
-    },
-    {
-      ey: "STEP 14",
-      title: "VS Code로<br><em>돌아가기</em>",
-      desc: "로그인이 끝나면 브라우저 위쪽에 “Visual Studio Code을(를) 여시겠습니까?” 창이 뜹니다. Visual Studio Code 열기를 누릅니다.",
-      mode: "Visual Studio Code 열기",
-      tone: "set",
-      note: "GitHub 권한 승인 화면이 먼저 나오면 초록색 승인 버튼을 누른 뒤 이 창으로 넘어옵니다.",
-      screen: (n) =>
-        chrome(
-          "Visual Studio Code",
-          vfav,
-          "vscode.dev/redirect",
-          `<div class="vsredirect"><div>${I.vsc}<h6>Sign in successful!</h6><p>You can now close this window and return to Visual Studio Code.</p></div></div>`,
-          `<div class="openprompt"><h6>Visual Studio Code을(를) 여시겠습니까?</h6><p>https://vscode.dev에서 이 애플리케이션을 열려고 합니다.</p><div class="chk"><i></i>vscode.dev에서 연결된 앱에서 이 유형의 링크를 항상 열도록 허용</div><div class="btns">${tg("Visual Studio Code 열기", n, "Visual Studio Code 열기", "go")}<span>취소</span></div></div>`,
-        ),
-    },
-    {
-      ey: "STEP 15",
-      title: "테마는 그대로<br><em>Get Started</em>",
-      desc: "Make It Yours 화면이 이어서 나옵니다. 색상 테마는 바꾸지 않고 오른쪽 아래 Get Started를 누릅니다.",
-      mode: "Get Started",
-      tone: "keep",
-      note: "Get Started 대신 Continue 버튼이 보이면 Continue를 눌러 넘기고, 마지막 화면에서 Get Started를 누릅니다.",
-      screen: (n) =>
-        vsc({
-          cc: "Search",
-          signed: true,
-          overlay: `<div class="vsc-shade"></div><div class="onboard"><div class="dots"><i></i><i class="on"></i></div><span class="cls">✕</span><div class="theme"><h6>Make It Yours</h6><p>Tip: Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> to access all VS Code commands.</p><small>COLOR THEME</small><span style="font-size:.85cqw;color:#9d9d9d">You can browse and install more themes later from the Extensions view.</span><div class="grid"><div class="d1">Dark 2026</div><div class="d2">Dark High Contrast</div><div class="d3">Solarized Dark</div><div class="l1" style="color:#1b1b1b">Light 2026</div><div class="l2" style="color:#1b1b1b">Light High Contrast</div><div class="l3" style="color:#1b1b1b">Solarized Light</div></div></div><div></div><div class="foot"><span>Back</span>${tg("Get Started", n, "Get Started", "pri")}</div></div>`,
-        }),
-    },
-    {
-      ey: "STEP 16",
-      title: "맨 위 메뉴에서<br><em>File</em>",
-      desc: "VS Code 맨 위 메뉴 줄에서 File을 누릅니다. 창이 좁아 File · Edit · Selection 메뉴가 보이지 않으면 그 자리에 있는 ···를 누른 뒤 File을 고릅니다.",
-      mode: "File 클릭",
-      tone: "set",
-      note: "오른쪽 아래에 “언어 팩을 설치하여 표시 언어를 한국어(으)로 변경합니다.” 알림이 뜨면 ✕로 닫습니다. 메뉴를 영어로 유지해야 교육 화면과 같습니다.",
-      screen: (n) =>
-        vsc({ menuTarget: ["File", n], cc: "Search", signed: true }),
-    },
-    {
-      ey: "STEP 17",
-      title: "File에서<br><em>Add Folder to Workspace</em>",
-      desc: "펼쳐진 File 메뉴에서 Add Folder to Workspace...를 누릅니다.",
-      mode: "File → Add Folder to Workspace...",
-      tone: "set",
-      note: "Open Folder...가 아니라 그 아래쪽의 Add Folder to Workspace...를 누릅니다. 이렇게 하면 화면 구성이 바뀌지 않아 터미널만 열면 됩니다.",
-      screen: (n) =>
-        vsc({
-          menuOpen: "File",
-          cc: "Search",
-          signed: true,
-          overlay: menuPop(
-              FILE_MENU,
-              "left:2.95cqw;top:2.9cqw;min-width:30cqw",
-              "Add Folder to Workspace...",
-              n,
-              "Add Folder to Workspace...",
-            ),
-        }),
-    },
-    {
-      ey: "STEP 18",
-      title: "bas_mkt 선택 후<br><em>Add</em>",
-      desc: "Add Folder to Workspace 창에서 왼쪽의 로컬 디스크 (C:)를 누르고, 앞에서 만든 bas_mkt 폴더를 한 번 눌러 고른 뒤 오른쪽 아래 Add 버튼을 누릅니다.",
-      mode: "bas_mkt → Add",
-      tone: "set",
-      note: "bas_mkt 폴더를 두 번 눌러 안으로 들어간 상태에서 Add를 눌러도 같은 결과가 됩니다.",
-      screen: (n) =>
-        desk(
-          `<div class="w11 pick">${wTitle("", "Add Folder to Workspace")}<div class="exp-bar"><span class="nav">←&nbsp;→&nbsp;↑&nbsp;⟳</span><div class="exp-addr"><span style="width:1.2cqw">${I.pc}</span>›&nbsp;내 PC&nbsp;›&nbsp;로컬 디스크 (C:)&nbsp;›</div><div class="exp-search">로컬 디스크 (C:) 검색</div></div><div class="exp-cmd"><span>구성 ⌄</span><span>새 폴더</span></div><div class="exp-body">${expNav(true)}<div class="exp-main"><div class="rows"><div class="rh"><span>이름</span><span>수정한 날짜</span><span>유형</span></div>${tg(`<span>${I.folder}bas_mkt</span><span>2026-10-16 오후 3:20</span><span>파일 폴더</span>`, n, "bas_mkt 폴더", "rw on", "div")}${cFolders.map((f) => `<div class="rw"><span>${I.folder}${f}</span><span>2026-09-30 오전 9:12</span><span>파일 폴더</span></div>`).join("")}</div></div></div><div class="pick-foot"><span>폴더:</span><div class="inp">bas_mkt</div><span class="btn pri">Add</span><span class="btn">취소</span></div></div>`,
+          `<div class="muse-ph"><div class="ph-top">앱 스토어</div><div class="ph-search">⌕ Muse</div><div class="ph-app">${I.muse}<div><b>Muse</b><span>Meta</span></div>${tg("설치", n, "Muse 설치", "ph-btn")}</div><p>Facebook 계정으로 로그인해 사용합니다.</p></div>`,
           { taskbar: false },
         ),
     },
     {
-      ey: "STEP 19",
-      title: "폴더 신뢰는<br><em>Yes</em>",
-      desc: "Add를 누르면 바로 “Do you trust the authors of the files in this folder?” 창이 뜹니다. 파란색 Yes를 누릅니다.",
-      mode: "Yes 클릭",
+      pre: 1,
+      ey: "MUSE 02",
+      title: "노트북에도<br><em>Muse 설치</em>",
+      desc: "노트북 키보드의 Windows 키를 누르고 store를 입력해 Microsoft Store를 엽니다. Muse를 검색해 받기를 누릅니다.",
+      mode: "Microsoft Store → Muse → 받기",
       tone: "set",
-      note: "No를 누르면 터미널과 Codex가 제한된 상태로 열립니다. 반드시 Yes를 누릅니다.",
+      note: "받은 뒤 설치 창이 하나 더 나오면 그대로 진행합니다. 오래된 Windows에서 Store에 Muse가 보이지 않으면 Chrome에서 <b>muse.ai</b>에 접속해 사용합니다.",
+      links: [{ label: "Muse 웹으로 열기", href: "https://muse.ai" }],
       screen: (n) =>
-        vsc({
-          cc: "Untitled (Workspace)",
-          signed: true,
-          overlay: `<div class="vsc-dialog" style="left:30cqw;top:22cqw"><span class="close">✕</span><h5>${I.shield}<span>Do you trust the authors of the files in this folder?</span></h5><p>You are adding files that are not currently trusted to a trusted workspace. Do you trust the authors of these new files?</p><div class="btns">${tg("Yes", n, "Yes", "pri")}<span>No</span></div></div>`,
-        }),
+        desk(
+          `<div class="w11 store">${wTitle(I.win, "Microsoft Store")}<div class="store-search">⌕ Muse</div><div class="store-app">${I.muse}<div><b>Muse</b><span>Meta Platforms, Inc.</span><p>개인 AI 에이전트</p>${tg("받기", n, "Muse 받기", "store-btn")}</div></div></div>`,
+        ),
     },
     {
-      ey: "STEP 20",
-      title: "bas_mkt<br><em>연결 완료</em>",
-      desc: "위쪽 가운데 칸에 Untitled (Workspace)가 표시되면 앞에서 만든 bas_mkt 폴더가 VS Code에 연결된 것입니다. 화면 구성은 바뀌지 않으므로 09장에서는 터미널만 열면 됩니다.",
-      mode: "Untitled (Workspace) 확인",
-      tone: "keep",
-      note: "Untitled는 작업 영역 설정 파일을 따로 저장하지 않았다는 표시입니다. 연결된 폴더는 bas_mkt입니다. 터미널을 열면 첫 줄에 PS C:\\bas_mkt&gt;가 보입니다.",
+      pre: 1,
+      ey: "MUSE 03",
+      title: "Facebook 계정으로<br><em>로그인</em>",
+      desc: "휴대폰과 노트북의 Muse를 열고 둘 다 같은 Facebook 계정으로 로그인합니다. 광고에 쓸 Facebook 계정이어야 합니다.",
+      mode: "Facebook으로 계속하기",
+      tone: "set",
+      note: "화면의 버튼 이름은 조금 다를 수 있습니다. 여러 로그인 방법이 나오면 Facebook을 고릅니다.",
       screen: (n) =>
-        vsc({
-          signed: true,
-          cc: tg(
-            "Untitled (Workspace)",
-            n,
-            "Untitled (Workspace) · bas_mkt 연결",
+        desk(
+          `<div class="w11 muse-login">${wTitle(I.muse, "Muse")}<div class="muse-body">${I.muse}<h6>Muse 시작하기</h6><p>사용할 계정을 고르세요.</p>${tg("Facebook으로 계속하기", n, "Facebook으로 계속하기", "muse-btn")}<span class="muse-btn alt">Instagram으로 계속하기</span></div></div>`,
+        ),
+    },
+    {
+      pre: 1,
+      ey: "MUSE 04",
+      title: "Muse에게<br><em>페이지 만들기 요청</em>",
+      desc: "아래 문장을 복사해 Muse 채팅에 붙여 넣습니다. [회사 이름]만 내 회사 이름으로 바꾸고 보냅니다.",
+      mode: "복사 → 회사 이름 바꾸기 → 보내기",
+      tone: "set",
+      copy: [
+        {
+          label: "Muse에게 보낼 문장",
+          code: "내 Facebook 계정으로 페이지를 새로 만들어 줘. 페이지 이름은 [회사 이름], 카테고리는 경영 컨설턴트로 해 줘. 같은 이름의 페이지가 이미 있으면 새로 만들지 말고 알려 줘. 만들기 전에 내용을 먼저 보여 줘.",
+          prompt: true,
+        },
+      ],
+      note: "페이지가 이미 있으면 이 단계는 건너뛰고 MUSE 06으로 갑니다.",
+      screen: (n) =>
+        desk(
+          museChat(
+            `${tg("내 Facebook 계정으로 페이지를 새로 만들어 줘. 페이지 이름은 폴라애드 앱개발, 카테고리는 경영 컨설턴트로 해 줘.", n, "페이지 만들기 요청", "me", "div")}<div class="ai">요청을 확인했습니다. 페이지를 만들 내용을 정리하고 있습니다.</div>`,
           ),
-        }),
+        ),
+    },
+    {
+      pre: 1,
+      ey: "MUSE 05",
+      title: "내용 확인하고<br><em>허용</em>",
+      desc: "Muse가 만들 내용을 보여 주고 허락을 구합니다. 페이지 이름과 카테고리가 맞으면 허용을 누릅니다.",
+      mode: "이름 확인 → 허용",
+      tone: "set",
+      note: "Muse가 만들지 못한다고 답하면 02장을 보고 직접 만듭니다. 5분이면 끝납니다.",
+      links: [
+        { label: "02장 직접 만들기", href: "chapter-02-facebook-page.html#/1" },
+      ],
+      screen: (n) =>
+        desk(
+          museChat(
+            `<div class="me">페이지를 새로 만들어 줘.</div><div class="ai">아래 내용으로 Facebook 페이지를 만들까요?<b>페이지 이름 · 폴라애드 앱개발</b><b>카테고리 · 경영 컨설턴트</b><div class="ask">${tg("이번만 허용", n, "허용")}<span>거부</span></div></div>`,
+          ),
+        ),
+    },
+    {
+      pre: 1,
+      ey: "MUSE 06",
+      title: "담당자를<br><em>친구로 추가</em>",
+      desc: "아래 문장을 복사해 Muse에게 그대로 보냅니다. Muse가 담당자 이재호의 프로필을 찾아 맞는지 먼저 확인합니다.",
+      mode: "복사 → 붙여넣기 → 보내기",
+      tone: "set",
+      copy: [
+        {
+          label: "Muse에게 보낼 문장",
+          code: `${MANAGER_URL} 프로필을 열어 줘. 이름이 이재호이고 주소가 똑같은지 확인한 다음 나에게 보여 줘. 내가 맞다고 하면 친구 요청을 보내 줘. 이름이 같은 다른 사람은 절대 추가하지 마. 주소가 다르거나 확실하지 않으면 멈추고 알려 줘.`,
+          prompt: true,
+        },
+      ],
+      screen: (n) =>
+        desk(
+          museChat(
+            `${tg("이 프로필이 이재호가 맞는지 확인하고, 내가 맞다고 하면 친구 요청을 보내 줘. 다른 사람은 절대 추가하지 마.", n, "친구 추가 요청", "me", "div")}<div class="ai">프로필을 열어 이름과 주소를 확인하고 있습니다.</div>`,
+          ),
+        ),
+    },
+    {
+      pre: 1,
+      ey: "MUSE 07",
+      title: "이름과 주소<br><em>두 가지 확인</em>",
+      desc: "Muse가 보여 주는 이름이 이재호, 주소 끝이 bluesaiko인지 봅니다. 둘 다 맞으면 허용을 누릅니다.",
+      mode: "이재호 · bluesaiko → 허용",
+      tone: "warn",
+      note: "<b>하나라도 다르면 거부를 누릅니다.</b> Muse가 하지 못하면 아래 버튼으로 프로필을 열어 친구 추가를 직접 누릅니다.",
+      links: [{ label: "이재호 프로필 열기", href: MANAGER_URL }],
+      screen: (n) =>
+        desk(
+          museChat(
+            `<div class="ai">이 사람에게 친구 요청을 보낼까요?<b>이름 · 이재호</b><b>주소 · facebook.com/bluesaiko</b><div class="ask">${tg("이번만 허용", n, "이름과 주소 확인 후 허용")}<span>거부</span></div></div>`,
+          ),
+        ),
+    },
+    {
+      pre: 1,
+      ey: "MUSE 08",
+      title: "1시간 뒤<br><em>페이지 관리자 초대</em>",
+      desc: "친구 요청을 보내고 30분~1시간 기다립니다. 그다음 아래 문장을 보내고, 이메일이 맞으면 허용을 누릅니다.",
+      mode: "30분~1시간 뒤 → 복사 → 허용",
+      tone: "set",
+      copy: [
+        {
+          label: "30분~1시간 뒤 Muse에게 보낼 문장",
+          code: "내가 만든 Facebook 페이지에 framei@naver.com(이재호)을 관리자로 초대해 줘. 전체 관리 권한으로 해 줘. 이메일이 다르면 초대하지 마. 초대하기 전에 페이지 이름과 이메일을 먼저 보여 줘.",
+          prompt: true,
+        },
+      ],
+      note: "Muse가 하지 못하면 화면을 캡처해 카카오톡으로 문의합니다.",
+      screen: (n) =>
+        desk(
+          museChat(
+            `<div class="me">framei@naver.com을 페이지 관리자로 초대해 줘.</div><div class="ai">아래 내용으로 초대할까요?<b>페이지 · 폴라애드 앱개발</b><b>이메일 · framei@naver.com</b><b>권한 · 전체 관리</b><div class="ask">${tg("이번만 허용", n, "이메일 확인 후 허용")}<span>거부</span></div></div>`,
+          ),
+        ),
+    },
+    {
+      pre: 1,
+      ey: "DOWNLOAD",
+      title: "설치 파일<br><em>내려받기</em>",
+      desc: "아래 파란 버튼을 누르면 설치 파일이 다운로드 폴더에 저장됩니다. 받아 두기만 하고, 설치는 수업에서 함께 합니다.",
+      mode: "버튼 클릭 → 다운로드",
+      tone: "set",
+      note: "Chrome이 확인되지 않은 파일이라고 알리면 다운로드 목록에서 <b>유지</b>를 고릅니다.",
+      links: [{ label: "AI 작업실 내려받기", href: SETUP_URL }],
+      screen: (n) =>
+        chrome(
+          "AI 작업실 · 비즈액터스쿨",
+          I.app,
+          "mkt.polaai.co.kr",
+          `<div class="room-dl">${I.app}<h2>AI 작업실</h2><p>Windows 10 · 11</p><span>내려받기</span></div>`,
+          `<div class="dl-bubble"><h6>최근 다운로드 기록</h6>${tg(`<span>${I.app}</span><span><b>${SETUP}</b><span>6.4MB · 완료</span></span><span style="color:#5f6368">📁</span>`, n, "내려받은 설치 파일", "dl-item", "div")}<div class="all">전체 다운로드 기록</div></div>`,
+        ),
+    },
+    {
+      concept: 1,
+      ey: "수업 시작 · AI TERMS 1",
+      title: "말로 시키면<br><em>AI가 만듭니다</em>",
+      desc: "Codex에게 광고 이미지를 시킨 화면입니다. 궁금한 번호를 누르면 설명이 나옵니다.",
+      note: "외우지 않아도 됩니다. 모르는 말이 나오면 이 화면으로 돌아옵니다.",
+      html: TERMS_SCREEN,
+    },
+    {
+      ey: "SHOW ME",
+      title: "완성한 파일은<br><em>브라우저로 보기</em>",
+      desc: "에이전트가 완성한 파일은 항상 브라우저로 보여 달라고 합니다. 폴더를 찾지 않아도 화면으로 손쉽게 확인할 수 있습니다.",
+      mode: "완성되면 → 브라우저로 보여 줘",
+      tone: "keep",
+      note: "이미지, 영상, 글, 보고서 모두 같은 문장으로 봅니다. 고칠 곳이 보이면 바로 말로 시킵니다.",
+      copy: [{ label: "항상 쓰는 문장", code: "완성한 파일을 브라우저로 보여 줘", prompt: true }],
+      screen: (n) =>
+        `<div class="screen">${termWin(
+          T([
+            ...head(),
+            "[[g|✓ 완료했습니다.]] ad.jpg",
+            "",
+            tline("[[b|›]] 완성한 파일을 브라우저로 보여 줘", n, "브라우저로 보여 줘"),
+            "",
+            "[[dim|•]] 브라우저로 열었습니다.",
+          ]),
+        )}<div class="show-web tw-right"><div class="chr"><div class="chr-tabs"><div class="chr-tab"><span class="fav">${I.chrome}</span>ad.jpg</div><div class="wctl"><i>—</i><i>▢</i><i class="x">✕</i></div></div><div class="chr-bar"><div class="chr-url"><span class="host">C:/bas_mkt/ads/ad.jpg</span></div></div><div class="chr-body"><img src="./assets/ads-sample/ad.jpg" alt="브라우저에 열린 광고 이미지"></div></div></div></div>`,
+    },
+    {
+      concept: 1,
+      ey: "AI TERMS 2",
+      title: "얼마나 쓰나<br><em>노트와 배터리</em>",
+      desc: "AI는 무한정 쓸 수 없습니다. 노트는 한 바닥이 차면 새로 펴고, 배터리는 다 쓰면 충전될 때까지 기다립니다.",
+      note: "일을 많이 시킬수록 토큰을 많이 쓰고, 배터리도 빨리 줄어듭니다.",
+      html: `<div class="pics">${TERMS_USAGE.map(([pic, name, like, text]) => `<div><svg viewBox="0 0 200 110" aria-hidden="true">${pic}</svg><b>${name}<small>${like}</small></b><span>${text}</span></div>`).join("")}</div>`,
+    },
+    {
+      ey: "STEP 01",
+      title: "설치 파일<br><em>더블클릭</em>",
+      desc: "다운로드 폴더를 열고 파란색 AI-Workroom-Setup 파일을 더블클릭합니다.",
+      mode: "파일 더블클릭",
+      tone: "set",
+      note: "다운로드 폴더는 키보드의 Windows 키와 E를 함께 누르면 나오는 창의 왼쪽 목록에 있습니다.",
+      screen: (n) =>
+        desk(
+          `<div class="w11 exp">${explorerTop("다운로드", "›&nbsp;다운로드&nbsp;›", "다운로드")}${cmdBar()}<div class="exp-body"><nav class="exp-nav"><div>🏠 홈</div><div>🖼 갤러리</div><hr><div>🖥 바탕 화면</div><div class="on">⤓ 다운로드</div><div>📄 문서</div><hr><div>💻 내 PC</div></nav><div class="exp-main"><div class="files">${tg(`${I.app}<span>AI-Workroom-Setup</span>${DBL}`, n, "AI-Workroom-Setup 더블클릭", "fi on", "div")}</div></div></div></div>`,
+        ),
+    },
+    {
+      ey: "STEP 02",
+      title: "파란 창이 나오면<br><em>추가 정보</em>",
+      desc: "“Windows의 PC 보호” 창이 나올 수 있습니다. 새로 만든 프로그램이라 나오는 안내입니다. 글 아래의 추가 정보를 누릅니다.",
+      mode: "추가 정보 클릭",
+      tone: "set",
+      note: "이 창이 나오지 않으면 STEP 04로 넘어갑니다. 앞 단계에서 이 교육 화면의 버튼으로 받은 파일일 때만 진행합니다.",
+      screen: (n) =>
+        desk(
+          `<div class="ss"><span class="x">✕</span><h6>Windows의 PC 보호</h6><p>Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다. 이 앱을 실행하면 PC가 위험에 노출될 수 있습니다.</p>${tg("추가 정보", n, "추가 정보", "ss-more")}<div class="ss-btn"><span>실행 안 함</span></div></div>`,
+        ),
+    },
+    {
+      ey: "STEP 03",
+      title: "아래쪽의<br><em>실행 누르기</em>",
+      desc: "앱 이름이 AI-Workroom-Setup.exe인지 확인하고 실행을 누릅니다. 설치가 바로 시작됩니다.",
+      mode: "앱 이름 확인 → 실행",
+      tone: "set",
+      note: "실행 버튼이 없고 “스마트 앱 컨트롤”이 막았다고 나오면 그 화면을 캡처해 강사에게 보여 줍니다.",
+      screen: (n) =>
+        desk(
+          `<div class="ss"><span class="x">✕</span><h6>Windows의 PC 보호</h6><p>Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다. 이 앱을 실행하면 PC가 위험에 노출될 수 있습니다.</p><p>앱:&emsp;&emsp;${SETUP}<br>게시자:&ensp;알 수 없는 게시자</p><div class="ss-btn">${tg("실행", n, "실행")}<span>실행 안 함</span></div></div>`,
+        ),
+    },
+    {
+      ey: "STEP 04",
+      title: "설치가 끝나면<br><em>마침</em>",
+      desc: "설치는 1분 안에 끝납니다. “설치가 끝났습니다”가 보이면 마침을 누릅니다. AI 작업실이 저절로 열립니다.",
+      mode: "마침 클릭",
+      tone: "set",
+      note: "업무 폴더 bas_mkt와 에이전트 키트도 이때 함께 준비됩니다. 폴더를 직접 만들 필요가 없습니다.",
+      screen: (n) =>
+        desk(
+          `<div class="w11 setup">${wTitle(I.app, "AI 작업실 설치")}<div class="setup-body"><div class="setup-art">${I.app}</div><div><h6>설치가 끝났습니다</h6><p>마침을 누르면 AI 작업실이 열립니다. 목록에 있는 bas_mkt 폴더를 더블클릭하세요.</p><label><i></i>AI 작업실 열기</label></div></div><div class="setup-foot"><span>&lt; 뒤로</span>${tg("마침", n, "마침")}<span>취소</span></div></div>`,
+        ),
+    },
+    {
+      ey: "STEP 05",
+      title: "bas_mkt<br><em>더블클릭</em>",
+      desc: "AI 작업실에 bas_mkt 폴더가 이미 들어 있습니다. bas_mkt를 더블클릭합니다.",
+      mode: "폴더 더블클릭",
+      tone: "set",
+      note: "다음부터는 바탕 화면의 파란색 AI 작업실 아이콘을 더블클릭하면 이 창이 열립니다.",
+      screen: (n) => desk(room({ folder: n })),
+    },
+    {
+      ey: "STEP 06",
+      title: "왼쪽에<br><em>터미널이 열림</em>",
+      desc: "화면 왼쪽 절반에 터미널이 열리고 Codex를 알아서 설치합니다. 몇 분 동안 아무것도 누르지 않고 기다립니다.",
+      mode: "기다리기",
+      tone: "keep",
+      note: "설치하지 못했다는 노란 글씨가 나오면 인터넷 연결을 확인한 뒤, 터미널을 닫고 bas_mkt를 다시 더블클릭합니다.",
+      screen: (n) =>
+        desk(
+          termWin(
+            T([
+              "",
+              tline("  [[c|Codex를 설치하고 있습니다.]]", n, "Codex 자동 설치 중"),
+              "  [[c|이 창을 닫지 마세요.]]",
+              "",
+              "==> Installing Codex CLI",
+              "==> Detected platform: Windows (x64)",
+              "==> Downloading Codex CLI",
+            ]),
+            "left",
+          ) + room({ side: true }),
+        ),
     },
     {
       final: 1,
       ey: "CHAPTER 08 COMPLETE",
-      title: "작업 공간<br><em>준비 완료</em>",
-      desc: "VS Code에 bas_mkt 폴더가 연결된 상태로 09장을 시작합니다. 09장에서는 터미널을 열고 Codex를 설치합니다.",
+      title: "설치<br><em>완료</em>",
+      desc: "설치 파일 하나로 AI 작업실, 업무 폴더, 에이전트 키트, Codex까지 준비했습니다. 09장에서는 ChatGPT로 로그인하고 첫 작업을 지켜봅니다.",
       route: [
-        "VS Code 설치",
-        "bas_mkt 폴더",
-        "구글 로그인",
-        "폴더 추가 · 신뢰",
+        "Muse · 페이지",
+        "설치 파일 더블클릭",
+        "bas_mkt 더블클릭",
+        "Codex 자동 설치",
         "09장 이어서",
       ],
     },
   ];
 
   /* ----- 08B: Codex ----- */
-  const termBase = (lines, o = {}) =>
-    vsc(
-      Object.assign(
-        {
-          cc: "Untitled (Workspace)",
-          signed: true,
-          chat: false,
-          panelMax: true,
-          term: T(lines),
-        },
-        o,
-      ),
-    );
+  const termBase = (lines) => `<div class="screen">${termWin(T(lines))}</div>`;
   SC.B = [
     {
       cover: 1,
-      ey: "CHAPTER 09 · CODEX SETUP",
-      title: "Codex 설치와<br><em>첫 설정</em>",
-      desc: "VS Code 터미널에서 Codex를 설치하고 ChatGPT 계정으로 로그인합니다. 모델과 추론 단계, 사용 권한까지 정합니다.",
-      route: [
-        "터미널 열기",
-        "Codex 설치",
-        "로그인",
-        "모델 · 추론",
-        "권한 Full Access",
-      ],
+      ey: "CHAPTER 09 · FIRST RUN",
+      title: "ChatGPT 로그인과<br><em>첫 작업</em>",
+      desc: "브라우저에서 로그인만 하면 Codex가 나머지 준비를 알아서 합니다. 모델과 권한은 미리 맞춰 두었으므로 따로 고르지 않습니다.",
+      route: ["로그인", "자동 준비", "관리자 승인", "일 시키기", "두 번째 창"],
     },
     {
       ey: "STEP 01",
-      title: "Terminal에서<br><em>New Terminal</em>",
-      desc: "bas_mkt가 연결된 VS Code에서 맨 위 메뉴의 Terminal을 누르고 New Terminal을 누릅니다. 메뉴가 ···로 접혀 있으면 ···를 먼저 누릅니다.",
-      mode: "Terminal → New Terminal",
-      tone: "set",
-      note: "단축키 Ctrl + Shift + ` 로도 열 수 있습니다.",
+      title: "로그인 창이<br><em>저절로 열림</em>",
+      desc: "Codex 설치가 끝나면 브라우저에 로그인 화면이 저절로 열립니다. 터미널은 그대로 두고 브라우저로 넘어갑니다.",
+      mode: "브라우저로 이동",
+      tone: "keep",
+      note: "브라우저가 열리지 않으면 터미널에 나온 https 주소를 Ctrl 키를 누른 채 클릭합니다.",
       screen: (n) =>
-        vsc({
-          menuOpen: "Terminal",
-          cc: "Untitled (Workspace)",
-          signed: true,
-          overlay: menuPop(
-              TERM_MENU,
-              "left:23.35cqw;top:2.9cqw;min-width:30cqw",
-              "New Terminal",
-              n,
-              "New Terminal",
-            ),
-        }),
+        termBase([
+          "",
+          tline(
+            "  [[c|브라우저가 열리면 ChatGPT 계정으로 로그인하세요. 로그인이 끝나면 이 창에서 계속 진행합니다.]]",
+            n,
+            "로그인 안내",
+          ),
+          "",
+          "Starting local login server on http://localhost:1455.",
+          "If your browser did not open, navigate to this URL to authenticate:",
+          "",
+          "[[c|https://auth.openai.com/oauth/authorize?response_type=code&client_id=app_…]]",
+        ]),
     },
     {
       ey: "STEP 02",
-      title: "Chat 닫고<br><em>터미널 크게</em>",
-      desc: "아래쪽에 터미널이 열렸습니다. 오른쪽 Chat 창은 ✕로 닫고, 터미널 오른쪽 위의 ⛶ 버튼을 눌러 터미널을 크게 키웁니다.",
-      mode: "Chat ✕ · 터미널 ⛶",
-      tone: "set",
-      note: "터미널 첫 줄에 <b>PS C:\\bas_mkt&gt;</b>가 보여야 합니다. 다른 경로가 보이면 08장의 Add Folder to Workspace를 다시 합니다. 회색 글씨 안내가 함께 보이면 무시합니다.",
-      screen: (n) =>
-        vsc({
-          cc: "Untitled (Workspace)",
-          signed: true,
-          term: T([`${PS}{CUR}`]),
-          panelH: 20,
-          maxTarget: n,
-        }),
-    },
-    {
-      ey: "STEP 03",
-      title: "Codex<br><em>설치 명령 붙여넣기</em>",
-      desc: "아래 설치 명령을 복사해 터미널에 붙여넣고 Enter를 누릅니다. 붙여넣기는 Ctrl + V 또는 마우스 오른쪽 클릭입니다.",
-      mode: "복사 → 붙여넣기 → Enter",
-      tone: "set",
-      copy: [{ label: "Codex 설치 명령 (Windows)", code: INSTALL }],
-      screen: (n) =>
-        termBase([
-          tline(
-            `${PS}[[typed|${INSTALL}]]{CUR}`,
-            n,
-            "설치 명령 붙여넣기 → Enter",
-          ),
-        ]),
-    },
-    {
-      ey: "STEP 04",
-      title: "설치 완료 후<br><em>Enter만 누르기</em>",
-      desc: "installed successfully가 보이면 설치가 끝난 것입니다. 마지막 줄 “Start Codex now? [y/N]”에서는 아무것도 입력하지 않고 Enter만 누릅니다.",
-      mode: "질문에는 Enter",
-      tone: "set",
-      note: "여기서 Codex를 바로 켜지 않습니다. 다음 단계에서 VS Code를 다시 연 뒤 실행합니다.",
-      screen: (n) =>
-        termBase([
-          `${PS}${INSTALL}`,
-          "==> Installing Codex CLI",
-          "==> Detected platform: Windows (x64)",
-          "==> Resolved version: 0.163.0",
-          "==> Downloading Codex CLI",
-          "==> PATH updated for future PowerShell sessions.",
-          "==> Current PowerShell session: codex",
-          "==> Future PowerShell windows: open a new PowerShell window and run: codex",
-          "[[g|Codex CLI 0.163.0 installed successfully.]]",
-          tline(
-            "Start Codex now? [y/N]: {CUR}",
-            n,
-            "Start Codex now? [y/N] · Enter",
-          ),
-        ]),
-    },
-    {
-      ey: "STEP 05",
-      title: "VS Code를<br><em>껐다 켜기</em>",
-      desc: "방금 설치한 codex 명령을 터미널이 알아보도록 VS Code를 오른쪽 위 ✕로 완전히 닫았다가 바탕 화면 아이콘으로 다시 엽니다. bas_mkt 연결은 그대로 유지됩니다.",
-      mode: "✕ 닫기 → 다시 실행",
-      tone: "warn",
-      note: "다시 연 뒤 Terminal → New Terminal로 터미널을 열고 ⛶로 크게 키웁니다.",
-      screen: (n) =>
-        vsc({
-          cc: "Untitled (Workspace)",
-          signed: true,
-          chat: false,
-          term: T([`${PS}{CUR}`]),
-          panelH: 20,
-          closeTarget: n,
-        }),
-    },
-    {
-      ey: "STEP 06",
-      title: "codex<br><em>입력하고 Enter</em>",
-      desc: "터미널에 codex를 입력하고 Enter를 누릅니다. Codex 화면이 터미널 안에 열립니다.",
-      mode: "codex → Enter",
-      tone: "set",
-      copy: [{ label: "Codex 실행", code: "codex" }],
-      note: "“codex 용어가 cmdlet... 이름으로 인식되지 않습니다” 오류가 나오면 VS Code를 한 번 더 껐다 켭니다.",
-      screen: (n) =>
-        termBase([tline(`${PS}[[typed|codex]]{CUR}`, n, "codex 입력 → Enter")]),
-    },
-    {
-      ey: "STEP 07",
-      title: "Sign in with<br><em>ChatGPT</em>",
-      desc: "처음 실행하면 로그인 방법을 묻습니다. 1번 Sign in with ChatGPT가 선택된 상태에서 Enter를 누릅니다.",
-      mode: "1번 선택 → Enter",
-      tone: "set",
-      screen: (n) =>
-        termBase([
-          "",
-          "  Welcome to [[b|Codex]], OpenAI's command-line coding agent",
-          "",
-          "  Sign in with ChatGPT to use Codex as part of your paid plan",
-          "  or connect an API key for usage-based billing",
-          "",
-          tline(
-            "[[c|> 1. Sign in with ChatGPT]]",
-            n,
-            "1. Sign in with ChatGPT",
-          ),
-          "     [[dim|Usage included with Plus, Pro, Business, and Enterprise plans]]",
-          "",
-          "  2. Sign in with Device Code",
-          "     [[dim|Sign in from another device with a one-time code]]",
-          "",
-          "  3. Provide your own API key",
-          "     [[dim|Pay for what you use]]",
-          "",
-          "  [[dim|Press ]][[b|enter]][[dim| to continue]]",
-        ]),
-    },
-    {
-      ey: "STEP 08",
-      title: "브라우저가<br><em>자동으로 열림</em>",
-      desc: "터미널에 Finish signing in via your browser가 표시되고 브라우저가 열립니다. 터미널은 그대로 두고 브라우저로 넘어갑니다.",
-      mode: "브라우저로 이동",
-      tone: "keep",
-      note: "브라우저가 열리지 않으면 터미널에서 c 키를 눌러 주소를 복사한 뒤 브라우저 주소창에 붙여넣습니다.",
-      screen: (n) =>
-        termBase([
-          "",
-          "  [[b|Finish signing in via your browser]]",
-          "",
-          "  [[dim|If the link doesn't open automatically, press ]][[b|c]][[dim| to copy it:]]",
-          "",
-          tline(
-            "  [[c|https://auth.openai.com/oauth/authorize?response_type=code&client_id=app_…]]",
-            n,
-            "로그인 주소 · 브라우저가 자동으로 열림",
-          ),
-          "  [[c|&redirect_uri=http%3A%2F%2Flocalhost%3A1455%2Fauth%2Fcallback…]]",
-          "",
-          "  [[dim|On a remote or headless machine? Press ]][[b|esc]][[dim| and choose ]][[b|Sign in with Device Code]][[dim|.]]",
-          "",
-          "  [[dim|Press ]][[b|esc]][[dim| to cancel]]",
-        ]),
-    },
-    {
-      ey: "STEP 09",
       title: "브라우저에서<br><em>ChatGPT 로그인</em>",
-      desc: "브라우저에 OpenAI 로그인 화면이 열립니다. 평소 ChatGPT에 로그인하는 방법을 그대로 고릅니다. 구글로 가입했다면 Google로 계속하기를 누릅니다.",
+      desc: "평소 ChatGPT에 로그인하는 방법을 그대로 고릅니다. 구글로 가입했다면 Google로 계속하기를 누릅니다.",
       mode: "평소 ChatGPT 로그인 방법",
       tone: "set",
       note: "이미 ChatGPT에 로그인되어 있으면 이 화면 없이 바로 다음 화면으로 넘어갈 수 있습니다. 계속 버튼이 보이면 계속을 누릅니다.",
@@ -898,10 +655,10 @@ const gptHome = (prof, extra = "") =>
         ),
     },
     {
-      ey: "STEP 10",
-      title: "Signed in<br><em>to Codex</em>",
-      desc: "브라우저에 Signed in to Codex가 보이면 로그인이 끝났습니다. 브라우저 탭은 닫고 VS Code 터미널로 돌아갑니다.",
-      mode: "완료 화면 확인 → VS Code로",
+      ey: "STEP 03",
+      title: "Signed in이<br><em>보이면 끝</em>",
+      desc: "브라우저에 Signed in to Codex가 보이면 로그인이 끝난 것입니다. 브라우저 탭을 닫고 왼쪽 터미널로 돌아갑니다.",
+      mode: "탭 닫기 → 터미널",
       tone: "keep",
       screen: (n) =>
         chrome(
@@ -914,196 +671,63 @@ const gptHome = (prof, extra = "") =>
         ),
     },
     {
-      ey: "STEP 11",
-      title: "로그인 확인 후<br><em>Enter</em>",
-      desc: "VS Code 터미널에 Signed in with your ChatGPT account가 표시됩니다. 안내를 읽고 Enter를 누릅니다.",
-      mode: "Enter",
-      tone: "set",
-      screen: (n) =>
-        termBase([
-          "",
-          tline(
-            "[[g|✓ Signed in with your ChatGPT account]]",
-            n,
-            "✓ Signed in with your ChatGPT account",
-          ),
-          "",
-          "  [[b|You're in control]]",
-          "  [[dim|Learn about permissions and approvals in the Codex docs]]",
-          "",
-          "  [[b|Codex can make mistakes]]",
-          "  [[dim|Review the code it writes and commands it runs]]",
-          "",
-          "  [[b|Included with your ChatGPT plan]]",
-          "  [[dim|Your plan's rate limits and training data preferences apply]]",
-          "",
-          "  [[dim|Press ]][[b|enter]][[dim| to continue]]",
-        ]),
-    },
-    {
-      ey: "STEP 12",
-      title: "샌드박스 안내가<br><em>나오면 1번</em>",
-      desc: "Windows에서는 Codex 보호 환경(샌드박스)을 설정할지 물을 수 있습니다. 1번 Set up default sandbox에서 Enter를 누르고, 관리자 권한 창이 뜨면 예를 누릅니다.",
-      mode: "1번 → Enter → 예",
-      tone: "set",
-      note: "이 안내가 나오지 않으면 다음 단계로 넘어갑니다.",
-      screen: (n) =>
-        termBase([
-          ...head(),
-          "  Set up the Codex agent sandbox to protect your files and control network access.",
-          "  [[dim|Learn more <https://developers.openai.com/codex/windows>]]",
-          "",
-          tline(
-            "[[c|› 1. Set up default sandbox (requires Administrator permissions)]]",
-            n,
-            "1. Set up default sandbox",
-          ),
-          "  2. Use non-admin sandbox (higher risk if prompt injected)",
-          "  3. Quit",
-          "",
-          "  [[dim|Press ]][[b|enter]][[dim| to continue]]",
-        ]),
-    },
-    {
-      ey: "STEP 13",
-      title: "Update 안내가<br><em>나오면 Update now</em>",
-      desc: "새 버전이 있으면 시작할 때 Update available 안내가 뜹니다. 1번 Update now에서 Enter를 누르고, 업데이트가 끝나면 codex를 다시 입력해 새로 시작합니다.",
-      mode: "Update now → codex 다시 실행",
-      tone: "warn",
-      copy: [
-        { label: "안내 없이 직접 업데이트할 때", code: "codex update" },
-        { label: "업데이트 후 다시 시작", code: "codex" },
-      ],
-      note: "방금 설치했다면 이미 최신 버전이라 이 안내가 나오지 않습니다. 나중에 안내가 뜨면 Update now를 고르고, 업데이트가 끝나면 codex를 다시 실행합니다.",
-      screen: (n) =>
-        termBase([
-          ...head(),
-          "  [[b|✨ Update available!]] [[dim|0.163.0 -> 0.164.0]]",
-          "",
-          "  [[dim|Release notes: https://github.com/openai/codex/releases/latest]]",
-          "",
-          tline(
-            "[[c|› 1. Update now (runs `codex update`)]]",
-            n,
-            "1. Update now",
-          ),
-          "  2. Skip",
-          "  3. Skip until next version",
-          "",
-          "  [[dim|Press ]][[b|enter]][[dim| to continue]]",
-        ]),
-    },
-    {
-      ey: "STEP 14",
-      title: "Codex<br><em>기본 화면</em>",
-      desc: "이 화면이 보이면 Codex가 켜진 것입니다. 위에는 버전과 작업 폴더, 아래에는 입력창과 현재 모델이 표시됩니다.",
-      mode: "작업 폴더 C:\\bas_mkt 확인",
+      ey: "STEP 04",
+      title: "첫 요청은<br><em>자동으로 전달</em>",
+      desc: "로그인이 끝나면 첫 요청이 저절로 들어가고 Codex가 준비를 시작합니다. 입력하거나 복사할 것이 없습니다.",
+      mode: "지켜보기",
       tone: "keep",
-      note: "폴더 신뢰 질문(Trust this folder?)이 먼저 나오면 Yes를 고르고 Enter를 누릅니다.",
+      note: "진행 중에는 터미널 창을 닫거나 노트북 덮개를 덮지 않습니다.",
       screen: (n) =>
         termBase([
           "",
-          `  [[bl|>_ ]][[b|OpenAI Codex]][[dim| (v0.174.0)]]`,
-          tline(`     [[dim|${DIR}]]`, n, "작업 폴더 C:\\bas_mkt"),
-          "",
-          ...logo(),
-          "",
-          inputLine(),
-          ...footer(),
-        ]),
-    },
-    {
-      ey: "STEP 15",
-      title: "/model<br><em>입력하기</em>",
-      desc: "입력창에 /model을 입력합니다. 목록 맨 위에 /model이 선택되면 Enter를 누릅니다.",
-      mode: "/model → Enter",
-      tone: "set",
-      copy: [{ label: "모델 설정 명령", code: "/model" }],
-      screen: (n) =>
-        termBase([
-          ...head(),
-          tline(
-            "[[b|›]] /model",
-            n,
-            "/model",
-            "sel",
-            "  choose what model and reasoning effort to use",
-          ),
-          "",
-          inputLine("/model"),
-          ...footerTyping(),
-        ]),
-    },
-    {
-      ey: "STEP 16",
-      title: "모델은<br><em>GPT-6.2-Sol</em>",
-      desc: "모델 목록에서 GPT-6.2-Sol을 고르고 Enter를 누릅니다. 코딩과 일상 업무에 쓰는 최신 기본 모델입니다.",
-      mode: "GPT-6.2-Sol → Enter",
-      tone: "set",
-      note: "<b>2번 GPT-6.2-Astra 같은 최상위 모델은 고르지 않습니다.</b> 사용 한도가 훨씬 빨리 줄어듭니다. 교육 시점에 따라 모델 이름은 바뀔 수 있습니다. 목록 맨 위에 있고 설명이 “Fast, go-to model for coding and everyday work.”인 Sol 모델을 고릅니다.",
-      screen: (n) =>
-        termBase([
-          ...head(),
-          "  [[b|Select Model and Effort]]",
+          "  [[bl|>_ ]][[b|OpenAI Codex]]",
+          `     [[dim|${DIR}]]`,
           "",
           tline(
-            "› 1. GPT-6.2-Sol (current)",
+            "[[b|›]] AGENTS.md를 읽고 0번 항목부터 진행해 줘.",
             n,
-            "1. GPT-6.2-Sol",
-            "sel",
-            "  Fast, go-to model for coding and everyday work.",
+            "자동으로 들어간 첫 요청",
           ),
-          "  2. GPT-6.2-Astra          [[dim|Our most capable model for complex coding and professional work.]]",
-          "  3. GPT-6.1 Terra          [[dim|Efficient model that excels at visual understanding and computer use.]]",
-          "  4. GPT-6.1-Sol            [[dim|Previous generation model for coding and everyday work.]]",
-          "  5. GPT-6-Astra            [[dim|Previous generation model for complex coding and professional work.]]",
-          "  6. GPT-6-Sol              [[dim|Legacy model for coding and everyday work.]]",
-          "  7. GPT-6-Luna             [[dim|Fast and affordable model for easier tasks.]]",
-          "  8. GPT-5.6-Luna           [[dim|Legacy fast model for simpler tasks.]]",
           "",
-          "  [[b|enter]] [[dim|select ·]] [[b|esc]] [[dim|back]]",
+          "[[dim|•]] 안내 문서를 읽었습니다. 이 노트북에 필요한 프로그램이 있는지 확인하겠습니다.",
+          "",
+          "[[dim|•]] Google Chrome은 있고 Node.js가 없습니다. Node.js를 설치하겠습니다.",
+          "  곧 관리자 승인 창이 뜹니다. 창이 뜨면 [[b|예]]를 눌러 주세요.",
+          ...footer("GPT-6.2-Sol xhigh"),
         ]),
     },
     {
-      ey: "STEP 17",
-      title: "추론은<br><em>Extra high</em>",
-      desc: "추론 단계 목록이 나오면 ↓ 키로 4번 Extra high까지 내려가 Enter를 누릅니다. Enter로 고르면 다음 실행 때도 유지됩니다.",
-      mode: "↓ → Extra high → Enter",
+      ey: "STEP 05",
+      title: "승인 창에서<br><em>예 누르기</em>",
+      desc: "프로그램을 설치하는 도중 ‘사용자 계정 컨트롤’ 창이 뜨면 게시자를 확인하고 예를 누릅니다.",
+      mode: "게시자 확인 → 예",
       tone: "set",
-      note: "5번 More reasoning…(Max · Ultra)은 사용 한도를 더 빨리 씁니다. 한도에 자주 걸리면 3번 High로 낮춥니다.",
+      note: "게시자가 낯선 이름이면 아니요를 누르고 강사에게 알려 줍니다.",
       screen: (n) =>
-        termBase([
-          ...head(),
-          "  [[b|Select Reasoning Level for GPT-6.2-Sol]]",
-          "",
-          "  1. Low (default)         [[dim|Fast responses with lighter reasoning]]",
-          "  2. Medium                [[dim|Balances speed and reasoning depth for everyday tasks]]",
-          "  3. High                  [[dim|Greater reasoning depth for complex problems]]",
-          tline(
-            "› 4. Extra high",
-            n,
-            "4. Extra high",
-            "sel",
-            "            Extra high reasoning depth for complex problems",
-          ),
-          "  5. More reasoning…       [[dim|Max and Ultra consume usage limits faster]]",
-          "",
-          "  [[b|enter]] [[dim|default ·]] [[b|s]] [[dim|session ·]] [[b|esc]] [[dim|back]]",
-        ]),
+        desk(
+          `<div class="uac-dim"></div><div class="uac"><div class="uac-h">사용자 계정 컨트롤</div><h6>이 앱이 디바이스를 변경할 수 있도록 허용하시겠어요?</h6><b>Node.js</b><p>확인된 게시자: OpenJS Foundation<br>파일 원본: 이 컴퓨터의 하드 드라이브</p><div class="uac-btn">${tg("예", n, "예")}<span>아니요</span></div></div>`,
+        ),
     },
     {
-      ey: "STEP 18",
-      title: "모델 변경<br><em>확인</em>",
-      desc: "Model changed to gpt-6.2-sol xhigh가 보이면 모델과 추론 설정이 끝난 것입니다. 아래쪽 상태 줄에도 GPT-6.2-Sol xhigh가 표시됩니다.",
-      mode: "GPT-6.2-Sol xhigh 확인",
+      ey: "STEP 06",
+      title: "준비 완료<br><em>확인</em>",
+      desc: "“준비가 끝났습니다”가 보이면 Codex를 쓸 준비가 된 것입니다.",
+      mode: "준비가 끝났습니다",
       tone: "keep",
+      note: "중간에 멈춘 것처럼 보이면 5분 정도 기다립니다. 그래도 그대로면 터미널에 <b>이어서 진행해 줘</b>라고 입력합니다.",
       screen: (n) =>
         termBase([
           ...head(),
+          "[[dim|•]] 점검 결과입니다.",
+          "",
+          "    Google Chrome    [[g|준비됨]]",
+          "    Node.js          [[g|준비됨]]",
+          "    에이전트 키트    [[g|준비됨]]",
+          "",
           tline(
-            "[[dim|•]] Model changed to gpt-6.2-sol xhigh",
+            "  준비가 끝났습니다. 이제 Meta 광고부터 시작할 수 있습니다.",
             n,
-            "Model changed to gpt-6.2-sol xhigh",
+            "준비 완료",
           ),
           "",
           "",
@@ -1112,134 +736,90 @@ const gptHome = (prof, extra = "") =>
         ]),
     },
     {
-      ey: "STEP 19",
-      title: "/permissions<br><em>입력하기</em>",
-      desc: "이어서 입력창에 /permissions를 입력하고 Enter를 누릅니다. Codex가 할 수 있는 일의 범위를 정하는 명령입니다.",
-      mode: "/permissions → Enter",
+      ey: "STEP 07",
+      title: "일은<br><em>맨 아래 칸에 쓰기</em>",
+      desc: "터미널 맨 아래의 › 옆이 Codex에게 말하는 칸입니다. 교육 화면의 문장을 복사해 Ctrl + V로 붙여 넣고 Enter를 누릅니다. 아래 문장으로 한 번 연습합니다.",
+      mode: "복사 → Ctrl + V → Enter",
       tone: "set",
-      copy: [{ label: "권한 설정 명령", code: "/permissions" }],
+      copy: [
+        {
+          label: "연습 문장",
+          code: "지금 무엇을 할 수 있는지 쉽게 세 줄로 알려 줘.",
+          prompt: true,
+        },
+      ],
       screen: (n) =>
         termBase([
           ...head(),
-          "[[dim|•]] Model changed to gpt-6.2-sol xhigh",
+          "[[dim|•]] 준비가 끝났습니다. 이제 Meta 광고부터 시작할 수 있습니다.",
+          "",
           "",
           tline(
-            "[[b|›]] /permissions",
+            inputLine("지금 무엇을 할 수 있는지 쉽게 세 줄로 알려 줘."),
             n,
-            "/permissions",
-            "sel",
-            "  choose what Codex is allowed to do",
+            "Codex에게 말하는 칸",
           ),
-          "",
-          inputLine("/permissions"),
           ...footerTyping("GPT-6.2-Sol xhigh"),
         ]),
     },
     {
-      ey: "STEP 20",
-      title: "권한은<br><em>Full Access</em>",
-      desc: "권한 목록에서 ↓ 키로 3번 Full Access까지 내려가 Enter를 누릅니다.",
-      mode: "↓ ↓ → Full Access → Enter",
+      ey: "STEP 08",
+      title: "한 번 더 열면<br><em>오른쪽에 열림</em>",
+      desc: "다른 일을 동시에 시키고 싶으면 AI 작업실에서 폴더를 한 번 더 더블클릭합니다. 첫 창은 왼쪽, 두 번째 창은 오른쪽에 열립니다.",
+      mode: "폴더 한 번 더 더블클릭",
       tone: "set",
+      note: "창이 흐트러지면 AI 작업실의 <b>좌우 정렬</b>을 누릅니다. 같은 일을 두 창에서 동시에 시키지 않습니다.",
       screen: (n) =>
-        termBase([
-          ...head(),
-          "  [[b|Update Model Permissions]]",
-          "",
-          "  1. Ask for approval  [[dim|Read and edit workspace files and run commands, with approval required]]",
-          "                       [[dim|for internet access or edits outside the workspace]]",
-          "  2. Approve for me    [[dim|Only ask for actions detected as potentially unsafe]]",
-          tline(
-            "› 3. Full Access",
-            n,
-            "3. Full Access",
-            "sel",
-            "       Use with caution: Codex can edit files outside this workspace and",
-          ),
-          "                       [[dim|access the internet without approval]]",
-          "  4. Read Only         [[dim|Read workspace files, with approval required for edits or internet]]",
-          "                       [[dim|access]]",
-          "",
-          "  [[b|enter]] [[dim|select ·]] [[b|esc]] [[dim|back]]",
-        ]),
+        desk(
+          termWin(
+            T([
+              ...head(),
+              "[[dim|•]] 광고 이미지를 만들고 있습니다.",
+              "",
+              inputLine(),
+            ]),
+            "left",
+          ) +
+            tg(
+              termWin(T([...head(), inputLine()]), "fill"),
+              n,
+              "두 번째 터미널 · 오른쪽",
+              "tw-right",
+              "div",
+            ),
+        ),
     },
     {
-      ey: "STEP 21",
-      title: "경고창에서<br><em>Yes, continue</em>",
-      desc: "Enable full access? 경고가 한 번 더 나옵니다. 1번 Yes, continue anyway에서 Enter를 누릅니다.",
-      mode: "1번 → Enter",
+      ey: "STEP 09",
+      title: "다른 폴더는<br><em>폴더 추가</em>",
+      desc: "다른 업무 폴더에서 일을 시키려면 폴더 추가를 누르고 폴더를 고릅니다. 고른 폴더가 목록에 들어가고 터미널이 바로 열립니다.",
+      mode: "폴더 추가 → 폴더 선택",
       tone: "set",
-      note: "<b>Full Access는 이번 세션에만 적용됩니다.</b> Codex를 새로 켤 때마다 /permissions → Full Access를 다시 고릅니다. 작업은 bas_mkt 폴더 안에서만 시킵니다.",
-      screen: (n) =>
-        termBase([
-          ...head(),
-          "",
-          "                 [[b|Enable full access?]]",
-          "                 When Codex runs with full access, it can edit any file on your",
-          "                 computer and run commands with network, without your approval.",
-          "                 [[r|Exercise caution when enabling full access. This significantly]]",
-          "                 [[r|increases the risk of data loss, leaks, or unexpected behavior.]]",
-          "",
-          "",
-          tline(
-            "               › 1. Yes, continue anyway",
-            n,
-            "1. Yes, continue anyway",
-            "sel",
-            "  Apply full access for this session",
-          ),
-          "                 2. Cancel                [[dim|Go back without enabling full access]]",
-          "",
-          "                 [[b|enter]] [[dim|select ·]] [[b|esc]] [[dim|back]]",
-        ]),
+      note: "교육은 모두 bas_mkt에서 진행합니다. 다른 폴더에서는 Codex가 중요한 작업을 하기 전에 먼저 물어봅니다.",
+      screen: (n) => desk(room({ add: n })),
     },
     {
-      ey: "STEP 22",
-      title: "설정 완료<br><em>/status로 확인</em>",
-      desc: "/status를 입력하고 Enter를 누르면 지금 설정이 한 번에 보입니다. Model과 Permissions 두 줄을 확인합니다.",
-      mode: "Model · Permissions 확인",
-      tone: "keep",
-      copy: [{ label: "현재 설정 확인", code: "/status" }],
+      ey: "STEP 10",
+      title: "다음에 쓸 때는<br><em>아이콘 더블클릭</em>",
+      desc: "노트북을 껐다 켠 뒤에는 바탕 화면의 AI 작업실을 더블클릭하고, 이어서 bas_mkt를 더블클릭합니다. 로그인은 다시 하지 않습니다.",
+      mode: "AI 작업실 → bas_mkt",
+      tone: "set",
+      note: "Update available 안내가 나오면 1번 Update now에서 Enter를 누릅니다. 업데이트가 끝나면 터미널을 닫고 bas_mkt를 다시 더블클릭합니다.",
       screen: (n) =>
-        termBase([
-          "[[dim|•]] Permission selection requested: Full Access",
-          "",
-          "/status",
-          "",
-          "  [[bl|>_ ]][[b|OpenAI Codex]][[dim| (v0.174.0)]]",
-          "",
-          "  [[dim|Visit https://chatgpt.com/settings/usage for up-to-date]]",
-          "  [[dim|information on rate limits and credits]]",
-          "",
-          tline(
-            "  Model:               GPT-6.2-Sol (reasoning xhigh, summaries auto)",
-            n,
-            "Model · Permissions 줄 확인",
-          ),
-          "  Model provider:      openai",
-          `  Directory:           ${DIR}`,
-          "  Permissions:         [[b|Full Access]]",
-          "  Account:             example@gmail.com (Plus)",
-          "  Collaboration mode:  Default",
-          "",
-          "  Context window:      100% left (0 used / 872K)",
-          "  5h limit:            [██████████████████████] 100% left",
-          "  Weekly limit:        [██████████████████████] 100% left",
-          "",
-          inputLine(),
-          ...footer("GPT-6.2-Sol xhigh"),
-        ]),
+        desk(
+          `<div class="dicons">${deskIcon(I.bin, "휴지통", "")}${deskIcon(I.chrome, "Google Chrome", "")}${tg(`<span>${I.app}</span><b>AI 작업실</b>${DBL}`, n, "AI 작업실 아이콘", "dicon", "div")}</div>`,
+        ),
     },
     {
       final: 1,
       ey: "CHAPTER 09 COMPLETE",
       title: "Codex<br><em>사용 준비 완료</em>",
-      desc: "모델 GPT-6.2-Sol, 추론 Extra high, 권한 Full Access로 Codex가 켜졌습니다. 10장에서는 세션과 사용 한도를 설명합니다.",
+      desc: "로그인과 자동 준비가 끝났습니다. 10장에서는 세션과 사용 한도를 설명합니다.",
       route: [
-        "Codex 설치",
         "ChatGPT 로그인",
-        "GPT-6.2-Sol · Extra high",
-        "Full Access",
+        "자동 준비",
+        "문장 보내기",
+        "왼쪽 · 오른쪽 창",
         "10장 이어서",
       ],
     },
@@ -1250,57 +830,20 @@ const gptHome = (prof, extra = "") =>
     {
       cover: 1,
       ey: "CHAPTER 10 · SESSION & LIMITS",
-      title: "세션과<br><em>사용 한도</em>",
-      desc: "Codex와 오래 일하려면 세션, 컨텍스트, 사용 한도를 알아야 합니다. 노트에 비유해 쉽게 정리합니다.",
-      route: ["세션", "컨텍스트", "핸드오프", "사용 한도", "오류 번호"],
+      title: "오래 쓰는<br><em>방법 세 가지</em>",
+      desc: "대화가 길어졌을 때, 사용량을 다 썼을 때, 다음 날 다시 쓸 때만 알면 됩니다.",
+      route: ["길어지면 정리해 줘", "새 창에서 이어서 해 줘", "다 쓰면 기다리기"],
     },
     {
-      concept: 1,
-      ey: "SESSION",
-      title: "세션은<br><em>한 작업 단위</em>",
-      desc: "codex를 실행해서 대화를 시작하고 끝낼 때까지가 세션 하나입니다. 노트 한 권을 펼쳐 한 가지 일을 적어 나가는 것과 같습니다.",
-      html: `<div class="cards"><div class="card on"><small>SESSION = 노트 한 권</small><strong>한 가지 일을 처음부터 끝까지</strong><p>예: “블로그 글 5개 만들기”, “홈페이지 문구 정리하기”처럼 한 주제로 묶어서 일을 시킵니다.</p></div><div class="card"><small>NEW SESSION</small><strong>다른 일은 새 세션에서</strong><p>주제가 바뀌면 /clear로 새 세션을 시작합니다. 앞 작업의 내용이 섞이지 않아 결과가 정확해집니다.</p></div></div>`,
-    },
-    {
-      ey: "CONTEXT",
-      title: "컨텍스트는<br><em>노트 한 바닥</em>",
-      desc: "한 세션에서 Codex가 기억할 수 있는 양에는 한도가 있습니다. 노트 한 바닥이 다 차면 더 이상 쓸 수 없는 것과 같습니다. 남은 양은 아래 상태 줄에서 확인합니다.",
-      mode: "context left 확인",
-      tone: "keep",
-      note: "/status를 입력하면 Context window 줄에서 남은 비율을 더 자세히 볼 수 있습니다.",
-      screen: (n) =>
-        termBase([
-          ...head(),
-          "[[dim|•]] 블로그 글 5개 초안을 완성했습니다. bas_mkt\\blog 폴더에 저장했습니다.",
-          "",
-          "",
-          inputLine(),
-          "",
-          tline(
-            "  [[dim|GPT-6.2-Sol xhigh · ]][[y|18% context left]]",
-            n,
-            "18% context left · 노트가 거의 다 참",
-          ),
-          "  [[dim|? for shortcuts]]",
-        ]),
-    },
-    {
-      concept: 1,
-      ey: "WHEN FULL",
-      title: "노트가 차면<br><em>두 가지 방법</em>",
-      desc: "컨텍스트가 거의 다 차면 Codex가 앞부분을 요약해 공간을 만들거나, 내가 직접 정리하고 새 세션으로 넘어갑니다.",
-      html: `<div class="cards two"><div class="card"><small>AUTO</small><strong>자동 압축</strong><p>Codex가 알아서 앞의 대화를 요약해 공간을 만듭니다. 편하지만 세부 내용이 빠질 수 있습니다. 직접 하려면 /compact를 입력합니다.</p></div><div class="card on"><small>RECOMMENDED</small><strong>세션 핸드오프 → /clear</strong><p>지금까지 한 일을 파일로 정리하게 한 뒤 /clear로 노트를 비우고, 정리한 파일을 읽혀 이어서 진행합니다.</p></div></div>`,
-    },
-    {
-      ey: "HANDOFF 1",
-      title: "핸드오프<br><em>정리 요청</em>",
-      desc: "“세션 핸드오프”는 다음 세션이 이어받을 수 있게 지금까지의 내용을 요약해 정리하라는 뜻입니다. 아래 문장을 복사해 Codex에게 보냅니다.",
+      ey: "STEP 01",
+      title: "답이 이상해지면<br><em>정리해 달라고 하기</em>",
+      desc: "대화가 너무 길어지면 AI가 앞의 내용을 잊습니다. 그럴 때 아래 문장을 보내면 지금까지 한 일을 파일로 남깁니다.",
       mode: "복사 → 붙여넣기 → Enter",
       tone: "set",
       copy: [
         {
-          label: "세션 핸드오프 요청",
-          code: "지금까지 한 작업을 다음 세션에서 이어갈 수 있게 bas_mkt 폴더의 HANDOFF.md 파일에 정리해 줘. 완료한 일, 남은 일, 다음에 바로 할 일을 나눠서 적어 줘.",
+          label: "Codex에게 보낼 문장",
+          code: "지금까지 한 일 정리해 줘.",
           prompt: true,
         },
       ],
@@ -1310,62 +853,36 @@ const gptHome = (prof, extra = "") =>
           "",
           "",
           tline(
-            "[[b|›]] [[typed|지금까지 한 작업을 다음 세션에서 이어갈 수 있게 bas_mkt 폴더의 HANDOFF.md 파일에 정리해 줘.]]",
+            "[[b|›]] [[typed|지금까지 한 일 정리해 줘.]]{CUR}",
             n,
-            "핸드오프 요청 입력",
+            "정리 요청 입력",
           ),
-          "  [[typed|완료한 일, 남은 일, 다음에 바로 할 일을 나눠서 적어 줘.]]{CUR}",
           "",
           "  [[dim|GPT-6.2-Sol xhigh · ]][[y|15% context left]]",
           "  [[dim|? for shortcuts]]",
         ]),
     },
     {
-      ey: "HANDOFF 2",
-      title: "/clear로<br><em>노트 비우기</em>",
-      desc: "HANDOFF.md가 만들어진 것을 확인한 뒤 /clear를 입력하고 Enter를 누릅니다. 터미널이 지워지고 새 세션이 시작됩니다.",
-      mode: "/clear → Enter",
-      tone: "set",
-      copy: [{ label: "새 세션 시작", code: "/clear" }],
-      screen: (n) =>
-        termBase([
-          ...head(),
-          "[[dim|•]] HANDOFF.md에 완료한 일, 남은 일, 다음 할 일을 정리했습니다.",
-          "",
-          tline(
-            "[[b|›]] /clear",
-            n,
-            "/clear",
-            "sel",
-            "  clear the terminal and start a new chat",
-          ),
-          "",
-          inputLine("/clear"),
-          "",
-          "  [[dim|GPT-6.2-Sol xhigh · ]][[y|14% context left]]",
-          "  [[dim|tab to queue message]]",
-        ]),
-    },
-    {
-      ey: "HANDOFF 3",
-      title: "정리한 파일로<br><em>이어서 진행</em>",
-      desc: "새 세션에서 아래 문장을 보내면 Codex가 HANDOFF.md를 읽고 이전 작업을 이어서 합니다.",
-      mode: "복사 → 붙여넣기 → Enter",
+      ey: "STEP 02",
+      title: "새 창에서도 다음 날도<br><em>이어서 하기</em>",
+      desc: "AI 작업실에서 bas_mkt를 다시 더블클릭하고 아래 문장을 보냅니다. 노트북을 껐다 켠 다음 날에도 똑같이 합니다.",
+      mode: "더블클릭 → 이어서 해 줘",
       tone: "set",
       copy: [
         {
-          label: "이어서 진행 요청",
-          code: "HANDOFF.md 파일을 읽고 이전 작업을 이어서 진행해 줘.",
+          label: "Codex에게 보낼 문장",
+          code: "이어서 해 줘.",
           prompt: true,
         },
       ],
+      note: "새로운 일을 시킬 때는 이 문장 없이 바로 시키면 됩니다.",
       screen: (n) =>
         termBase([
           ...head(),
           "",
           "",
           tline(
-            "[[b|›]] [[typed|HANDOFF.md 파일을 읽고 이전 작업을 이어서 진행해 줘.]]{CUR}",
+            "[[b|›]] [[typed|이어서 해 줘.]]{CUR}",
             n,
             "이어서 진행 요청",
           ),
@@ -1375,102 +892,18 @@ const gptHome = (prof, extra = "") =>
         ]),
     },
     {
-      ey: "NEXT DAY",
-      title: "다음 날<br><em>다시 시작하기</em>",
-      desc: "VS Code를 열면 bas_mkt 연결이 그대로 유지됩니다. Terminal → New Terminal로 터미널을 열고 codex를 입력합니다. 어제 세션을 그대로 이어가려면 codex resume --last를 입력합니다.",
-      mode: "codex 또는 codex resume --last",
-      tone: "set",
-      copy: [
-        { label: "새로 시작", code: "codex" },
-        { label: "마지막 세션 이어서", code: "codex resume --last" },
-      ],
-      note: "Codex를 새로 켰다면 /permissions → Full Access를 다시 고릅니다. 모델과 추론 설정은 유지됩니다.",
-      screen: (n) =>
-        termBase([
-          tline(
-            `${PS}[[typed|codex resume --last]]{CUR}`,
-            n,
-            "codex resume --last",
-          ),
-        ]),
-    },
-    {
       concept: 1,
       ey: "USAGE LIMITS",
-      title: "사용 한도는<br><em>두 가지</em>",
-      desc: "ChatGPT 요금제에는 Codex를 쓸 수 있는 양이 정해져 있습니다. 한도를 다 쓰면 초기화될 때까지 사용이 멈춥니다.",
-      html: `<div class="cards two"><div class="card warn"><small>5H LIMIT</small><strong>5시간 한도</strong><p>5시간 동안 쓸 수 있는 양입니다. 다 쓰면 5시간 구간이 초기화될 때까지 멈춥니다. Plus 요금제에 적용됩니다.</p></div><div class="card bad"><small>WEEKLY LIMIT</small><strong>주간 한도</strong><p>일주일 동안 쓸 수 있는 양입니다. 주간 한도를 넘기면 초기화 날짜까지 사용이 중단됩니다.</p></div><div class="card"><small>CHECK</small><strong>/status로 남은 양 확인</strong><p>5h limit과 Weekly limit 줄에 남은 비율과 초기화 시각이 표시됩니다.</p></div><div class="card"><small>OTHER AI</small><strong>다른 AI도 비슷합니다</strong><p>Claude 같은 다른 AI 도구도 5시간 한도와 주간 한도가 있습니다. 5시간 한도를 다 쓰면 그 구간이 끝날 때까지 사용이 정지됩니다.</p></div></div>`,
-    },
-    {
-      ey: "CHECK LIMITS",
-      title: "/status로<br><em>남은 한도 보기</em>",
-      desc: "/status를 입력하면 5시간 한도와 주간 한도의 남은 비율, 초기화 시각이 보입니다. 큰 작업을 맡기기 전에 확인합니다.",
-      mode: "5h limit · Weekly limit",
-      tone: "keep",
-      copy: [{ label: "한도 확인", code: "/status" }],
-      note: "추론을 Extra high로 쓰면 같은 작업에도 한도가 더 빨리 줄어듭니다.",
-      screen: (n) =>
-        termBase([
-          "/status",
-          "",
-          "  [[bl|>_ ]][[b|OpenAI Codex]][[dim| (v0.174.0)]]",
-          "",
-          "  [[dim|Visit https://chatgpt.com/settings/usage for up-to-date]]",
-          "  [[dim|information on rate limits and credits]]",
-          "",
-          "  Model:               GPT-6.2-Sol (reasoning xhigh, summaries auto)",
-          `  Directory:           ${DIR}`,
-          "  Permissions:         Full Access",
-          "  Account:             example@gmail.com (Plus)",
-          "",
-          "  Context window:      62% left (331K used / 872K)",
-          tline(
-            "  5h limit:            [████████░░░░░░░░░░░░░░] 34% left (resets 8:15 PM)",
-            n,
-            "5h limit · 남은 비율",
-          ),
-          "  Weekly limit:        [███████████████░░░░░░░] 71% left (resets 9:00 AM on 21 Oct)",
-          "",
-          inputLine(),
-          "",
-          "  [[dim|GPT-6.2-Sol xhigh · 62% context left]]",
-        ]),
-    },
-    {
-      concept: 1,
-      ey: "ERRORS",
-      title: "오류 번호로<br><em>원인 알기</em>",
-      desc: "이용자가 몰리는 시간에는 모델이 과부하되어 답이 느려지거나, 답이 나오지 않거나, 오류가 날 수 있습니다. 오류 번호를 보면 원인을 알 수 있습니다.",
-      html: `<div class="err-table"><div class="err-row head"><span>번호</span><span>뜻</span><span>이렇게 합니다</span></div><div class="err-row"><b>401</b><strong>로그인 만료</strong><span>codex를 다시 실행해 로그인합니다.</span></div><div class="err-row"><b>403</b><strong>권한 없음</strong><span>요금제와 로그인한 계정을 확인합니다.</span></div><div class="err-row warn"><b>429</b><strong>한도 초과 · 요청 과다</strong><span>/status로 초기화 시각을 확인하고 기다립니다.</span></div><div class="err-row"><b>500</b><strong>서버 내부 오류</strong><span>잠시 뒤 같은 요청을 다시 보냅니다.</span></div><div class="err-row bad"><b>502 · 503</b><strong>서버 과부하 · 점검</strong><span>이용자가 몰리는 시간입니다. 몇 분 뒤 다시 시도합니다.</span></div><div class="err-row"><b>504</b><strong>응답 시간 초과</strong><span>요청을 작게 나눠 다시 보냅니다.</span></div><div class="err-row bad"><b>529</b><strong>Claude 과부하</strong><span>Claude에서 쓰는 번호입니다. 잠시 뒤 다시 시도합니다.</span></div></div>`,
-    },
-    {
-      ey: "NETWORK",
-      title: "번호 없이<br><em>멈출 때</em>",
-      desc: "Codex는 오류를 번호 없이 문장으로 보여 줄 때가 많습니다. stream disconnected가 보이면 인터넷 연결이 끊긴 것이니 같은 요청을 다시 보냅니다.",
-      mode: "같은 요청 다시 보내기",
-      tone: "warn",
-      screen: (n) =>
-        termBase([
-          ...head(),
-          "[[b|›]] 블로그 글 3번을 다시 다듬어 줘.",
-          "",
-          tline(
-            "[[r|■ stream disconnected before completion: error sending request]]",
-            n,
-            "stream disconnected · 연결 끊김",
-          ),
-          "",
-          "",
-          inputLine(),
-          ...footer("GPT-6.2-Sol xhigh"),
-        ]),
+      title: "다 쓰면<br><em>기다리면 됩니다</em>",
+      desc: "쓸 수 있는 양이 정해져 있습니다. 다 쓰면 잠시 멈췄다가 시간이 지나면 다시 됩니다.",
+      html: `<div class="cards"><div class="card on"><small>5시간 한도</small><strong>몇 시간 뒤 다시</strong><p>짧은 시간에 많이 쓰면 걸립니다. 5시간 안에 다시 쓸 수 있습니다.</p></div><div class="card"><small>주간 한도</small><strong>며칠 뒤 다시</strong><p>일주일 양을 다 쓰면 걸립니다. 다시 쓸 수 있는 날짜가 화면에 나옵니다.</p></div><div class="card"><small>남은 양이 궁금하면</small><strong>/status 입력</strong><p>입력칸에 /status를 쓰고 Enter를 누르면 남은 양이 보입니다.</p></div></div>`,
     },
     {
       final: 1,
       ey: "CHAPTER 10 COMPLETE",
       title: "세션 관리<br><em>준비 완료</em>",
-      desc: "VS Code 작업 폴더, Codex 설치와 설정, 세션과 한도 관리까지 마쳤습니다. 11장에서는 에이전트 키트를 Codex에게 전달하고 네이버 첫 로그인까지 진행합니다.",
-      route: ["VS Code", "Codex", "세션 · 핸드오프", "사용 한도", "11장 이어서"],
+      desc: "AI 작업실 설치, Codex 로그인, 세션과 한도 관리까지 마쳤습니다. 11장에서는 Meta 토큰을 연결하고 광고를 만듭니다.",
+      route: ["정리", "기다리기", "더블클릭", "11장 이어서"],
     },
   ];
 
@@ -1494,7 +927,7 @@ const gptHome = (prof, extra = "") =>
     });
   const scenes = SC[part];
   const lessonSlide = (s, i) =>
-    `<section class="slide" data-title="${esc(s.ey)}"><div class="lesson"><div class="lesson-copy"><span class="step-no">${s.ey}</span><h1>${s.title}</h1><p>${s.desc}</p>${s.mode ? `<span class="mode ${s.tone || "set"}">${s.mode}</span>` : ""}${s.note ? `<div class="note">${s.note}</div>` : ""}${copyBlock(s.copy)}${linkBlock(s.links)}</div><div class="screen-stage">${s.screen(Math.min(i + 1, scenes.length - 1))}</div></div></section>`;
+    `<section class="slide" data-title="${esc(s.ey)}"><div class="lesson"><div class="lesson-copy"><span class="step-no">${preTag(s)}${s.ey}</span><h1>${s.title}</h1><p>${s.desc}</p>${s.mode ? `<span class="mode ${s.tone || "set"}">${s.mode}</span>` : ""}${s.note ? `<div class="note">${s.note}</div>` : ""}${copyBlock(s.copy)}${linkBlock(s.links)}</div><div class="screen-stage">${s.screen(Math.min(i + 1, scenes.length - 1))}</div></div></section>`;
   const stage = document.getElementById("stage");
   stage.innerHTML = scenes
     .map((s, i) => {
@@ -1503,7 +936,7 @@ const gptHome = (prof, extra = "") =>
       if (s.final)
         return `<section class="slide"><div class="final-stage"><p class="eyebrow">${s.ey}</p><h1>${s.title}</h1><p>${s.desc}</p><div class="final-route">${s.route.map((x) => `<span>${x}</span>`).join("")}</div></div></section>`;
       if (s.concept)
-        return `<section class="slide"><div class="concept"><div class="concept-copy"><span class="step-no">${s.ey}</span><h1>${s.title}</h1><p>${s.desc}</p>${s.note ? `<div class="note">${s.note}</div>` : ""}</div><div>${s.html}</div></div></section>`;
+        return `<section class="slide"><div class="concept"><div class="concept-copy"><span class="step-no">${preTag(s)}${s.ey}</span><h1>${s.title}</h1><p>${s.desc}</p>${s.note ? `<div class="note">${s.note}</div>` : ""}</div><div>${s.html}</div></div></section>`;
       return lessonSlide(s, i);
     })
     .join("");
@@ -1569,31 +1002,31 @@ const gptHome = (prof, extra = "") =>
     },
     C: {
       prev: "chapter-08b-ai-codex.html#/999",
-      next: "chapter-08d-ai-kit.html#/1",
+      next: "chapter-08h-ads.html#/1",
       nextLabel: "11장 이어서",
     },
-    D: {
+    H: {
       prev: "chapter-08c-ai-session.html#/999",
-      next: "chapter-08e-blog-setup.html#/1",
+      next: "chapter-08g-sns.html#/1",
       nextLabel: "12장 이어서",
+    },
+    G: {
+      prev: "chapter-08h-ads.html#/999",
+      next: "chapter-08d-ai-kit.html#/1",
+      nextLabel: "13장 이어서",
+    },
+    D: {
+      prev: "chapter-08g-sns.html#/999",
+      next: "chapter-08e-blog-setup.html#/1",
+      nextLabel: "14장 이어서",
     },
     E: {
       prev: "chapter-08d-ai-kit.html#/999",
       next: "chapter-08f-blog-write.html#/1",
-      nextLabel: "13장 이어서",
+      nextLabel: "15장 이어서",
     },
     F: {
       prev: "chapter-08e-blog-setup.html#/999",
-      next: "chapter-08g-sns.html#/1",
-      nextLabel: "14장 이어서",
-    },
-    G: {
-      prev: "chapter-08f-blog-write.html#/999",
-      next: "chapter-08h-ads.html#/1",
-      nextLabel: "15장 이어서",
-    },
-    H: {
-      prev: "chapter-08g-sns.html#/999",
       next: "social-content-training.html",
       nextLabel: "다음 챕터",
     },
@@ -1620,6 +1053,14 @@ const gptHome = (prof, extra = "") =>
     }
     show(index + d);
   }
+  document.querySelectorAll(".pre-list").forEach(setupPreList);
+  document.querySelectorAll(".terms").forEach((box) => {
+    showTerm(box, 1);
+    box.addEventListener("click", (e) => {
+      const n = e.target.closest("[data-term]")?.dataset.term;
+      if (n) showTerm(box, Number(n));
+    });
+  });
   document.addEventListener("click", (e) => {
     const t = e.target.closest("[data-go]");
     if (t) {
@@ -1652,6 +1093,7 @@ const gptHome = (prof, extra = "") =>
   addEventListener("keydown", (e) => {
     if (e.repeat) return;
     if (e.target.closest?.(".copy-btn, .scene-link")) return;
+    if ((e.key === "Enter" || e.key === " ") && e.target.closest?.("[data-term], .pre-list")) return;
     if (nextKeys.has(e.key)) {
       e.preventDefault();
       move(1);

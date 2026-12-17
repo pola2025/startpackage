@@ -254,28 +254,6 @@ body[data-part="H"] .deck:before {
   display: block;
   border-radius: 1.2cqw;
 }
-.h-adrules {
-  width: 30cqw;
-  padding: 1.8cqw 2cqw;
-  border-radius: 1.2cqw;
-  background: #fff;
-  color: #1f2937;
-  box-shadow: 0 0.5cqw 2cqw rgba(0, 0, 0, 0.1);
-  font-size: 1.05cqw;
-  word-break: keep-all;
-}
-.h-adrules h5 {
-  margin: 0 0 1cqw;
-  font-size: 1.35cqw;
-}
-.h-adrules p {
-  margin: 0;
-  padding: 0.8cqw 0;
-  border-bottom: 1px solid #f0f0f0;
-}
-.h-adrules p.no {
-  color: #b91c1c;
-}
 
 /* ---------- leads: homepage admin (상담신청) + Telegram ---------- */
 .h-adm {
@@ -444,36 +422,52 @@ body[data-part="H"] .deck:before {
 }
 
 /* ---------- concept: standard settings ---------- */
-.h-std {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-.h-std-item {
-  padding: 14px 16px;
-  border: 1px solid #ffffff1f;
-  border-radius: 16px;
-  background: #ffffff0d;
-}
-.h-std-item small {
+/* 파일 끌어다 놓기: 커서가 파일을 잡아 → 터미널로 끌고 가서 → 놓으면 → 이름과 문장이 들어간다 */
+.h-drop{position:absolute;inset:0 0 3.4cqw}
+.h-file{position:absolute;left:5cqw;top:11cqw;width:17cqw;display:grid;gap:.8cqw;justify-items:center;color:#fff;font-size:1.5cqw;text-shadow:0 1px 3px #000a}
+.h-file img,.h-ghost img{display:block;width:100%;border-radius:.6cqw;border:.25cqw solid #fff;box-shadow:0 1cqw 3cqw #0007}
+.h-term{position:absolute;left:36cqw;right:4cqw;top:6cqw;height:38cqw;overflow:hidden;border-radius:.8cqw;background:#11171b;color:#e4e9eb;font-size:1.7cqw;box-shadow:0 1.2cqw 3.6cqw #0007;animation:h-hover 8s infinite}
+.h-term p{margin:2cqw;font-weight:700}
+.h-bar{padding:.8cqw 1.2cqw;background:#202427;font-size:1.3cqw}
+.h-ask{display:flex;align-items:center;gap:.8cqw;margin:0 2cqw;min-height:5cqw;padding:1cqw 1.2cqw;border-radius:.6cqw;background:#26323a;font-weight:700;white-space:nowrap}
+.h-chip{padding:.4cqw .9cqw;border-radius:.4cqw;background:#2563eb;animation:h-chip 8s infinite}
+.h-type{overflow:hidden;animation:h-type 8s steps(13) infinite}
+.h-ghost{position:absolute;left:5cqw;top:11cqw;width:17cqw;opacity:0;transform-origin:50% 50%;animation:h-ghost 8s infinite}
+.h-cursor{position:absolute;left:13cqw;top:20cqw;width:4.4cqw;height:4.4cqw;filter:drop-shadow(0 .3cqw .4cqw #0008);animation:h-cursor 8s infinite}
+@keyframes h-cursor{0%{transform:translate(8cqw,20cqw)}12%{transform:none}16%,20%{transform:scale(.8)}46%{transform:translate(38cqw,-3cqw) scale(.8)}50%,54%{transform:translate(38cqw,-3cqw)}62%,100%{transform:translate(50cqw,12cqw)}}
+@keyframes h-ghost{0%,16%{opacity:0;transform:none}20%{opacity:.9;transform:scale(.8)}46%{opacity:.9;transform:translate(38cqw,-3cqw) scale(.5)}51%,100%{opacity:0;transform:translate(38cqw,-3cqw) scale(.2)}}
+@keyframes h-hover{0%,34%,52%,100%{outline:.4cqw solid transparent}40%,47%{outline:.4cqw solid #ffb020}}
+@keyframes h-chip{0%,49%{opacity:0;transform:scale(.6)}53%,100%{opacity:1;transform:none}}
+@keyframes h-type{0%,60%{max-width:0}78%,100%{max-width:24cqw}}
+@media (prefers-reduced-motion:reduce){.h-term,.h-chip,.h-type,.h-cursor,.h-ghost{animation:none}.h-cursor{transform:translate(50cqw,12cqw)}}
+.h-forms{display:flex;justify-content:center;gap:3vw;container-type:inline-size}
+
+/* STEP 09: the report pans from top to bottom and back; hover pauses it */
+.h-report {
   display: block;
-  color: var(--sky);
-  font-size: clamp(12px, 0.78vw, 14px);
-  font-weight: 800;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+  animation: h-report-pan 14s 2s ease-in-out infinite alternate;
 }
-.h-std-item b {
-  display: block;
-  margin-top: 4px;
-  color: #fff;
-  font-size: clamp(16px, 1.12vw, 21px);
-  font-weight: 900;
-  word-break: keep-all;
+.h-report:hover {
+  animation-play-state: paused;
 }
-.h-std-item span {
-  display: block;
-  margin-top: 6px;
-  color: #dcd6ff;
-  font-size: clamp(13px, 0.84vw, 15px);
-  line-height: 1.55;
-  word-break: keep-all;
+@keyframes h-report-pan {
+  0%,
+  15% {
+    object-position: 0 0;
+  }
+  85%,
+  100% {
+    object-position: 0 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .h-report {
+    animation: none;
+    object-fit: contain;
+    object-position: 50% 0;
+  }
 }

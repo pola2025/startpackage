@@ -8,7 +8,8 @@ import assert from "node:assert/strict";
 import { addPosts, runOnce, refreshToken, checkThreadPost } from "./threads.mjs";
 import { publishSns, loadPost } from "./publish.mjs";
 import { checkConnection, NEED, NEED_ADS } from "./check.mjs";
-import { loadAd, toMinor, targetingFor, checkAds, createForm, createAds, launchAds, pauseAds } from "./ads.mjs";
+import { analyze } from "./report.mjs";
+import { loadAd, toMinor, targetingFor, checkAds, createForm, createAds, checkLeads, launchAds, pauseAds } from "./ads.mjs";
 import { checkMedia, captionIssues, readJsonl, ApiError } from "./lib.mjs";
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "basmkt-meta-"));
@@ -164,7 +165,10 @@ await test("연결 확인: 계정 이름을 찾고, 페이지가 여럿이면 �
   assert.match(ok.msg, /@test\.ig .*@test\.th/);
   const two = fakeApi({ "GET .*/me/accounts$": () => ({ data: [{ id: "A", name: "가" }, { id: "B", name: "나" }] }) });
   assert.equal((await checkConnection({ api: two.api, env: { META_SYSTEM_USER_TOKEN: "m", THREADS_ACCESS_TOKEN: "t" } })).code, 4);
-  assert.equal((await checkConnection({ api: fakeApi().api, env: { META_SYSTEM_USER_TOKEN: "m" } })).code, 2);
+  const solo = await checkConnection({ api: fakeApi().api, env: { META_SYSTEM_USER_TOKEN: "m" } });
+  assert.equal(solo.code, 0, "쓰레드 토큰이 없어도 광고·인스타는 연결됨");
+  assert.equal(solo.accounts.threads, null);
+  assert.equal((await checkConnection({ api: fakeApi().api, env: { THREADS_ACCESS_TOKEN: "t" } })).code, 2);
 });
 
 function snsFolder(type = "carousel", caption = CAPTION) {
@@ -296,10 +300,10 @@ const posted = (calls, p) => calls.filter((c) => c.method === "POST" && c.path =
 
 await test("광고: ad.json 검사(이름 형식·이미지 비율·과장 표현·반경 10km 미만)와 표준 타겟", async () => {
   const { dir } = adFolder({ name: "정책자금 광고", message: "무조건 승인되는 정책자금", region: { name: "창원", lat: 35.2, lng: 128.6, radius_km: 5 } });
-  png(path.join(dir, "ad.png"), 1080, 1440);
+  png(path.join(dir, "ad.png"), 1080, 400);
   const r = loadAd(dir);
   assert.ok(r.errors.some((e) => e.includes("날짜6자리")));
-  assert.ok(r.errors.some((e) => e.includes("1080×1440")));
+  assert.ok(r.errors.some((e) => e.includes("1080×400")));
   assert.ok(r.errors.some((e) => e.includes("무조건")));
   assert.ok(r.errors.some((e) => e.includes("10~80")));
   assert.equal(toMinor("KRW", 28000), "28000");
@@ -413,6 +417,44 @@ await test("게재 시작: 다시 읽은 값이 표준과 다르면 켜지 않�
   assert.equal(f.store[state.campaignId].status, "PAUSED");
 });
 
+await test("광고 파일: 크기가 달라도 이미지를 받고, 영상은 처리가 끝난 뒤 video_data로 만든다", async () => {
+  const odd = adFolder();
+  png(path.join(odd.dir, "ad.png"), 1200, 1500 + 100);
+  const l = loadAd(odd.dir);
+  assert.deepEqual(l.errors, []);
+  assert.ok(l.warnings.some((w) => w.includes("잘릴 수")));
+
+  const { root, dir, brand } = adFolder({ image: undefined, video: "ad.mp4" });
+  mp4(path.join(dir, "ad.mp4"), 1080, 1920, 15);
+  let polls = 0;
+  const f = fakeAds({
+    "POST /act_1/advideos$": () => ({ id: "V1" }),
+    "GET /V1$": () => (++polls < 3 ? { status: { video_status: "processing" } } : { status: { video_status: "ready" }, thumbnails: { data: [{ uri: "https://t/1" }, { uri: "https://t/2", is_preferred: true }] } }),
+  });
+  await createForm({ api: f.api, env: ENV, accounts: ADS_ACC, dir, brand, root });
+  const r = await createAds({ api: f.api, env: ENV, accounts: ADS_ACC, dir, brand, root, sleep: noSleep });
+  assert.equal(r.code, 0, r.msg);
+  const spec = posted(f.calls, "/act_1/adcreatives")[0].form.object_story_spec;
+  assert.equal(spec.video_data.video_id, "V1");
+  assert.equal(spec.video_data.image_url, "https://t/2");
+  assert.equal(spec.link_data, undefined);
+  assert.equal(polls, 3, "처리가 끝날 때까지 기다림");
+  assert.match(fs.readFileSync(path.join(dir, "review.html"), "utf8"), /<video/);
+});
+
+await test("접수 연결 점검: 읽기만 하고 접수를 만들지 않으며, 권한이 빠지면 3", async () => {
+  const { root, dir, brand } = adFolder();
+  const perm = (status) => ({ "GET .*/me/permissions$": () => ({ data: [{ permission: "leads_retrieval", status }] }), "GET .*/me/accounts$": () => ({ data: [{ id: "P1", access_token: "PT", tasks: ["MANAGE_LEADS"] }] }) });
+  const f = fakeAds(perm("granted"));
+  assert.equal((await checkLeads({ api: f.api, env: ENV, accounts: ADS_ACC, dir })).code, 21, "양식이 없으면 먼저 만들라고 함");
+  await createForm({ api: f.api, env: ENV, accounts: ADS_ACC, dir, brand, root });
+  const before = f.calls.length;
+  const r = await checkLeads({ api: f.api, env: ENV, accounts: ADS_ACC, dir });
+  assert.equal(r.code, 0, r.msg);
+  assert.ok(f.calls.slice(before).every((c) => c.method === "GET"), "쓰기 호출이 없음");
+  assert.equal((await checkLeads({ api: fakeAds({ ...perm("declined"), "GET /P1$": () => ({ access_token: "PT" }), "GET /F\\d+$": () => ({ status: "ACTIVE" }) }).api, env: ENV, accounts: ADS_ACC, dir })).code, 3);
+});
+
 await test("차별 금지 정책 미동의: 19로 멈추고, 동의 뒤 다시 실행하면 이어서 만듦", async () => {
   const { root, dir, brand } = adFolder();
   let refuse = true;
@@ -430,6 +472,54 @@ await test("차별 금지 정책 미동의: 19로 멈추고, 동의 뒤 다시 �
   const r2 = await createAds({ api: f.api, env: ENV, accounts: ADS_ACC, dir, brand, root });
   assert.equal(r2.code, 0, r2.msg);
   assert.equal(posted(f.calls, "/act_1/campaigns").length, 1, "캠페인을 두 번 만들지 않음");
+});
+
+await test("광고 분석: 오전 리포트 형태로 어제를 앞 7일과 비교하고, 읽기만 하며, 접수를 두 번 세지 않는다", async () => {
+  const { root, dir } = adFolder();
+  const row = (date, spend, clicks, leads, more) => ({ date_start: date, spend: String(spend), impressions: "1000", inline_link_clicks: String(clicks), actions: leads ? [{ action_type: "lead", value: String(leads) }, { action_type: "onsite_conversion.lead_grouped", value: String(leads) }] : undefined, ...more });
+  const day = (n) => `2026-03-${String(n).padStart(2, "0")}`;
+  const prior = (from) => [3, 4, 5, 6, 7, 8, 9].filter((n) => n >= from).map((n) => row(day(n), 30000, 20, 3));
+  let rows, ads, calls;
+  const api = async (method, url, { params }) => {
+    const p = new URL(url).pathname;
+    calls.push({ method, path: p });
+    if (p.endsWith("/ads")) return { data: [{ id: "A2", effective_status: "CAMPAIGN_PAUSED" }] };
+    if (params.level === "ad") {
+      if (!ads) throw new ApiError(400, { error: { message: "지원하지 않음", code: 100 } });
+      return { data: ads };
+    }
+    return { data: rows };
+  };
+  const run = (over = {}) => ((calls = []), analyze({ api, env: ENV, accounts: ADS_ACC, root, today: day(11), ...over }));
+  const title = async (yesterday, from = 3) => ((rows = [...prior(from), ...yesterday]), (await run()).msg.split("\n")[1]);
+
+  rows = [...prior(3), row(day(10), 30000, 20, 1), row(day(11), 5000, 3, 9)];
+  ads = [row(day(10), 20000, 15, 1, { ad_id: "A1", ad_name: "새 광고 <b>" }), ...[8, 9, 10].map((n) => row(day(n), 10000, 5, 0, { ad_id: "A2", ad_name: "꺼진 광고" })), ...[8, 9, 10].map((n) => row(day(n), 9000, 5, 1, { ad_id: "A3", ad_name: "사흘 광고" }))];
+  const r = await run();
+  assert.equal(r.code, 0, r.msg);
+  for (const t of ["2026-03-10 마감", "직전 7일 평균보다 200% 올랐습니다", "접수 1건 · 접수 1건당 30,000원", "접수 3건에서 1건", "하루 접수 3.0건 · 접수 1건당 10,000원", "직전 3일과 최근 3일 · 접수 9건에서 7건", "새로 나간 광고 · 새 광고 <b>", "3일째 나간 광고 · 사흘 광고 27,000원 · 접수 3건", "지금은 꺼진 광고 · 꺼진 광고"]) assert.ok(r.msg.includes(t), `${t}\n${r.msg}`);
+  assert.ok(!r.msg.includes("3일째 나간 광고 · 꺼진 광고"));
+  const html = fs.readFileSync(r.file, "utf8");
+  assert.ok(html.includes("새 광고 &lt;b&gt;") && !html.includes("광고 <b>") && html.includes("오늘 점검"));
+  assert.equal(html.match(/class="bar"/g).length, 7);
+  assert.ok(calls.length === 3 && calls.every((c) => c.method === "GET"));
+
+  ads = null;
+  assert.match((await run()).msg, /⚠ 광고별 변화를 읽지 못했습니다/);
+  ads = [];
+  assert.equal(await title([]), "어제 나간 광고가 없습니다");
+  assert.equal(await title([row(day(10), 30000, 0, 0)]), "클릭 0건");
+  assert.equal(await title([row(day(10), 30000, 20, 0)]), "클릭 20건 · 접수 0건");
+  assert.equal(await title([row(day(10), 30000, 10, 3)]), "클릭이 직전 7일 평균보다 50% 줄었습니다");
+  assert.equal(await title([row(day(10), 30000, 20, 6)]), "접수 1건당 비용이 직전 7일 평균보다 50% 내렸습니다");
+  assert.equal(await title([row(day(10), 30000, 20, 3)]), "접수 3건 · 1건당 10,000원");
+  assert.match(await title([row(day(10), 30000, 20, 1)], 7), /최근 광고가 나간 3일 평균보다 200% 올랐습니다/);
+  assert.equal(await title([row(day(10), 30000, 20, 1)], 8), "접수 1건 · 1건당 30,000원", "비교할 날이 2일뿐이면 평균과 비교하지 않음");
+  rows = [row(day(11), 5000, 3, 1)];
+  assert.match((await run()).msg, /2026-03-11 진행 중\n오늘 시작 · 접수 1건/);
+  rows = [];
+  assert.equal((await run()).code, 22);
+  assert.equal((await run({ dir })).code, 21, "아직 만들지 않은 광고폴더");
 });
 
 console.log(`\n${passed}개 테스트 통과`);

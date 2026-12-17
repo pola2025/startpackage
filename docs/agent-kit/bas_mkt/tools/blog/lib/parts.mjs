@@ -253,7 +253,7 @@ export function igCard(brand, c, n, total, photo, pageNo = n) {
   );
 }
 
-export function igEnd(brand) {
+export function igEnd(brand, note = "자세한 신청 방법은 블로그에 정리했습니다") {
   return page(
     brand,
     1080,
@@ -265,7 +265,7 @@ export function igEnd(brand) {
       <div style="margin-top:28px;font-size:44px;font-weight:700;color:var(--accent-light)">정책자금 · 지원사업 상담</div>
       <div style="margin-top:72px;font-size:56px;font-weight:800">☎ ${esc(brand.phone)}</div>
       <div style="margin-top:20px;font-size:40px;font-weight:600;opacity:.85">${esc(host(brand.homepage))}</div>
-      <div style="margin-top:72px;font-size:36px;font-weight:500;opacity:.8">자세한 신청 방법은 블로그에 정리했습니다</div>
+      <div style="margin-top:72px;font-size:36px;font-weight:500;opacity:.8">${esc(note)}</div>
     </div>`,
   );
 }

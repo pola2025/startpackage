@@ -1,0 +1,57 @@
+{
+  "defaultProfile": "{6f0d8a52-31c4-4b7e-9a55-2c1f4e7d9b10}",
+  "theme": "dark",
+  "copyOnSelect": true,
+  "alwaysShowTabs": false,
+  "showTabsInTitlebar": false,
+  "showTerminalTitleInTitlebar": true,
+  "windowingBehavior": "useNew",
+  "disabledProfileSources": [
+    "Windows.Terminal.PowershellCore",
+    "Windows.Terminal.Azure",
+    "Windows.Terminal.VisualStudio",
+    "Windows.Terminal.Wsl",
+    "Windows.Terminal.SSH",
+    "Microsoft.WSL",
+    "Git"
+  ],
+  "profiles": {
+    "list": [
+      {
+        "guid": "{6f0d8a52-31c4-4b7e-9a55-2c1f4e7d9b10}",
+        "name": "AI 작업실",
+        "commandline": "powershell.exe -NoLogo -NoExit -ExecutionPolicy Bypass -File \"%LOCALAPPDATA%\\Programs\\AIWorkroom\\shell.ps1\"",
+        "font": { "face": "Consolas", "size": 11 },
+        "colorScheme": "AI Workroom",
+        "padding": "10, 8, 10, 8",
+        "cursorShape": "bar",
+        "historySize": 20000
+      }
+    ]
+  },
+  "schemes": [
+    {
+      "name": "AI Workroom",
+      "background": "#11171B",
+      "foreground": "#E4E9EB",
+      "cursorColor": "#9BD5EA",
+      "selectionBackground": "#304550",
+      "black": "#151C21",
+      "red": "#E39A92",
+      "green": "#A6CDB0",
+      "yellow": "#D9C295",
+      "blue": "#8BBAD0",
+      "purple": "#B7A8C8",
+      "cyan": "#93C4C7",
+      "white": "#CBD3D6",
+      "brightBlack": "#778991",
+      "brightRed": "#FFB3AA",
+      "brightGreen": "#B8E3BD",
+      "brightYellow": "#EFDAA8",
+      "brightBlue": "#A0D1EA",
+      "brightPurple": "#D5BEE6",
+      "brightCyan": "#B1DDE0",
+      "brightWhite": "#ECF0F2"
+    }
+  ]
+}

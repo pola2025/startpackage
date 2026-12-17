@@ -216,7 +216,8 @@ if (rss?.ok && (await rss.text()).split("<title>").some((t) => readTitle(t.split
 log(`START 예약 ${sched.label} · ${post.title}`);
 let ctx;
 try {
-  ctx = await openProfile(acct, { headless: false });
+  // Background only, like our production publisher: a visible window gets clicked or closed and ends in a lock.
+  ctx = await openProfile(acct, { headless: true });
 } catch {
   console.error(`[${acct}] 브라우저 프로필을 열지 못했습니다. 다른 도구(touch.mjs 등)나 열린 창이 같은 프로필을 쓰는 중일 수 있습니다. 잠시 뒤 다시 실행합니다.`);
   process.exit(13);

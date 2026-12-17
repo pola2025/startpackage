@@ -1,5 +1,6 @@
 // Turns a finished blog post folder into an Instagram card news set (1080×1440, 3:4 grid).
 //   node cards.mjs <글폴더> [<게시폴더>]
+// <글폴더> can also be a 소재폴더 without a blog post: plan.json (cover, cards, endNote) and photos are enough.
 //   node cards.mjs <글폴더> --ad <광고폴더>   → only the cover, 1080×1350 (4:5 feed ad), saved as ad.png in <광고폴더>
 // Default 게시폴더: C:\bas_mkt\sns\<글폴더 이름>. Writes cards\01.png … and sns.json (the caption is filled in by the agent).
 // Order: cover → message cards → company card. The cover and cards keep the blog's large type.
@@ -84,7 +85,7 @@ const total = cards.length + 2;
 try {
   await render(P.igCover(brand, plan, dataUri(coverFile)));
   for (const [i, c] of cards.entries()) await render(P.igCard(brand, c, i + 1, total, photos[(c.photo ? c.photo - 1 : i) % photos.length], i + 2));
-  await render(P.igEnd(brand));
+  await render(P.igEnd(brand, plan.endNote));
 } catch (e) {
   await browser.close();
   fail(`카드 렌더링 실패: ${e.message.split("\n")[0]}`, 23);

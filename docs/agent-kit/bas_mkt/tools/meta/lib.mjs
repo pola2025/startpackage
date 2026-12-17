@@ -63,7 +63,7 @@ export function makeApi(fetchImpl = globalThis.fetch, sleep = (ms) => new Promis
     for (let attempt = 0; ; attempt++) {
       let res;
       try {
-        res = await fetchImpl(u.toString(), { method, headers: h, body, signal: AbortSignal.timeout(30000) });
+        res = await fetchImpl(u.toString(), { method, headers: h, body, signal: AbortSignal.timeout(form instanceof FormData ? 600000 : 30000) });
       } catch (e) {
         if (attempt < 2) {
           await sleep(1000 * 2 ** attempt);

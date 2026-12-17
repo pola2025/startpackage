@@ -4,6 +4,7 @@
 //   node ads.mjs form <광고폴더>               → creates the instant form written in ad.json "form" (standard when omitted), reads it back and compares
 //   node ads.mjs create <광고폴더>             → image · campaign · ad set · creative · ad, all PAUSED; reads back, compares, writes review.html
 //   node ads.mjs launch <광고폴더>             → compares again, then turns ad · ad set · campaign ACTIVE (only after "게재 시작")
+//   node ads.mjs leads <광고폴더>              → read-only: can new leads of this form be received? Never creates a test lead.
 //   node ads.mjs pause <광고폴더>              → turns the campaign off
 //   node ads.mjs status <광고폴더>             → delivery and review status
 // <광고폴더>\ad.json and the standard values: rules\ads-meta.md. Created ids are kept in <광고폴더>\state.json, so a rerun skips what exists.
@@ -14,7 +15,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { ROOT, GRAPH, KEYS, readEnv, makeApi, ApiError, norm, appendJsonl, writeJsonAtomic, takeLock, logLine, imageSize } from "./lib.mjs";
+import { ROOT, GRAPH, GRAPH_VIDEO, KEYS, readEnv, makeApi, ApiError, norm, appendJsonl, writeJsonAtomic, takeLock, logLine, imageSize, videoSize } from "./lib.mjs";
 import { NEED_ADS } from "./check.mjs";
 import { pageToken } from "./publish.mjs";
 
@@ -25,7 +26,7 @@ export const IG_POSITIONS = ["stream", "explore", "reels", "profile_feed"]; // s
 const ZERO_DECIMAL = new Set(["KRW", "JPY", "VND", "IDR", "CLP", "COP", "CRC", "HUF", "ISK", "PYG"]);
 export const toMinor = (currency, amount) => String(Math.round(ZERO_DECIMAL.has(currency) ? Number(amount) : Number(amount) * 100));
 const fromMinor = (currency, minor) => (ZERO_DECIMAL.has(currency) ? Number(minor) : Number(minor) / 100);
-const money = (currency, amount) => (currency === "KRW" ? `${Number(amount).toLocaleString("ko-KR")}원` : `${amount} ${currency}`);
+export const money = (currency, amount) => (currency === "KRW" ? `${Number(amount).toLocaleString("ko-KR")}원` : `${amount} ${currency}`);
 const BANNED = ["무조건", "100%", "100프로", "보장", "누구나 승인", "즉시 승인", "승인 확정"];
 const STATUS = { 2: "비활성", 3: "미결제 잔액 있음", 7: "위험 검토 중", 8: "정산 대기", 9: "유예 기간", 100: "종료 대기", 101: "종료" };
 const DELIVERY = { ACTIVE: "게재 중", PAUSED: "일시 중지", CAMPAIGN_PAUSED: "캠페인 꺼짐", ADSET_PAUSED: "광고 세트 꺼짐", PENDING_REVIEW: "검토 중", IN_PROCESS: "처리 중", DISAPPROVED: "승인 거부", WITH_ISSUES: "문제 있음", PENDING_BILLING_INFO: "결제 정보 필요", PREAPPROVED: "사전 승인", ARCHIVED: "보관됨", DELETED: "삭제됨" };
@@ -84,12 +85,22 @@ export function loadAd(dir, need = "ad") {
   let imageFile = "";
   if (need === "ad") {
     if (!(Number(ad.daily_budget) > 0)) errors.push("daily_budget(하루 예산)은 숫자입니다(원화 계정 28000, 달러 계정 20).");
-    imageFile = ad.image ? path.resolve(dir, ad.image) : "";
-    if (!imageFile || !fs.existsSync(imageFile)) errors.push("image 파일이 없습니다(1080×1350 또는 1080×1080 PNG·JPG).");
+    if (ad.image && ad.video) errors.push("image와 video 중 하나만 씁니다.");
+    imageFile = ad.image || ad.video ? path.resolve(dir, ad.image || ad.video) : "";
+    const media = path.basename(imageFile);
+    if (!imageFile || !fs.existsSync(imageFile)) errors.push("광고 파일이 없습니다. image(PNG·JPG)나 video(MP4·MOV)에 파일 이름을 씁니다.");
     else {
-      const s = imageSize(imageFile);
-      if (!s || !["png", "jpeg"].includes(s.format)) errors.push(`${path.basename(imageFile)}: PNG 또는 JPG로 저장합니다.`);
-      else if (!(s.w === 1080 && (s.h === 1350 || s.h === 1080))) errors.push(`${path.basename(imageFile)}: ${s.w}×${s.h} · 광고 이미지는 1080×1350(4:5) 또는 1080×1080입니다. 늘리거나 자르지 말고 다시 만듭니다.`);
+      const s = ad.video ? videoSize(imageFile) : imageSize(imageFile);
+      if (!s) errors.push(`${media}: 크기를 읽지 못했습니다. 이미지는 PNG·JPG, 영상은 MP4로 저장합니다.`);
+      else if (!ad.video && !["png", "jpeg"].includes(s.format)) errors.push(`${media}: PNG 또는 JPG로 저장합니다.`);
+      else {
+        // Instagram ads take 9:16 up to 1.91:1; anything else is refused by Meta.
+        const ratio = s.w / s.h;
+        if (Math.min(s.w, s.h) < 500) errors.push(`${media}: ${s.w}×${s.h} · 너무 작습니다. 짧은 쪽이 500픽셀 이상이어야 합니다.`);
+        else if (ratio < 0.56 || ratio > 1.92) errors.push(`${media}: ${s.w}×${s.h} · 너무 길쭉합니다. 원본을 자르지 말고 1080×1350 바탕 위에 맞춘 새 파일을 만듭니다.`);
+        else if (![4 / 5, 1, 9 / 16].some((r) => Math.abs(ratio - r) < 0.01)) warnings.push(`${media}: ${s.w}×${s.h} · 노출 위치에 따라 가장자리가 잘릴 수 있습니다. 미리보기를 확인합니다.`);
+        if (ad.video && s.duration < 3) errors.push(`${media}: ${s.duration}초 · 3초 이상이어야 합니다.`);
+      }
     }
     const msg = String(ad.message || "").trim(), headline = String(ad.headline || "").trim();
     if (!msg) errors.push("message(광고 본문)가 비어 있습니다.");
@@ -116,7 +127,7 @@ export function readBrand(root = ROOT) {
     return null;
   }
 }
-const readState = (dir) => {
+export const readState = (dir) => {
   try {
     return JSON.parse(fs.readFileSync(path.join(dir, "state.json"), "utf8"));
   } catch {
@@ -169,9 +180,15 @@ export function targetingFor(ad) {
 export const campaignBody = (ad, currency) => ({ name: ad.name, objective: "OUTCOME_LEADS", status: "PAUSED", special_ad_categories: [], buying_type: "AUCTION", daily_budget: toMinor(currency, ad.daily_budget), bid_strategy: "LOWEST_COST_WITHOUT_CAP" });
 export const adsetBody = (ad, campaignId, pageId) => ({ name: ad.name, campaign_id: campaignId, status: "PAUSED", billing_event: "IMPRESSIONS", optimization_goal: "LEAD_GENERATION", destination_type: "ON_AD", promoted_object: { page_id: pageId }, targeting: targetingFor(ad) });
 // link "http://fb.me/" is Meta's placeholder for a form-only ad (one conversion location, no website).
-export const creativeBody = (ad, { pageId, igId, imageHash, formId }) => ({
+export const creativeBody = (ad, { pageId, igId, imageHash, videoId, thumbUrl, formId }) => ({
   name: ad.name,
-  object_story_spec: { page_id: pageId, instagram_user_id: igId, link_data: { image_hash: imageHash, message: ad.message, name: ad.headline, link: "http://fb.me/", call_to_action: { type: "APPLY_NOW", value: { lead_gen_form_id: formId } } } },
+  object_story_spec: {
+    page_id: pageId,
+    instagram_user_id: igId,
+    ...(videoId
+      ? { video_data: { video_id: videoId, image_url: thumbUrl, message: ad.message, title: ad.headline, call_to_action: { type: "APPLY_NOW", value: { link: "http://fb.me/", lead_gen_form_id: formId } } } }
+      : { link_data: { image_hash: imageHash, message: ad.message, name: ad.headline, link: "http://fb.me/", call_to_action: { type: "APPLY_NOW", value: { lead_gen_form_id: formId } } } }),
+  },
   contextual_multi_ads: { enroll_status: "OPT_OUT" },
 });
 
@@ -202,7 +219,7 @@ export function formRows(f, want) {
 export function adRows(live, { ad, currency, accounts, state }) {
   const rows = [], add = row(rows);
   const c = live.campaign, s = live.adset, a = live.ad, t = s.targeting || {};
-  const story = live.creative.object_story_spec || {}, ld = story.link_data || {};
+  const story = live.creative.object_story_spec || {}, ld = story.link_data || (story.video_data ? { ...story.video_data, name: story.video_data.title } : {});
   add("이름 통일", ad.name, [c.name, s.name, a.name].join(" / "), [c.name, s.name, a.name].every((n) => n === ad.name));
   // A matching value is shown in Korean; a different one keeps Meta's raw value so the person can report it as is.
   add("목표", "잠재 고객", c.objective === "OUTCOME_LEADS" ? "잠재 고객" : c.objective, c.objective === "OUTCOME_LEADS");
@@ -246,14 +263,14 @@ async function readLive(api, token, state) {
 }
 const readForm = (api, pt, id) => api("GET", `${GRAPH}/${id}`, { params: { fields: FORM_FIELDS, access_token: pt } });
 
-function errCode(e) {
+export function errCode(e) {
   const text = `${e.message} ${e.userMsg || ""}`;
   if (e.subcode === 2859002 || /차별|discriminat/i.test(text)) return 19;
   if (/잠재 고객 확보 서비스 약관|lead ?ads? terms|leadgen.*(tos|terms)/i.test(text)) return 18;
   if (/결제 수단|payment method|funding source/i.test(text)) return 17;
   return 11;
 }
-const errMsg = (e) => `${e.userMsg || e.message}${e.code ? ` (${e.code}${e.subcode ? `/${e.subcode}` : ""})` : ""}`;
+export const errMsg = (e) => `${e.userMsg || e.message}${e.code ? ` (${e.code}${e.subcode ? `/${e.subcode}` : ""})` : ""}`;
 const table = (rows) => rows.map((r) => ` ${r.ok ? "✅" : "❌"} ${r.label}: ${r.got}${r.ok ? "" : ` (표준: ${r.want})`}`).join("\n");
 
 /* ---------- check ---------- */
@@ -356,7 +373,7 @@ async function compareAll({ api, token, accounts, state, ad, brand }) {
   return { live, rows };
 }
 
-export async function createAds({ api, env, accounts, dir, brand, root = ROOT }) {
+export async function createAds({ api, env, accounts, dir, brand, root = ROOT, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
   const { ad, errors, warnings, imageFile } = loadAd(dir, "ad");
   if (errors.length) return { code: 10, msg: `ad.json 오류\n${errors.map((e) => ` - ${e}`).join("\n")}` };
   if (!brand) return { code: 10, msg: "brand.json(회사명·홈페이지)이 없습니다. AGENTS.md §6.0의 회사 정보를 먼저 등록합니다." };
@@ -376,7 +393,25 @@ export async function createAds({ api, env, accounts, dir, brand, root = ROOT })
     log(`${key} ${state[key]}`);
   };
   try {
-    await step("imageHash", async () => {
+    if (ad.video) {
+      await step("videoId", async () => {
+        const fd = new FormData();
+        fd.set("source", await fs.openAsBlob(imageFile), path.basename(imageFile));
+        fd.set("access_token", token);
+        return (await api("POST", `${GRAPH_VIDEO}/${act}/advideos`, { form: fd })).id;
+      });
+      // Meta encodes the video first; the creative needs the finished video and one of its thumbnails.
+      await step("thumbUrl", async () => {
+        for (let i = 0; i < 60; i++) {
+          const v = await api("GET", `${GRAPH}/${state.videoId}`, { token, params: { fields: "status,picture,thumbnails{uri,is_preferred}" } });
+          if (v.status?.video_status === "error") throw new ApiError(400, { error: { message: "Meta가 영상을 처리하지 못했습니다. MP4로 다시 저장합니다." } });
+          const list = v.thumbnails?.data || [], url = (list.find((t) => t.is_preferred) || list[0])?.uri || v.picture;
+          if (v.status?.video_status === "ready" && url) return url;
+          await sleep(5000);
+        }
+        throw new ApiError(400, { error: { message: "영상 처리가 아직 끝나지 않았습니다. 몇 분 뒤 같은 명령을 다시 실행합니다." } });
+      });
+    } else await step("imageHash", async () => {
       const fd = new FormData();
       fd.set("filename", await fs.openAsBlob(imageFile), path.basename(imageFile));
       fd.set("access_token", token);
@@ -391,7 +426,7 @@ export async function createAds({ api, env, accounts, dir, brand, root = ROOT })
     }
     await step("campaignId", async () => (await api("POST", `${GRAPH}/${act}/campaigns`, { token, form: campaignBody(ad, accounts.adAccount.currency) })).id);
     await step("adsetId", async () => (await api("POST", `${GRAPH}/${act}/adsets`, { token, form: adsetBody(ad, state.campaignId, accounts.page.id) })).id);
-    await step("creativeId", async () => (await api("POST", `${GRAPH}/${act}/adcreatives`, { token, form: creativeBody(ad, { pageId: accounts.page.id, igId: accounts.instagram.id, imageHash: state.imageHash, formId: state.formId }) })).id);
+    await step("creativeId", async () => (await api("POST", `${GRAPH}/${act}/adcreatives`, { token, form: creativeBody(ad, { pageId: accounts.page.id, igId: accounts.instagram.id, imageHash: state.imageHash, videoId: state.videoId, thumbUrl: state.thumbUrl, formId: state.formId }) })).id);
     await step("adId", async () => (await api("POST", `${GRAPH}/${act}/ads`, { token, form: { name: ad.name, adset_id: state.adsetId, creative: { creative_id: state.creativeId }, status: "PAUSED" } })).id);
 
     const { live, rows } = await compareAll({ api, token, accounts, state, ad, brand });
@@ -435,6 +470,27 @@ export async function launchAds({ api, env, accounts, dir, brand, root = ROOT })
   }
 }
 
+// Read-only on purpose: a test lead would be registered as a real inquiry on the homepage and alert the staff.
+export async function checkLeads({ api, env, accounts, dir }) {
+  const token = env[KEYS.meta], state = readState(dir);
+  if (!token || !accounts?.page?.id) return { code: 2, msg: "토큰이나 계정 정보가 없습니다. node check.mjs를 먼저 실행합니다." };
+  if (!state.formId) return { code: 21, msg: "입력양식이 아직 없습니다. node ads.mjs form <광고폴더>를 먼저 실행합니다." };
+  try {
+    const perms = (await api("GET", `${GRAPH}/me/permissions`, { token })).data || [];
+    const pages = (await api("GET", `${GRAPH}/me/accounts`, { token, params: { fields: "id,tasks", limit: "100" } })).data || [];
+    const form = await readForm(api, await pageToken(api, token, accounts.page.id), state.formId);
+    const checks = [
+      ["접수를 읽는 권한", perms.some((p) => p.permission === "leads_retrieval" && p.status === "granted")],
+      ["페이지의 접수 관리 권한", !!pages.find((p) => p.id === accounts.page.id)?.tasks?.includes("MANAGE_LEADS")],
+      ["입력양식 사용 중", form.status === "ACTIVE"],
+    ];
+    const ok = checks.every(([, v]) => v);
+    return { code: ok ? 0 : 3, msg: `[${ok ? "접수 연결 정상" : "접수 연결 확인 필요"}] 실제 접수는 만들지 않고 읽기만 했습니다.\n${checks.map(([label, v]) => `  ${v ? "✅" : "❌"} ${label}`).join("\n")}` };
+  } catch (e) {
+    return { code: errCode(e), msg: `접수 연결을 확인하지 못했습니다: ${errMsg(e)}` };
+  }
+}
+
 export async function pauseAds({ api, env, dir, root = ROOT }) {
   const token = env[KEYS.meta], state = readState(dir);
   if (!state.campaignId) return { code: 21, msg: "이 폴더로 만든 캠페인이 없습니다." };
@@ -474,7 +530,7 @@ const linkLines = (accounts, state) => {
 };
 
 /* ---------- review pages ---------- */
-const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+export const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const CSS = `body{margin:0;background:#eef1f5;font-family:"Malgun Gothic",sans-serif;color:#1f2937}
 .wrap{display:flex;gap:24px;padding:28px;align-items:flex-start;flex-wrap:wrap}
 .phone{width:340px;background:#fff;border-radius:22px;box-shadow:0 8px 30px rgba(0,0,0,.12);overflow:hidden}
@@ -491,7 +547,7 @@ export function writeAdReview(dir, { ad, accounts, state, rows, imageFile, warni
   const { adsManager, leadsCenter } = metaLinks(accounts, state);
   const html = page(
     "광고 설정 확인",
-    `<div class="phone"><div class="head">@${esc(accounts.instagram.username)} · 광고</div><img class="img" src="${esc(img)}" alt=""><div class="cta"><span>신청하기</span><span>›</span></div><div class="cap">${esc(ad.message)}</div></div>
+    `<div class="phone"><div class="head">@${esc(accounts.instagram.username)} · 광고</div>${ad.video ? `<video class="img" src="${esc(img)}" controls muted></video>` : `<img class="img" src="${esc(img)}" alt="">`}<div class="cta"><span>신청하기</span><span>›</span></div><div class="cap">${esc(ad.message)}</div></div>
 <div class="side"><div class="box"><h2>설정 확인표 (Meta에서 다시 읽은 값)</h2><table><tr><th></th><th>항목</th><th>실제 값</th><th>표준</th></tr>${rows
       .map((r) => `<tr><td>${r.ok ? "✅" : "❌"}</td><td>${esc(r.label)}</td><td>${esc(r.got)}</td><td>${esc(r.want)}</td></tr>`)
       .join("")}</table>${warnings.map((w) => `<p class="warn">⚠ ${esc(w)}</p>`).join("")}</div>
@@ -520,12 +576,12 @@ if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
       r = await checkAds({ ...ctx, accountId: i > 0 ? process.argv[i + 1] || "" : "" });
       if (r.adAccount) writeJsonAtomic(accFile, { ...accounts, adAccount: r.adAccount, adsCheckedAt: new Date().toISOString() });
       if (r.list) r.msg += "\n" + r.list.map((a, n) => `  ${n + 1}. ${a.name} (${a.id}) · ${a.currency}`).join("\n");
-    } else if (["form", "create", "launch", "pause", "status"].includes(cmd) && arg && !arg.startsWith("--")) {
+    } else if (["form", "create", "leads", "launch", "pause", "status"].includes(cmd) && arg && !arg.startsWith("--")) {
       const dir = path.resolve(arg);
       if (cmd === "form" && process.argv.includes("--check")) r = await checkForm({ dir, brand: ctx.brand });
-      else r = await { form: createForm, create: createAds, launch: launchAds, pause: pauseAds, status: statusAds }[cmd]({ ...ctx, dir });
+      else r = await { form: createForm, create: createAds, leads: checkLeads, launch: launchAds, pause: pauseAds, status: statusAds }[cmd]({ ...ctx, dir });
     } else {
-      console.error("사용법: node ads.mjs check | form <광고폴더> [--check] | create <광고폴더> | launch <광고폴더> | pause <광고폴더> | status <광고폴더>");
+      console.error("사용법: node ads.mjs check | form <광고폴더> [--check] | create <광고폴더> | leads <광고폴더> | launch <광고폴더> | pause <광고폴더> | status <광고폴더>");
       process.exit(64);
     }
   } catch (e) {
