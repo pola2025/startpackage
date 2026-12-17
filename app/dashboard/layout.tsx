@@ -11,7 +11,11 @@ import { MessageNotificationModal } from "@/components/ui/message-notification-m
 import { SystemAlertModal } from "@/components/ui/system-alert-modal";
 import { CohortAnnouncementPopup } from "@/components/ui/cohort-announcement-popup";
 import { MobileMoreMenu } from "@/components/ui/mobile-more-menu";
-import { SupportContactPopup } from "@/components/ui/support-contact-notice";
+import {
+  InquiryFloatingButton,
+  InquiryStrip,
+  SupportContactPopup,
+} from "@/components/ui/support-contact-notice";
 import { loginPathFor } from "@/lib/auth/return-path";
 import { PrintOrderGuideStrip } from "@/components/ui/print-order-guide-notice";
 import { MetaSetupStrip } from "@/components/ui/meta-setup-notice";
@@ -196,7 +200,8 @@ export default function UserLayout({
 
       {/* Main Content */}
       <main className="relative lg:ml-64 pt-16 lg:pt-0 min-h-screen pb-bottom-bar">
-        {/* Meta 설정요청 · 인쇄물 발주 안내 띠 */}
+        {/* 디자인 문의 · Meta 설정요청 · 인쇄물 발주 안내 띠 */}
+        <InquiryStrip />
         <MetaSetupStrip stage={metaSetupStage} />
         <PrintOrderGuideStrip />
         {/* 사이드바가 없는 화면에서는 본문 위에서 바로 영상을 연다 */}
@@ -216,9 +221,13 @@ export default function UserLayout({
         </footer>
       </main>
 
+      {/* PC 오른쪽 아래 디자인 문의 버튼 */}
+      <InquiryFloatingButton />
+
       {/* 모바일 하단 탭 바 */}
       <BottomTabBar
         pendingDesignCount={pendingDesignCount}
+        unreadCount={unreadCount}
         onMoreClick={() => setShowMoreMenu(true)}
       />
 

@@ -84,6 +84,16 @@ describe("SupportContactNotice", () => {
     expect(screen.getByText("4MB가 넘는 파일·영상 전달")).toBeInTheDocument();
   });
 
+  it("puts the designer's direct number first in the popup", async () => {
+    render(<SupportContactPopup />);
+    await screen.findByRole("heading", { name: "문의는 채팅으로 남겨주세요" });
+
+    const links = screen.getAllByRole("link", { name: /^010-/ });
+    expect(links[0]).toHaveTextContent("010-6624-6615");
+    expect(links[0]).toHaveAttribute("href", "tel:01066246615");
+    expect(screen.getByText("시안·로고·인쇄물 디자인 문의")).toBeInTheDocument();
+  });
+
   it("remembers the today-only dismissal", async () => {
     render(<SupportContactPopup />);
     await screen.findByRole("heading", { name: "문의는 채팅으로 남겨주세요" });

@@ -32,6 +32,8 @@ vi.mock("@/components/ui/mobile-more-menu", () => ({
 }));
 vi.mock("@/components/ui/support-contact-notice", () => ({
   SupportContactPopup: () => null,
+  InquiryFloatingButton: () => null,
+  InquiryStrip: () => null,
 }));
 
 import UserLayout from "./layout";

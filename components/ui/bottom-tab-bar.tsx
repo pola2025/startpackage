@@ -8,11 +8,13 @@ import {
   Workflow,
   Palette,
   Menu,
+  MessageSquare,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface BottomTabBarProps {
   pendingDesignCount?: number;
+  unreadCount?: number;
   onMoreClick?: () => void;
 }
 
@@ -29,6 +31,14 @@ const tabs = [
     label: "제작현황",
     exact: false,
   },
+  // 더보기 안에 있을 때 못 찾는 사람이 많아 가운데에 띄워 둔다
+  {
+    href: "/dashboard/communication",
+    icon: MessageSquare,
+    label: "문의하기",
+    exact: false,
+    accent: true,
+  },
   {
     href: "/dashboard/design-threads",
     icon: Palette,
@@ -39,6 +49,7 @@ const tabs = [
 
 export function BottomTabBar({
   pendingDesignCount = 0,
+  unreadCount = 0,
   onMoreClick,
 }: BottomTabBarProps) {
   const pathname = usePathname();
@@ -56,8 +67,12 @@ export function BottomTabBar({
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const active = isActive(tab.href, tab.exact);
-          const showBadge =
-            tab.href === "/dashboard/workflows" && pendingDesignCount > 0;
+          const badge =
+            tab.href === "/dashboard/workflows"
+              ? pendingDesignCount
+              : tab.href === "/dashboard/communication"
+                ? unreadCount
+                : 0;
 
           return (
             <Link
@@ -66,18 +81,41 @@ export function BottomTabBar({
               className={cn(
                 "flex flex-col items-center justify-center flex-1 h-full relative",
                 "transition-colors duration-200",
-                active ? "text-gold-600" : "text-gray-500 hover:text-gray-900",
+                tab.accent
+                  ? "text-navy-900"
+                  : active
+                    ? "text-gold-600"
+                    : "text-gray-500 hover:text-gray-900",
               )}
             >
-              <div className="relative">
-                <Icon className="w-6 h-6" />
-                {showBadge && (
+              <div
+                className={cn(
+                  "relative",
+                  tab.accent &&
+                    "-mt-8 flex h-14 w-14 items-center justify-center rounded-full bg-yellow-400 text-navy-900 shadow-lg ring-4 ring-white",
+                )}
+              >
+                {tab.accent && (
+                  <span
+                    className="absolute inset-0 rounded-full bg-yellow-400 opacity-60 motion-safe:animate-ping"
+                    aria-hidden="true"
+                  />
+                )}
+                <Icon className="relative w-6 h-6" />
+                {badge > 0 && (
                   <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-[18px] h-[18px] px-1 bg-red-500 text-white text-xs font-bold rounded-full">
-                    {pendingDesignCount > 9 ? "9+" : pendingDesignCount}
+                    {badge > 9 ? "9+" : badge}
                   </span>
                 )}
               </div>
-              <span className="text-xs mt-1 font-medium">{tab.label}</span>
+              <span
+                className={cn(
+                  "text-xs mt-1",
+                  tab.accent ? "font-extrabold" : "font-medium",
+                )}
+              >
+                {tab.label}
+              </span>
             </Link>
           );
         })}

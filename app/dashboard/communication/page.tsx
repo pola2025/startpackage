@@ -9,6 +9,10 @@ import {
   CardTitle,
   CardDescription,
 } from "@/components/ui/card";
+import {
+  DESIGNER_PHONE,
+  DESIGNER_TEL,
+} from "@/components/ui/support-contact-notice";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
@@ -610,10 +614,19 @@ function UserCommunicationContent() {
           <div className="flex items-center justify-between mb-4">
             <div>
               <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
-                커뮤니케이션
+                문의하기
               </h1>
               <p className="text-gray-600 mt-1 md:mt-2 text-sm md:text-base">
-                관리자와 1:1 문의 및 답변
+                담당자와 1:1 문의 및 답변
+              </p>
+              <p className="mt-1 text-sm text-gray-600">
+                디자이너 직접 연락{" "}
+                <a
+                  href={DESIGNER_TEL}
+                  className="font-semibold text-navy-700 underline underline-offset-2"
+                >
+                  {DESIGNER_PHONE}
+                </a>
               </p>
             </div>
             <Dialog

@@ -30,9 +30,14 @@ import {
   FileText,
   Smartphone,
   PlayCircle,
+  Phone,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PRINT_ORDER_GUIDE_HREF } from "@/components/ui/print-order-guide-notice";
+import {
+  DESIGNER_PHONE,
+  DESIGNER_TEL,
+} from "@/components/ui/support-contact-notice";
 import type { MetaSetupStage } from "@/lib/submission/parts";
 
 interface MobileMoreMenuProps {
@@ -126,6 +131,7 @@ export function MobileMoreMenu({
     label: string;
     badge: number | null;
     tag?: React.ReactNode;
+    accent?: boolean;
   }) => {
     const Icon = item.icon;
     const isActive = pathname === item.href;
@@ -137,9 +143,11 @@ export function MobileMoreMenu({
         onClick={close}
         className={cn(
           "flex items-center gap-3 px-4 py-3 rounded-xl transition-colors touch-target",
-          isActive
-            ? "bg-gold-50 text-gold-600"
-            : "text-gray-700 hover:bg-gray-100",
+          item.accent
+            ? "bg-yellow-400 font-bold text-navy-900 hover:bg-yellow-300"
+            : isActive
+              ? "bg-gold-50 text-gold-600"
+              : "text-gray-700 hover:bg-gray-100",
         )}
       >
         <Icon className="w-5 h-5" />
@@ -188,6 +196,37 @@ export function MobileMoreMenu({
 
         {/* 메뉴 목록 */}
         <nav className="space-y-1 overflow-y-auto max-h-[40vh]">
+          {/* 문의 - 목록이 길어 아래에 있으면 못 찾으므로 맨 위 */}
+          {renderLink({
+            href: "/dashboard/communication?new=design",
+            icon: Palette,
+            label: "디자인 문의하기",
+            badge: null,
+            accent: true,
+          })}
+          <a
+            href={DESIGNER_TEL}
+            className="flex items-center gap-3 px-4 py-3 rounded-xl transition-colors touch-target text-gray-700 hover:bg-gray-100"
+          >
+            <Phone className="w-5 h-5" />
+            <span className="flex-1 font-medium">디자이너 전화</span>
+            <span className="text-sm font-semibold text-navy-700">
+              {DESIGNER_PHONE}
+            </span>
+          </a>
+          {renderLink({
+            href: "/dashboard/communication",
+            icon: MessageSquare,
+            label: "문의하기",
+            badge: unreadCount > 0 ? unreadCount : null,
+          })}
+          {renderLink({
+            href: "/dashboard/communication?new=materials",
+            icon: Paperclip,
+            label: "자료·정보 추가 전달",
+            badge: null,
+          })}
+
           {/* Meta 설정요청 - 마케팅 교육 전에 요청해야 하므로 맨 위 */}
           {renderLink({
             href: "/dashboard/meta-setup",
@@ -224,26 +263,6 @@ export function MobileMoreMenu({
             href: PRINT_ORDER_GUIDE_HREF,
             icon: FileText,
             label: "인쇄물 발주 안내",
-            badge: null,
-          })}
-
-          {/* 문의하기 */}
-          {renderLink({
-            href: "/dashboard/communication",
-            icon: MessageSquare,
-            label: "문의하기",
-            badge: unreadCount > 0 ? unreadCount : null,
-          })}
-          {renderLink({
-            href: "/dashboard/communication?new=design",
-            icon: Palette,
-            label: "디자인 문의하기",
-            badge: null,
-          })}
-          {renderLink({
-            href: "/dashboard/communication?new=materials",
-            icon: Paperclip,
-            label: "자료·정보 추가 전달",
             badge: null,
           })}
 

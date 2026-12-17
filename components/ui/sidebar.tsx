@@ -236,8 +236,8 @@ export function Sidebar({
         </div>
       </div>
 
-      {/* 네비게이션 */}
-      <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
+      {/* 네비게이션 - 메뉴는 줄이지 않고 화면이 낮으면 사이드바 전체가 스크롤된다 */}
+      <nav className="flex-1 p-3 space-y-1">
         {/* 대시보드 - 독립 항목 */}
         <Link href="/dashboard" onClick={closeMobile}>
           <Button
@@ -288,15 +288,13 @@ export function Sidebar({
           closeMobile,
         )}
 
-        {/* 문의하기 - 독립 항목 */}
+        {/* 문의하기 - 못 찾는 사람이 많아 채워진 버튼으로 강조 */}
         <Link href="/dashboard/communication" onClick={closeMobile}>
           <Button
-            variant="ghost"
             className={cn(
-              "w-full justify-start h-9",
-              pathname === "/dashboard/communication"
-                ? "bg-gold-50 text-gold-600 font-semibold hover:bg-gold-100"
-                : "text-gray-600 hover:text-gray-900 hover:bg-gray-100",
+              "w-full justify-start h-12 bg-yellow-400 text-base font-extrabold text-navy-900 shadow-md hover:bg-yellow-300",
+              pathname === "/dashboard/communication" &&
+                "ring-2 ring-navy-900 ring-offset-1",
             )}
           >
             <MessageSquare className="w-5 h-5 mr-3" />
@@ -356,7 +354,7 @@ export function Sidebar({
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:w-64 bg-white border-r border-gray-200 shadow-sm z-40">
+      <aside className="hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:w-64 lg:overflow-y-auto bg-white border-r border-gray-200 shadow-sm z-40">
         <SidebarContent />
       </aside>
 
@@ -393,7 +391,7 @@ export function Sidebar({
           />
 
           {/* Slide Menu */}
-          <aside className="lg:hidden fixed inset-y-0 right-0 w-72 bg-white shadow-xl z-50 flex flex-col animate-in slide-in-from-right duration-200">
+          <aside className="lg:hidden fixed inset-y-0 right-0 w-72 overflow-y-auto bg-white shadow-xl z-50 flex flex-col animate-in slide-in-from-right duration-200">
             <SidebarContent closeMobile={() => setIsMobileMenuOpen(false)} />
           </aside>
         </>
