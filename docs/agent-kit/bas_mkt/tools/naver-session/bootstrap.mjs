@@ -25,6 +25,8 @@ await page.addInitScript(() => {
     const box = document.querySelector("#loginStay");
     const submit = e.type === "click" ? e.target.closest?.("#loginBtn_row, #loginBtn_column") : e.key === "Enter";
     if (submit && box && !box.checked) box.click();
+    const ip = document.querySelector("#switchIP");
+    if (submit && ip?.checked) ip.click();
   };
   document.addEventListener("click", ensure, true);
   document.addEventListener("keydown", ensure, true);
@@ -43,6 +45,15 @@ for (let i = 0; i < 3 && !(await keepOn()); i++) {
 console.log((await keepOn())
   ? "로그인 상태 유지: 켜짐"
   : "로그인 상태 유지를 켜지 못했습니다. 브라우저 창에서 '로그인 상태 유지'를 직접 체크해 주세요.");
+// IP 보안 ties the session to this network, so it dies when the laptop moves to another Wi-Fi. Keep it off.
+const ipOn = () => page.evaluate(() => document.querySelector("#switchIP")?.checked === true).catch(() => false);
+for (let i = 0; i < 3 && (await ipOn()); i++) {
+  await page.locator('label[for="switchIP"]').click({ timeout: 3000 }).catch(() => {});
+  await page.waitForTimeout(600);
+}
+console.log((await ipOn())
+  ? "IP 보안을 끄지 못했습니다. 브라우저 창에서 'IP 보안'을 직접 꺼 주세요."
+  : "IP 보안: 꺼짐");
 console.log("브라우저 창에서 네이버 아이디와 비밀번호를 직접 입력하고 로그인 버튼을 눌러 주세요. 새 기기 등록 화면이 나오면 '등록안함'을 누릅니다.");
 
 let auth = null;

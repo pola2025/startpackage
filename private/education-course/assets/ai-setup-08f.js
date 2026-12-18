@@ -16,11 +16,6 @@
     const COMPANY = "OO경영컨설팅";
 
     const PROMPT_POST = "정책자금 공고로 블로그 글 하나 써 줘.";
-    const FIXES = [
-      "카드 2번 문구를 본문 표현에 맞춰 다시 써 줘",
-      "한도 표를 막대 차트로 바꿔 줘",
-      "실사 3번을 은행 창구 장면으로 바꿔 줘",
-    ];
 
 /* ---------- facts.html (사실 카드) · values from the real sample post folder ---------- */
 const FACTS = [
@@ -183,77 +178,6 @@ const review = (n, o = {}) => {
       "  후보 공고입니다. 글로 쓸 공고 번호를 알려 주세요.",
       "",
     ];
-    const work = () => [
-      "[[b|›]] 확인",
-      "",
-      "[[dim|•]] 원고를 썼습니다 · 본문 2,909자 · 문단 25개 · 카드 4 · 소제목 7",
-      "[[dim|•]] 실사 이미지를 만들었습니다 · 표지 배경 1장 · 본문 실사 5장",
-      "[[dim|•]] 이미지를 조립했습니다 · 22장(표지 1 · 카드 4 · 소제목 7 · 실사 5 · 차트 4 · CTA 1)",
-      "[[dim|•]] 검사를 통과했습니다 · [[g|사실 대조 · 숫자 · 고유명사 · 리라이팅 14.6% · 분량 2,909자 · 모바일 폭 · 구조 · 표현]]",
-      "",
-    ];
-
-    /* ---------- concept: roles ---------- */
-    const rolesHtml = `<div class="f-roles">
-      <div class="f-roles-col"><h5>직접 하는 일 <em>답 세 번</em></h5>
-        <div class="card on"><small>01 · 공고 고르기</small><strong>후보 표에서 번호 답하기</strong><p>Codex가 접수 중인 공고 5개를 보여 주면 글로 쓸 번호를 고릅니다.</p><span class="f-say">3번으로 해 줘</span></div>
-        <div class="card on"><small>02 · 사실 확인</small><strong>사실 카드와 공고 원문 비교</strong><p>사업명·금액·기간·비율이 공고 원문과 같은지 확인합니다.</p><span class="f-say">확인</span></div>
-        <div class="card on"><small>03 · 검수 · 발행</small><strong>검수 화면 확인 후 발행 답하기</strong><p>체크리스트 5개로 확인하고, 고칠 곳은 말로 요청합니다.</p><span class="f-say">발행</span></div>
-      </div>
-      <div class="f-roles-col agent"><h5>Codex가 하는 일 <em>키트 규칙대로</em></h5>
-        <div class="card"><small>조사</small><strong>공고 본문 · 첨부 공고문 읽기</strong><p>부족하면 관련 기사와 2025~2026년 정책 흐름을 출처와 함께 모읍니다.</p></div>
-        <div class="card"><small>원고</small><strong>회사 말투로 다시 쓰기</strong><p>사업명·기관명·숫자는 그대로 두고 표현만 바꿉니다. 본문 2,800자 이상입니다.</p></div>
-        <div class="card"><small>실사</small><strong>표지 배경 · 본문 실사 4~5장</strong><p>한국 업무현장 장면을 글자 없이 만듭니다.</p></div>
-        <div class="card"><small>조립 · 검사</small><strong>이미지 22장 조립, 검사 8가지</strong><p>검사를 모두 통과해야 검수 화면을 보냅니다.</p></div>
-      </div>
-    </div>`;
-
-    /* ---------- concept: post structure ---------- */
-    const bars = (k = 3) =>
-      `<div class="f-bars">${Array.from({ length: k }, (_, i) => `<i style="width:${[92, 78, 86, 64][i % 4]}%"></i>`).join("")}</div>`;
-    const PARTS = [
-      ["cover", "표지", "1", "대형 타이포 + 주제 실사 배경"],
-      ["card-1", "메시지 카드", "4", "최초 5장 이미지 · 대형 타이포"],
-      ["band-1", "소제목", "7", "회사 · 소제목 · 번호 3구역"],
-      ["chart-bar", "차트", "4", "공고·출처 자료의 숫자로 그린 그림"],
-      ["photo-1", "실사", "5", "Codex가 만든 업무현장 사진"],
-      ["cta", "CTA", "1", "홈페이지 링크 · 고정 디자인"],
-    ];
-    const structHtml = `<div class="f-struct">
-      <div class="f-sphone"><div class="f-sphone-scr">${img("cover")}${bars()}${img("card-1")}${bars(2)}${img("card-2")}${bars(3)}${img("card-3")}${bars(2)}${img("card-4")}${bars(3)}${img("band-1")}${bars(3)}${img("photo-1")}${bars(2)}${img("chart-bar")}</div></div>
-      <div class="f-sparts"><div class="f-sparts-h"><b>이미지 22장</b><span>모든 이미지 사이에 문단이 들어갑니다</span></div>${PARTS.map(([f, name, cnt, d]) => `<div class="f-spart">${img(f)}<div><b>${name} <em>${cnt}</em></b><span>${d}</span></div></div>`).join("")}<p class="f-snote">최초 5장 이미지(표지 + 카드 4장)는 네이버 검색 결과의 이미지 5개 미리보기에 그대로 걸립니다. 글을 열지 않아도 메시지가 전달되도록 대형 타이포로 만듭니다.</p></div>
-    </div>`;
-
-    /* ---------- 네이버 블로그 글쓰기 화면 · 예약 발행 목록 ---------- */
-    // Header follows the 2026-10-17 editor capture. The reserve list (reserve_btn → item rows, trash shown on hover,
-    // native confirm) follows the production reserve tool notes; compare once on a real reserved account.
-    const NBFAV = '<span class="f-nbfav">b</span>';
-    const RESERVE_AT = "2026. 10. 17. 18:30";
-    const TOOLS = [
-      "사진",
-      "MYBOX",
-      "동영상",
-      "스티커",
-      "인용구",
-      "구분선",
-      "링크",
-      "파일",
-      "일정",
-      "소스코드",
-      "표",
-      "수식",
-      "장소",
-    ];
-    const TRASH =
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>';
-    const nvWrite = (n) =>
-      chrome(
-        "블로그 글쓰기",
-        NBFAV,
-        'blog.naver.com<span class="path">/myblog?Redirect=Write&amp;</span>',
-        `<div class="f-ed"><div class="f-ed-top"><span class="f-ed-logo"><i>N</i>blog</span><div class="f-ed-act"><span class="f-ed-resv on">예약 발행 <b>1</b>건</span><span class="f-ed-save">저장<em>3</em></span><span class="f-ed-pub">발행</span></div></div><div class="f-ed-tools">${TOOLS.map((t) => `<span><i></i>${t}</span>`).join("")}</div><div class="f-ed-body"><div class="f-ed-title">제목</div><div class="f-ed-text">글감과 함께 나의 일상을 기록해보세요!</div></div><div class="f-ed-layer"><div class="f-ed-layer-h"><b>예약 발행</b><span>1건</span><i>✕</i></div><ul><li class="hover"><div><b>${TITLE}</b><span>${RESERVE_AT} 발행 예정</span></div>${tg(`<span class="f-ed-del">${TRASH}</span>`, n, "삭제", "f-ed-delt")}</li></ul></div></div>`,
-      );
-
     return [
       {
         cover: 1,
@@ -261,21 +185,6 @@ const review = (n, o = {}) => {
         title: "기업마당 공고로<br><em>블로그 글 만들기</em>",
         desc: "기업마당의 정부지원사업 공고를 우리 회사가 전하는 소식으로 다시 써서 네이버 블로그에 올립니다. 조사·원고·이미지·검사는 Codex가 맡고, 직접 하는 일은 공고 고르기·사실 확인·발행 승인입니다.",
         route: ["글 요청", "공고 고르기", "사실 확인", "검수", "발행"],
-      },
-      {
-        concept: 1,
-        ey: "ROLES",
-        title: "세 번만<br><em>답하면 됩니다</em>",
-        desc: "글의 품질 기준은 키트 안의 규칙과 검사 도구에 들어 있습니다. 그래서 Codex에게 보내는 문장은 짧아도 됩니다.",
-        html: rolesHtml,
-      },
-      {
-        concept: 1,
-        ey: "POST STRUCTURE",
-        title: "글 한 편의<br><em>구성</em>",
-        desc: "표지 다음에 메시지 카드 4장이 나오고, 소제목 7개 아래에 문단과 차트·실사가 번갈아 들어갑니다. 마지막은 출처와 CTA입니다.",
-        note: "<b>이 구성은 권장안입니다.</b> 대표님의 실제 운영 내용에 맞게 조정해도 됩니다. 표지 다음 메시지 카드 4장도 대표님에게 맞는 내용으로 자유롭게 바꿀 수 있습니다. 바꿀 구성은 Codex에게 말로 요청합니다.",
-        html: structHtml,
       },
       {
         ey: "STEP 01",
@@ -323,7 +232,7 @@ const review = (n, o = {}) => {
       {
         ey: "STEP 04",
         title: "기다리면<br><em>검수 화면이 열림</em>",
-        desc: "글과 이미지가 다 되면 검수 화면이 브라우저에 저절로 열립니다. 자동 검사 8가지가 모두 초록색인지 보고, 왼쪽 글의 사업명과 숫자를 읽어 봅니다.",
+        desc: "글과 이미지가 다 되면 검수 화면이 브라우저에 저절로 열립니다. 자동 검사가 모두 초록색인지 보고 글을 읽어 봅니다. 고칠 곳은 ‘카드 2번 문구 다시 써 줘’처럼 말하면 Codex가 고쳐서 다시 열어 줍니다.",
         mode: "8가지 모두 ✓ · 사업명 · 숫자",
         tone: "keep",
         note: "이미지를 만드는 동안 시간이 걸립니다. 이미지 생성은 사용 한도를 빨리 쓰므로, 한도가 얼마 남지 않았으면 다음 날 진행합니다.",
@@ -331,61 +240,11 @@ const review = (n, o = {}) => {
       },
       {
         ey: "STEP 05",
-        title: "앞 이미지 5장과<br><em>맨 아래 연락처</em>",
-        desc: "이미지 5장의 글자가 잘 읽히는지, 잘린 곳이 없는지 봅니다. 글을 맨 아래까지 내려 회사 이름과 전화번호도 확인합니다.",
-        mode: "이미지 5장 · 회사 이름 · 전화번호",
-        tone: "keep",
-        note: "<b>최초 5장 이미지를 대형 타이포로 만드는 이유:</b> 네이버에서 검색하면 글마다 이미지 5개가 미리보기로 나옵니다. 글을 열지 않은 사람에게도 이 다섯 장만으로 메시지가 전달되게 하려는 것입니다.",
-        screen: (n) => review(n, { target: "feed", done: 2 }),
-      },
-      {
-        ey: "STEP 06",
-        title: "고칠 곳은<br><em>말로 요청</em>",
-        desc: "고칠 곳은 어느 이미지나 문단인지 짚어서 말합니다. Codex가 고친 뒤 검수 화면을 다시 열어 줍니다.",
-        mode: "수정 요청 → Enter",
-        tone: "set",
-        note: "<b>굵게·밑줄 같은 꾸미기는 Codex에게 맡기지 않습니다.</b> 오류가 잦아 글이 올라간 뒤 직접 하는 편이 빠릅니다.",
-        copy: FIXES.map((code, i) => ({
-          label: `수정 요청 예시 ${i + 1}`,
-          code,
-          prompt: true,
-        })),
-        screen: (n) =>
-          termBase([
-            ...head(),
-            ...work().slice(-2),
-            `  검수 화면을 확인해 주세요: ${POST_DIR}\\review.html`,
-            "",
-            tline(inputLine(FIXES[0]), n, "수정 요청 입력"),
-            ...footerTyping().slice(0, 2),
-          ]),
-      },
-      {
-        ey: "STEP 07",
         title: "‘발행’이라고<br><em>답하기</em>",
-        desc: "검수 화면에 고칠 곳이 없으면 Codex에게 발행이라고 답합니다. Codex가 글쓰기 화면에 제목과 본문을 한 글자씩 입력하고 이미지·태그를 넣은 뒤, 바로 올리지 않고 2시간 뒤로 예약합니다.",
+        desc: "고칠 곳이 없으면 발행이라고 답합니다. Codex가 화면 뒤에서 글을 넣고 2시간 뒤로 예약합니다. ‘예약 완료’가 보이면 끝입니다.",
         mode: "발행 → Enter",
         tone: "set",
-        note: "<b>네이버 블로그에는 원고를 복사해 붙여 넣지 않습니다.</b> 붙여 넣은 글은 자동 입력으로 감지될 수 있습니다. 입력은 화면 뒤에서 진행되어 창이 뜨지 않습니다. 10분 정도 노트북을 켜 두기만 하면 됩니다.",
-        screen: (n) =>
-          termBase([
-            ...head(),
-            `[[b|›]] ${FIXES[0]}`,
-            "",
-            "[[dim|•]] 카드 2번 문구를 본문 표현에 맞춰 고치고 검사를 다시 통과했습니다.",
-            `  검수 화면을 브라우저에 다시 열었습니다.`,
-            "",
-            tline(inputLine("발행"), n, "발행 답하기"),
-            ...footerTyping().slice(0, 2),
-          ]),
-      },
-      {
-        ey: "STEP 08",
-        title: "예약 결과<br><em>확인하기</em>",
-        desc: "입력이 끝나면 Codex가 예약 시각과 글 제목, 결과 코드를 알려 줍니다. 결과 코드 0이면 예약이 정상으로 잡힌 것입니다. 예약 시각이 되면 글이 블로그에 올라옵니다.",
-        mode: "결과 코드 0 · 예약 시각",
-        tone: "keep",
-        note: "시각을 정하고 싶으면 발행 대신 ‘내일 오전 9시에 예약해 줘’처럼 답합니다. 지금부터 2시간 이후 시각만 정할 수 있고, 바로 발행은 하지 않습니다. 결과 코드가 0이 아니면 Codex가 다음 행동을 알려 줍니다. 같은 글을 다시 올리라고 요청하지 않습니다.",
+        note: "10분 정도 노트북을 켜 둡니다. 예약했거나 올라간 글을 고치거나 지울 때는 네이버 블로그에서 직접 합니다.",
         screen: (n) =>
           termBase([
             ...head(),
@@ -396,23 +255,14 @@ const review = (n, o = {}) => {
             "[[dim|•]] 2시간 뒤로 예약하고 예약 목록에서 제목을 확인했습니다.",
             "",
             tline(
-              `  [[g|예약 완료]] · 2026-10-17 18:30 발행 예정 · ${TITLE} · 결과 코드 0`,
+              `  [[g|예약 완료]] · 2026-10-17 18:30 발행 예정 · ${TITLE}`,
               n,
-              "예약 결과 · 결과 코드 0",
+              "예약 완료",
             ),
             "",
             inputLine(),
             ...footerTyping().slice(0, 2),
           ]),
-      },
-      {
-        ey: "STEP 09",
-        title: "취소와 수정은<br><em>네이버에서 직접</em>",
-        desc: "글쓰기 화면 위쪽의 ‘예약 발행 1건’을 누르면 예약해 둔 글 목록이 나옵니다. 올리지 않기로 한 글은 줄에 마우스를 올려 휴지통을 누르고 확인합니다.",
-        mode: "예약 발행 1건 → 휴지통",
-        tone: "set",
-        note: "예약했거나 올라간 글은 Codex가 고치지 않습니다. 고칠 곳은 ‘발행’이라고 답하기 전에 모두 말하고, 올라간 뒤에는 그 글의 수정 화면에서 직접 고칩니다.",
-        screen: (n) => nvWrite(n),
       },
       {
         final: 1,

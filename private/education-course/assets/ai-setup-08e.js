@@ -32,7 +32,6 @@
       );
     const layer = (inner, cls = "") =>
       `<div class="e-dim"></div><div class="e-layer ${cls}">${inner}</div>`;
-    const people = '<div class="e-illus"><i></i><i></i><span></span></div>';
 
     /* ---------- naver blog page ---------- */
     const gnb = () =>
@@ -120,40 +119,6 @@
     /* layout · widget settings (full width, no left nav) */
     /* remote control panel, docked right inside the admin page (세부 디자인 설정) */
     /* ---------- concept slides ---------- */
-    const TOPICS = [
-      "일상·생각",
-      "비즈니스·경제",
-      "맛집",
-      "건강·의학",
-      "패션·미용",
-      "상품리뷰",
-      "교육·학문",
-      "문학·책",
-      "육아·결혼",
-      "인테리어·DIY",
-      "국내여행",
-      "취미",
-      "스타·연예인",
-      "자동차",
-      "IT·컴퓨터",
-      "반려동물",
-      "드라마",
-      "세계여행",
-      "원예·재배",
-      "스포츠",
-      "공연·전시",
-      "만화·애니",
-      "사회·정치",
-      "방송",
-      "좋은글·이미지",
-      "게임",
-      "미술·디자인",
-      "음악",
-      "사진",
-      "어학·외국어",
-      "요리·레시피",
-      "영화",
-    ];
     const idInput = (typed) =>
       `<h6 class="big">사용하실 블로그 아이디를 입력해주세요.</h6><small class="e-idlbl">blog.naver.com/블로그아이디</small><div class="e-idinput ${typed ? "ok" : ""}"><span>${typed || '<i class="ph-txt">블로그아이디</i>'}</span>${typed ? "<i>ⓧ</i>" : ""}</div>${typed ? '<p class="ok">멋져요! 이 아이디를 사용할 수 있어요.</p>' : ""}<ul class="e-idnote"><li>설정한 아이디는 나중에 변경할 수 없으니 신중하게 입력해주세요.</li><li class="red">네이버 아이디 또는 개인정보가 포함된 문자 사용은 피해주세요.</li></ul>`;
 
@@ -162,16 +127,16 @@
         cover: 1,
         ey: "CHAPTER 14 · BLOG SETUP",
         title: "블로그 꾸미기도<br><em>말 한마디</em>",
-        desc: "블로그 아이디만 직접 만듭니다. 레이아웃, 상단 배경, 프로필, 메뉴 정리는 Codex가 화면 뒤에서 합니다.",
+        desc: "블로그 아이디만 직접 만듭니다. 나머지 꾸미기는 Codex가 화면 뒤에서 합니다.",
         route: ["아이디 만들기", "꾸며 줘", "확인"],
       },
       {
         ey: "STEP 01",
         title: "네이버 첫 화면<br><em>블로그 탭</em>",
-        desc: "네이버 첫 화면 오른쪽의 블로그 탭을 열고 블로그 아이디 만들기를 누릅니다.",
+        desc: "네이버 첫 화면 오른쪽의 블로그 탭을 열고 블로그 아이디 만들기를 누릅니다. 안내 창이 열리면 초록색 블로그 아이디 만들기를 한 번 더 누릅니다.",
         mode: "블로그 탭 → 블로그 아이디 만들기",
         tone: "set",
-        note: "<b>이미 블로그가 있으면</b> STEP 08로 바로 갑니다.",
+        note: "<b>이미 블로그가 있으면</b> STEP 04로 바로 갑니다.",
         screen: (n) =>
           naverMain(
             tg(
@@ -183,23 +148,8 @@
       },
       {
         ey: "STEP 02",
-        title: "안내 창에서<br><em>아이디 만들기</em>",
-        desc: "“블로그 아이디가 필요해요!” 창이 열립니다. 초록색 블로그 아이디 만들기를 누릅니다.",
-        mode: "블로그 아이디 만들기",
-        tone: "set",
-        screen: (n) =>
-          naverMain(
-            '<span class="e-obtn">블로그 아이디 만들기</span>',
-            layer(
-              `<span class="e-x">✕</span>${people}<h6 class="center">블로그 아이디가 필요해요!</h6><p class="center">블로그에서 진짜 나를 기록하고<br>다양한 이웃과 소식을 만나보세요. 지금 시작해볼까요?</p>${tg('<span class="e-gbtn wide">블로그 아이디 만들기</span>', n, "블로그 아이디 만들기", "e-block-tg")}`,
-              "sm",
-            ),
-          ),
-      },
-      {
-        ey: "STEP 03",
         title: "아이디가<br><em>블로그 주소</em>",
-        desc: "사용할 블로그 아이디를 입력합니다. “멋져요! 이 아이디를 사용할 수 있어요.”가 보이면 확인을 누릅니다.",
+        desc: "사용할 블로그 아이디를 입력하고 확인을 누릅니다. “이 아이디로 블로그를 만들까요?” 창에서도 확인을 누릅니다.",
         mode: "아이디 입력 → 확인",
         tone: "set",
         note: "이 아이디가 blog.naver.com/아이디 주소가 되고 나중에 바꿀 수 없습니다. 상호나 브랜드를 짧은 영문으로 정하고 네이버 로그인 아이디나 전화번호는 넣지 않습니다.",
@@ -213,41 +163,10 @@
           ),
       },
       {
-        ey: "STEP 04",
-        title: "이 아이디로<br><em>블로그 만들기</em>",
-        desc: "“이 아이디로 블로그를 만들까요?” 창이 한 번 더 뜹니다. 아이디를 다시 확인하고 확인을 누릅니다.",
-        mode: "아이디 다시 확인 → 확인",
-        tone: "keep",
-        screen: (n) =>
-          naverMain(
-            '<span class="e-obtn">블로그 아이디 만들기</span>',
-            layer(
-              `<div class="e-rocket">🚀</div><b class="e-idbig">${B.id}</b><span class="e-idurl">blog.naver.com/${B.id}</span><p class="red center">블로그 아이디는 한번 정하면<br>다시 변경이 불가능합니다.</p><p class="center"><b>이 아이디로 블로그를 만들까요?</b></p><div class="e-lbtns"><span class="e-gray">취소</span>${tg('<span class="e-gbtn">확인</span>', n, "확인", "e-block-tg")}</div>`,
-              "sm",
-            ),
-          ),
-      },
-      {
-        ey: "STEP 05",
-        title: "환영 화면에서<br><em>추가정보 입력하기</em>",
-        desc: "“환영합니다! 블로그 아이디가 만들어졌어요.” 화면이 나옵니다. 오른쪽 초록색 추가정보 입력하기를 누릅니다.",
-        mode: "추가정보 입력하기",
-        tone: "set",
-        note: "왼쪽 바로 시작하기는 누르지 않습니다. 추가정보 입력하기로 별명과 블로그명을 먼저 정합니다.",
-        screen: (n) =>
-          naverMain(
-            '<span class="e-obtn">블로그 아이디 만들기</span>',
-            layer(
-              `<h6 class="center big">환영합니다!<br>블로그 아이디가 만들어졌어요.</h6>${people}<b class="e-idbig">${B.id}</b><span class="e-idurl">blog.naver.com/${B.id}</span><div class="e-lbtns"><span class="e-bbtn">바로 시작하기</span>${tg('<span class="e-gbtn">추가정보 입력하기</span>', n, "추가정보 입력하기", "e-block-tg")}</div>`,
-              "sm",
-            ),
-          ),
-      },
-      {
-        ey: "STEP 06",
-        title: "기본정보<br><em>입력하기</em>",
-        desc: "별명과 블로그명을 입력하고 블로그 주제를 하나 고른 뒤 다음을 누릅니다.",
-        mode: "별명 · 블로그명 · 주제 → 다음",
+        ey: "STEP 03",
+        title: "별명과<br><em>블로그명</em>",
+        desc: "환영 화면에서 추가정보 입력하기를 누르고 별명과 블로그명을 입력합니다. 주제는 가까운 것을 하나 고르고, 다음을 계속 눌러 마지막에 블로그 시작하기를 누릅니다.",
+        mode: "별명 · 블로그명 → 다음 → 블로그 시작하기",
         tone: "set",
         note: "블로그명은 한글 25자, 별명은 한글 10자까지 쓸 수 있습니다. 나중에 블로그 정보에서 바꿀 수 있습니다.",
         screen: (n) =>
@@ -260,24 +179,9 @@
           ),
       },
       {
-        ey: "STEP 07",
-        title: "관심 주제<br><em>고르고 다음</em>",
-        desc: "추천받고 싶은 주제를 고르고 다음을 누릅니다. 마지막 화면에서 블로그 시작하기를 누르면 내 블로그가 열립니다.",
-        mode: "주제 선택 → 다음 → 블로그 시작하기",
-        tone: "set",
-        screen: (n) =>
-          naverMain(
-            '<span class="e-obtn">블로그 아이디 만들기</span>',
-            layer(
-              `<div class="e-step-top"><span>‹</span><i class="dots"><em></em><b></b><em></em></i></div><h6>주제를 선택해 주세요.</h6><small class="e-muted">선택한 주제의 글과 이웃을 추천받을 수 있어요.</small><div class="e-topics">${TOPICS.map((t) => `<span class="${["비즈니스·경제", "인테리어·DIY", "사진"].includes(t) ? "on" : ""}">${t}</span>`).join("")}</div><div class="e-lbtns">${tg('<span class="e-gbtn">다음</span>', n, "다음", "e-block-tg")}</div>`,
-              "lg",
-            ),
-          ),
-      },
-      {
-        ey: "STEP 08",
+        ey: "STEP 04",
         title: "블로그<br><em>꾸며 달라고 하기</em>",
-        desc: "아래 문장을 붙여 넣고 Enter를 누릅니다. 이미지 만들기부터 레이아웃 설정까지 Codex가 합니다. 창은 뜨지 않습니다.",
+        desc: "아래 문장을 붙여 넣고 Enter를 누릅니다. 나머지는 Codex가 합니다. 창은 뜨지 않습니다.",
         mode: "복사 → 붙여넣기 → Enter",
         tone: "set",
         copy: [
@@ -302,15 +206,14 @@
           ]),
       },
       {
-        ey: "STEP 09",
+        ey: "STEP 05",
         title: "완성된 블로그<br><em>확인</em>",
-        desc: "내 블로그를 새로 고칩니다. 블로그 이름이 가운데에서 잘리지 않는지, 창 너비를 줄여도 핵심 글자가 남는지 확인합니다.",
-        mode: "가운데 블로그 이름 확인",
+        desc: "내 블로그를 새로 고쳐 모양을 봅니다. 바꾸고 싶은 곳은 Codex에게 말로 요청합니다.",
+        mode: "내 블로그 확인",
         tone: "keep",
-        note: "휴대폰 블로그 앱에서도 모바일 배경의 글자가 블로그명·프로필과 겹치지 않는지 확인합니다.",
         screen: (n) =>
           styledBlog((art) =>
-            tg(art, n, "가운데 안전 영역 · 블로그 이름", "e-head-tg"),
+            tg(art, n, "상단 배경", "e-head-tg"),
           ),
       },
       {

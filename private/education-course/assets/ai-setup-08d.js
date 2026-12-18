@@ -72,7 +72,7 @@ window.AI_SETUP_PARTS.D = (h) => {
       "NAVER : 로그인",
       nvFav,
       nvHost("/nidlogin.login"),
-      `<div class="d-nv"><div class="d-nvbox">${nvLogo}<div class="d-nvtabs"><span class="on">ID/전화번호</span><span>일회용 번호</span><span>QR코드</span></div><div class="d-nvin"><i class="u"></i><span>myblog</span></div><div class="d-nvin pw"><i class="k"></i><span>••••••••••</span></div><div class="d-nvopt"><span class="keep"><i class="ck">✓</i>로그인 상태 유지</span><span class="ip">IP보안<i class="d-nvtog"><b></b></i></span></div>${tg("로그인", n, "로그인 버튼", "d-nvbtn", "div")}<div class="d-nvlinks">비밀번호 찾기 <i></i> 아이디 찾기 <i></i> 회원가입</div></div></div>`,
+      `<div class="d-nv"><div class="d-nvbox">${nvLogo}<div class="d-nvtabs"><span class="on">ID/전화번호</span><span>일회용 번호</span><span>QR코드</span></div><div class="d-nvin"><i class="u"></i><span>myblog</span></div><div class="d-nvin pw"><i class="k"></i><span>••••••••••</span></div><div class="d-nvopt"><span class="keep"><i class="ck">✓</i>로그인 상태 유지</span><span class="ip">IP 보안<i class="d-nvtog off"><b></b></i></span></div>${tg("로그인", n, "로그인 버튼", "d-nvbtn", "div")}<div class="d-nvlinks">비밀번호 찾기 <i></i> 아이디 찾기 <i></i> 회원가입</div></div></div>`,
     );
   const nvDevice = (n) =>
     chrome(
@@ -123,7 +123,7 @@ window.AI_SETUP_PARTS.D = (h) => {
       desc: "Codex가 연 Chrome 창에 네이버 로그인 화면이 나타납니다. 아이디와 비밀번호를 입력하고 로그인을 누릅니다.",
       mode: "아이디 · 비밀번호 입력 → 로그인",
       tone: "set",
-      note: "아이디와 비밀번호는 Codex 채팅에 적지 않고 이 창에 직접 입력합니다. 로그인 상태 유지는 켜진 그대로 둡니다.",
+      note: "아이디와 비밀번호는 Codex 채팅에 적지 않고 이 창에 직접 입력합니다. 로그인 상태 유지는 켜짐, IP 보안은 꺼짐으로 맞춰져 있습니다. 그대로 둡니다.",
       screen: (n) => nvLogin(n),
     },
     {
@@ -132,31 +132,8 @@ window.AI_SETUP_PARTS.D = (h) => {
       desc: "‘새로운 기기(브라우저)에서 로그인되었습니다’ 화면이 나오면 등록안함을 누릅니다. 이 창은 Codex가 쓰는 창이므로 기기로 등록하지 않습니다.",
       mode: "등록안함 클릭",
       tone: "set",
+      note: "등록안함을 누르고 조금 기다리면 Codex가 터미널에 ‘성공’이라고 알려 줍니다. 그러면 끝입니다.",
       screen: (n) => nvDevice(n),
-    },
-    {
-      ey: "STEP 04",
-      title: "Codex 결과<br><em>확인하기</em>",
-      desc: "로그인이 끝나면 Codex가 네이버 세션을 확인하고 결과를 터미널에 알려 줍니다. ‘성공’이 보이면 첫 로그인이 끝난 것입니다.",
-      mode: "성공",
-      tone: "keep",
-      note: "매일 세션 연장은 첫 로그인 24시간 뒤, Codex에게 다음 작업을 맡길 때 Codex가 등록합니다. 사람이 따로 할 일은 없습니다.",
-      screen: (n) =>
-        termBase([
-          ...head(),
-          "[[b|›]] 네이버 로그인을 마쳤어. 세션 상태를 확인해 줘.",
-          "",
-          "[[dim|•]] 네이버 로그인 세션을 확인했습니다.",
-          "",
-          tline(
-            "  [[g|[myblog] 성공]] · NID_AUT 영속 · 만료 2026. 11. 15. 오후 6:10:00. 세션 연장(touch.mjs)은 24시간 뒤부터 가능합니다.",
-            n,
-            "Codex 결과 · 성공",
-          ),
-          "",
-          inputLine(),
-          ...footerTyping().slice(0, 2),
-        ]),
     },
     {
       final: 1,

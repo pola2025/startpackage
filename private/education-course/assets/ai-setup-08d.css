@@ -956,6 +956,13 @@ body[data-part="D"] .deck:before {
   border-radius: 50%;
   background: #fff;
 }
+.d-nvtog.off {
+  background: #c9ced4;
+}
+.d-nvtog.off b {
+  right: auto;
+  left: 0.2cqw;
+}
 .d-nvbtn {
   display: grid;
   place-items: center;
