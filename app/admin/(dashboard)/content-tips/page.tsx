@@ -1,5 +1,6 @@
 "use client";
 
+import { fetchAllPages } from "@/lib/admin/fetch-all-pages";
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -71,11 +72,12 @@ export default function AdminContentTipsPage() {
 
   const fetchTips = async () => {
     try {
-      const res = await fetch("/api/admin/content-tips");
-      const data = await res.json();
-      if (data.tips) {
-        setTips(data.tips);
-      }
+      setTips(
+        await fetchAllPages<ContentTip>(
+          "/api/admin/content-tips",
+          (body) => body.tips,
+        ),
+      );
     } catch (error) {
       console.error("콘텐츠 팁 조회 실패:", error);
     } finally {

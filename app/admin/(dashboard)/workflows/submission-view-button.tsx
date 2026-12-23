@@ -535,39 +535,8 @@ export default function SubmissionViewButton({
                             rel="noopener noreferrer"
                             className="text-gold-600 hover:underline flex items-center gap-1 mt-1"
                           >
-                            {(() => {
-                              const styles: Record<string, string> = {
-                                "https://www.jnipartners.co.kr": "스타일 1",
-                                "https://bizcoaching.co.kr/": "스타일 2",
-                                "https://startpackage-demo-style3.vercel.app/":
-                                  "스타일 3",
-                                // 레거시 (이전 데이터 호환용)
-                                "https://jmbiz.imweb.me/": "스타일 3",
-                                "https://yjbiz.co.kr/": "스타일 3",
-                                "https://biznuri.co.kr/": "스타일 4",
-                                "https://www.wiztion.com/": "스타일 5",
-                                "https://brpartners.kr/": "스타일 6",
-                                "https://startpackagedemo.vercel.app/":
-                                  "스타일 7",
-                                "https://hopebizgroup.com/": "스타일 8",
-                                "https://gopartners.cc/": "스타일 9",
-                                // 레거시 (이전 데이터 호환용)
-                                "https://startpackage-demo2.vercel.app/":
-                                  "스타일 8",
-                                "https://startpackage-demo3.vercel.app/":
-                                  "스타일 9",
-                                "https://mjgood.imweb.me/": "스타일 2",
-                                "https://bizen.co.kr/": "스타일 2",
-                                "https://ksupport-center.imweb.me/": "스타일 4",
-                                "https://fpbiz.imweb.me/": "스타일 6",
-                                "https://www.k-eai.kr/index.html": "스타일 6",
-                              };
-                              return (
-                                getHomepageStyleName(submission.홈페이지스타일) ||
-                                styles[submission.홈페이지스타일] ||
-                                submission.홈페이지스타일
-                              );
-                            })()}
+                            {getHomepageStyleName(submission.홈페이지스타일) ||
+                              submission.홈페이지스타일}
                             <ExternalLink className="w-3 h-3" />
                           </a>
                         ) : (

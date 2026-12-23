@@ -1,3 +1,4 @@
+import { getHomepageStyleName } from "@/lib/homepage-styles";
 import { isLogoInfoComplete } from "@/lib/submission/parts";
 import { isDisplayWebpUrl } from "@/lib/constants/displayImageFields";
 import { notifyLogoInfoSubmitted } from "@/lib/notification/logoInfoSubmitted";
@@ -36,9 +37,8 @@ export async function notifySubmissionChanges(
   }
   if (!channelId) return;
   if (touched("홈페이지스타일") || touched("홈페이지컬러컨셉")) {
-    const styleNames: Record<string, string> = { "https://www.jnipartners.co.kr": "스타일 1", "https://bizcoaching.co.kr/": "스타일 2", "https://startpackage-demo-style3.vercel.app/": "스타일 3", "https://biznuri.co.kr/": "스타일 4", "https://www.wiztion.com/": "스타일 5", "https://brpartners.kr/": "스타일 6", "https://startpackagedemo.vercel.app/": "스타일 7", "https://hopebizgroup.com/": "스타일 8", "https://gopartners.cc/": "스타일 9" };
     const style = String(submission.홈페이지스타일 || "");
-    await slack.postMessage({ channelId, text: "✅ 홈페이지 스타일 & 컬러 선택", blocks: [{ type: "section", text: { type: "mrkdwn", text: `*✅ 홈페이지 스타일 & 컬러 선택*\\n\\n*선택한 스타일:* ${styleNames[style] || style || "-"}\\n*컬러 컨셉:* ${submission.홈페이지컬러컨셉 || "-"}` } }] }).catch(() => undefined);
+    await slack.postMessage({ channelId, text: "✅ 홈페이지 스타일 & 컬러 선택", blocks: [{ type: "section", text: { type: "mrkdwn", text: `*✅ 홈페이지 스타일 & 컬러 선택*\n\n*선택한 스타일:* ${getHomepageStyleName(style) || style || "-"}\n*컬러 컨셉:* ${submission.홈페이지컬러컨셉 || "-"}` } }] }).catch(() => undefined);
   }
   if (!previous) return;
   // 바뀐 값을 그대로 보낸다 ("업데이트됨"만 보내면 처음 제작 정보 뒤에 입력한 값은 슬랙에 영영 남지 않는다)
@@ -68,7 +68,7 @@ export async function notifySubmissionChanges(
     if (touched(key) && submission[key] && submission[key] !== previous[key] && !isDisplayWebpUrl(submission[key])) {
       await slack.uploadFileToSlack({ channelId, filePath: String(submission[key]), fileName, title: label }).catch(() => undefined);
       const telegram = await import("@/lib/notification/telegramClient");
-      await telegram.sendTelegramMessage(`📤 *파일 업로드*\\n\\n*사용자:* ${userName}\\n*파일:* ${label}`).catch(() => undefined);
+      await telegram.sendTelegramMessage(`📤 *파일 업로드*\n\n*사용자:* ${userName}\n*파일:* ${label}`).catch(() => undefined);
     }
   }
   for (const [key, label] of [["명함시안", "명함 스타일"], ["계약서시안", "계약서 스타일"]] as const) {

@@ -73,6 +73,7 @@ export function SubmissionChangeLog({ url }: { url: string }) {
       <summary className="flex cursor-pointer items-center gap-2 px-3 py-2.5 font-semibold text-slate-900">
         <History className="h-4 w-4 text-slate-500" />
         정보 수정 기록
+        <span className="text-xs font-normal text-slate-500">최근 50건</span>
         <span className="ml-auto text-xs font-medium text-gov-blue">보기</span>
       </summary>
       <div className="max-h-72 overflow-y-auto border-t border-slate-100 px-3 py-2 text-xs">

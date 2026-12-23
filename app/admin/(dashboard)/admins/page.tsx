@@ -1,5 +1,6 @@
 "use client";
 
+import { fetchAllPages } from "@/lib/admin/fetch-all-pages";
 import { useState, useEffect } from "react";
 import {
   Card,
@@ -79,22 +80,18 @@ export default function AdminsPage() {
     role: "operator",
   });
 
+  const userRole = (session?.user as any)?.role;
   useEffect(() => {
-    const userRole = (session?.user as any)?.role;
     if (userRole !== "super") {
       router.push("/admin");
       return;
     }
     fetchAdmins();
-  }, [session, router]);
+  }, [userRole, router]);
 
   const fetchAdmins = async () => {
     try {
-      const response = await fetch("/api/admin/admins");
-      if (response.ok) {
-        const data = await response.json();
-        setAdmins(data);
-      }
+      setAdmins(await fetchAllPages<Admin>("/api/admin/admins"));
     } catch (error) {
       console.error("관리자 목록 로딩 실패:", error);
     } finally {

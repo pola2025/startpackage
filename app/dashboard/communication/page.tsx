@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   Card,
@@ -269,11 +269,15 @@ function UserCommunicationContent() {
     return sameAuthor && withinFiveMinutes;
   };
 
+  // 알림 수신 처리기는 처음 렌더의 값을 잡고 있으므로 열린 문의는 ref 로 읽는다
+  const selectedThreadIdRef = useRef<string | null>(null);
+  selectedThreadIdRef.current = selectedThread?.id ?? null;
+
   const fetchThreads = async () => {
     try {
       setLoading(true);
       const response = await fetch(
-        `/api/communication/threads?pageSize=20${threadCursor ? `&cursor=${encodeURIComponent(threadCursor)}` : ""}`,
+        "/api/communication/threads?pageSize=20",
       );
       const data = await response.json();
 
@@ -281,11 +285,13 @@ function UserCommunicationContent() {
         setThreads(Array.isArray(data) ? data : (data.items ?? []));
         setThreadCursor(data.nextCursor ?? null);
         // 선택된 스레드 업데이트
-        if (selectedThread) {
+        const openThreadId = selectedThreadIdRef.current;
+        if (openThreadId) {
           const response = await fetch(
-            `/api/communication/threads/${selectedThread.id}`,
+            `/api/communication/threads/${openThreadId}?pageSize=50`,
           );
-          if (response.ok) {
+          // 받는 사이 다른 문의를 열었으면 덮어쓰지 않는다
+          if (response.ok && selectedThreadIdRef.current === openThreadId) {
             const updated = await response.json();
 
             const updatedMessages = Array.isArray(updated.messages)

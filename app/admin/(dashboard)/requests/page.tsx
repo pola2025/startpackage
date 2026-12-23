@@ -1,5 +1,6 @@
 "use client";
 
+import { fetchAllPages } from "@/lib/admin/fetch-all-pages";
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -51,14 +52,11 @@ export default function AdminRequestsPage() {
   const fetchRequests = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`/api/admin/requests?status=${statusFilter}`);
-      const data = await response.json();
-
-      if (response.ok) {
-        setRequests(data.requests);
-      } else {
-        console.error("Failed to fetch requests:", data.error);
-      }
+      const all = await fetchAllPages<AdminRequest>(
+        "/api/admin/requests",
+        (body) => body.requests,
+      );
+      setRequests(all.filter((request) => request.status === statusFilter));
     } catch (error) {
       console.error("Error fetching requests:", error);
     } finally {

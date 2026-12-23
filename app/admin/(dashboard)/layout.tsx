@@ -162,14 +162,21 @@ export default function AdminLayout({
   useEffect(() => {
     if (status !== "authenticated" || !isAdmin) return;
 
+    let failures = 0;
     const fetchUnreadCount = async () => {
+      // 숨긴 탭에서는 쉬고, 연속 5회 실패하면 멈춘다
+      if (document.hidden || failures >= 5) return;
       try {
         const response = await fetch("/api/admin/communication/unread-count");
         if (response.ok) {
           const data = await response.json();
           setUnreadMessageCount(data.unreadCount);
+          failures = 0;
+        } else {
+          failures += 1;
         }
       } catch (error) {
+        failures += 1;
         console.error("Failed to fetch unread count:", error);
       }
     };
@@ -178,7 +185,11 @@ export default function AdminLayout({
 
     // 30초마다 갱신
     const interval = setInterval(fetchUnreadCount, 30000);
-    return () => clearInterval(interval);
+    document.addEventListener("visibilitychange", fetchUnreadCount);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", fetchUnreadCount);
+    };
   }, [status, isAdmin]);
 
   // Meta 설정요청 처리 대기 인원: 화면을 옮길 때 30초에 한 번만 다시 세고, 완료 처리하면 바로 다시 센다

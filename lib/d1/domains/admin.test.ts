@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { type Database, type QueryResult, type SqlValue, type Statement } from "../database";
 import { adminOperation } from "./admin";
+import { educationOperation } from "./education";
 
 class SQLiteStatement implements Statement {
   constructor(readonly db: DatabaseSync, readonly sql: string, readonly values: SqlValue[] = []) {}
@@ -59,6 +60,28 @@ function fixture(beforeBatch?: () => void) {
 }
 
 describe("admin marketing extension operations", () => {
+  it("교육 접속기록은 같은 시각이 섞여도 다음 쪽이 빠짐없이 이어진다", async () => {
+    const { raw, db } = fixture();
+    const insert = raw.prepare('INSERT INTO "education_access_events" ("id", "eventType", "outcome", "ipHash", "createdAt") VALUES (?, ?, ?, ?, ?)');
+    for (const [id, at] of [["a", 100], ["b", 200], ["c", 200], ["d", 200], ["e", 300]] as const) insert.run(id, "login", "success", "h", at);
+    const seen: string[] = [];
+    let cursor: string | undefined;
+    do {
+      const page = await educationOperation(db, "admin-events", { adminId: "admin-1", cursorSecret: "s".repeat(32), pageSize: 2, cursor }) as { items: { id: string }[]; nextCursor?: string };
+      seen.push(...page.items.map((item) => item.id));
+      cursor = page.nextCursor;
+    } while (cursor);
+    expect(seen).toEqual(["e", "d", "c", "b", "a"]);
+  });
+
+  it("회원 목록과 연장 신청 목록이 화면이 쓰는 모양(cohort·user)으로 온다", async () => {
+    const { db } = fixture();
+    const users = await adminOperation(db, "users-list", { adminId: "admin-1", cursorSecret: "s".repeat(32) }) as { items: Record<string, any>[] };
+    expect(users.items[0].cohort?.name).toBeTruthy();
+    const requests = await adminOperation(db, "extension-list", { adminId: "admin-1", cursorSecret: "s".repeat(32) }) as { items: Record<string, any>[] };
+    expect(requests.items[0].user).toMatchObject({ id: "user-1", 이름: users.items[0].이름 });
+  });
+
   it("provides bounded design thread query plans for filters, latest messages, and counters", () => {
     const { raw } = fixture();
     const explain = (where: string, ...values: string[]) => raw.prepare(`EXPLAIN QUERY PLAN SELECT dc."threadId" FROM "design_thread_counters" dc WHERE ${where} ORDER BY dc."updatedAt" DESC, dc."threadId" DESC LIMIT 10`).all(...values).map((row) => String(row.detail)).join(" ");

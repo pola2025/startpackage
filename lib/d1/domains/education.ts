@@ -178,8 +178,8 @@ async function adminSummary(db: Database, input: Input) {
 async function adminEvents(db: Database, input: Input) {
   await assertAdmin(db, text(input, "adminId", 128));
   const p = pageParams(input, "education-events");
-  const where = p.createdAt === null ? "" : 'WHERE (e."createdAt" < ? OR (e."createdAt" = ? AND e."id" < ?))';
-  const values: SqlValue[] = p.createdAt === null ? [] : [p.createdAt, p.createdAt, p.id!];
+  const where = p.createdAt === null ? "" : 'WHERE (e."createdAt", e."id") < (?, ?)';
+  const values: SqlValue[] = p.createdAt === null ? [] : [p.createdAt, p.id!];
   const rows = await all(db, `SELECT e."id",e."eventType",e."outcome",e."ipAddress",e."userAgent",e."country",e."city",e."path",e."createdAt",u."이름" AS "userName",u."연락처" AS "phone",c."name" AS "cohortName" FROM "education_access_events" e LEFT JOIN "users" u ON u."id"=e."userId" LEFT JOIN "cohorts" c ON c."id"=e."cohortId" ${where} ORDER BY e."createdAt" DESC,e."id" DESC LIMIT ?`, [...values, p.size + 1]);
   const items = rows.slice(0, p.size);
   const last = items[items.length - 1];
@@ -189,8 +189,8 @@ async function adminEvents(db: Database, input: Input) {
 async function adminExtensions(db: Database, input: Input) {
   await assertAdmin(db, text(input, "adminId", 128));
   const p = pageParams(input, "education-extensions");
-  const where = p.createdAt === null ? "" : 'WHERE (r."requestedAt" < ? OR (r."requestedAt" = ? AND r."id" < ?))';
-  const values: SqlValue[] = p.createdAt === null ? [] : [p.createdAt, p.createdAt, p.id!];
+  const where = p.createdAt === null ? "" : 'WHERE (r."requestedAt", r."id") < (?, ?)';
+  const values: SqlValue[] = p.createdAt === null ? [] : [p.createdAt, p.id!];
   const rows = await all(db, `SELECT r."id",r."status",r."currentEndAt",r."approvedUntil",r."requestedAt",r."reviewedAt",r."adminNote",u."이름" AS "userName",u."연락처" AS "phone",c."name" AS "cohortName" FROM "education_extension_requests" r INNER JOIN "users" u ON u."id"=r."userId" INNER JOIN "cohorts" c ON c."id"=u."cohortId" ${where} ORDER BY r."requestedAt" DESC,r."id" DESC LIMIT ?`, [...values, p.size + 1]);
   const items = rows.slice(0, p.size);
   const last = items[items.length - 1];

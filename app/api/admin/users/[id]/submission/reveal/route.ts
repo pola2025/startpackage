@@ -4,18 +4,11 @@ import prisma from "@/lib/prisma";
 import { isD1RuntimeEnabled } from "@/lib/d1/runtime";
 import { callDataService } from "@/lib/d1/service-client";
 import { dataServiceErrorResponse } from "@/lib/d1/route-errors";
-import { decryptSubmissionSecrets } from "@/lib/security/submission-secrets";
+import { decryptSubmissionSecrets, isSecretField } from "@/lib/security/submission-secrets";
 
 function noStoreJson(body: unknown, status?: number) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
-
-const SECRET_FIELDS = new Set([
-  "도메인관리PW", "네이버검색광고PW", "네이버클라우드PW", "InstagramPW",
-  "아임웹PW", "아임웹관리자PW", "GmailPW", "해외결제카드CVC",
-  "해외결제카드유효기간", "해외결제카드앞면URL", "해외결제카드뒷면URL", "신용카드앞면URL",
-  "MetaGooglePW", "MetaSystemUserToken", "MetaThreadsToken",
-]);
 
 export async function POST(
   request: NextRequest,
@@ -29,7 +22,7 @@ export async function POST(
     const { id: userId } = await params;
     const body = await request.json().catch(() => ({}));
     const field = typeof body.field === "string" ? body.field : "";
-    if (!SECRET_FIELDS.has(field)) {
+    if (!isSecretField(field)) {
       return noStoreJson({ error: "확인할 민감정보 항목이 올바르지 않습니다." }, 400);
     }
     const submission = isD1RuntimeEnabled()

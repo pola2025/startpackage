@@ -122,6 +122,12 @@ const LEGACY_HOMEPAGE_STYLE_NAMES: Record<string, string> = {
   // 스타일 3 이력 — jmbiz.imweb.me → yjbiz.co.kr → startpackage-demo-style3
   "https://jmbiz.imweb.me/": "스타일 3",
   "https://yjbiz.co.kr/": "스타일 3",
+  // 초기 예시 사이트 이력
+  "https://mjgood.imweb.me/": "스타일 2",
+  "https://bizen.co.kr/": "스타일 2",
+  "https://ksupport-center.imweb.me/": "스타일 4",
+  "https://fpbiz.imweb.me/": "스타일 6",
+  "https://www.k-eai.kr/index.html": "스타일 6",
   // 유료옵션 3 이력 — startpackagedemo5 → richway-biz.com
   "https://startpackagedemo5.vercel.app/": "유료옵션 3",
 };

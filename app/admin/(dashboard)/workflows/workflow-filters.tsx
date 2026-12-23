@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Search, Filter, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -32,6 +32,11 @@ const WORKFLOW_STATUSES = [
   { value: "all", label: "전체 상태" },
   { value: "대기", label: "대기" },
   { value: "시안중", label: "시안 작업중" },
+  { value: "시안제작중", label: "로고 시안 제작중" },
+  { value: "시안컨펌요청", label: "로고 시안 확인 요청" },
+  { value: "최종확정", label: "최종 확정" },
+  { value: "제작 진행 중", label: "홈페이지 제작중" },
+  { value: "제작 완료", label: "홈페이지 제작 완료" },
   { value: "발주대기", label: "발주 대기" },
   { value: "발주요청", label: "발주 요청" },
   { value: "발주완료", label: "발주 완료" },
@@ -51,10 +56,19 @@ export default function WorkflowFilters({
     cohort: "all",
   });
 
+  const searchTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(searchTimer.current), []);
+
   const updateFilter = (key: keyof FilterState, value: string) => {
     const newFilters = { ...filters, [key]: value };
     setFilters(newFilters);
-    onFilterChange(newFilters);
+    // 검색어는 입력이 멈춘 뒤 한 번만 조회한다
+    clearTimeout(searchTimer.current);
+    if (key === "search") {
+      searchTimer.current = setTimeout(() => onFilterChange(newFilters), 300);
+    } else {
+      onFilterChange(newFilters);
+    }
   };
 
   const clearFilters = () => {
@@ -64,6 +78,7 @@ export default function WorkflowFilters({
       type: "all",
       cohort: "all",
     };
+    clearTimeout(searchTimer.current);
     setFilters(clearedFilters);
     onFilterChange(clearedFilters);
   };

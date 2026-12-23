@@ -1,5 +1,6 @@
 "use client";
 
+import { fetchAllPages } from "@/lib/admin/fetch-all-pages";
 import { useState, useEffect, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -69,11 +70,12 @@ export default function AdminAnnouncementsPage() {
 
   const fetchAnnouncements = async () => {
     try {
-      const res = await fetch("/api/admin/announcements");
-      const data = await res.json();
-      if (data.announcements) {
-        setAnnouncements(data.announcements);
-      }
+      setAnnouncements(
+        await fetchAllPages<Announcement>(
+          "/api/admin/announcements",
+          (body) => body.announcements,
+        ),
+      );
     } catch (error) {
       console.error("공지사항 조회 실패:", error);
     } finally {

@@ -24,6 +24,11 @@ const WORKFLOW_STATUS_MAP: Record<
 > = {
   대기: { label: "접수 대기", color: "text-gray-500", step: 0 },
   시안중: { label: "시안 준비 중", color: "text-gold-600", step: 1 },
+  시안제작중: { label: "시안 준비 중", color: "text-gold-600", step: 1 },
+  시안컨펌요청: { label: "확인 필요", color: "text-amber-600", step: 2 },
+  시안확정: { label: "시안 확정", color: "text-green-600", step: 2 },
+  "제작 진행 중": { label: "제작 중", color: "text-purple-600", step: 3 },
+  "제작 완료": { label: "제작 완료", color: "text-green-600", step: 4 },
   발주대기: { label: "확인 필요", color: "text-amber-600", step: 2 },
   발주요청: { label: "제작 요청됨", color: "text-gold-600", step: 2 },
   발주완료: { label: "제작 중", color: "text-purple-600", step: 3 },
@@ -269,10 +274,10 @@ export function MySubmissionStatus({
     const logoSelected = !!(s.로고선호스타일 || s.로고선호색상);
     const namecardSelected = !!s.명함시안;
     const designInProgress = workflows.some((w) =>
-      ["시안중", "발주대기", "발주요청"].includes(w.status),
+      ["시안중", "시안제작중", "시안컨펌요청", "발주대기", "발주요청"].includes(w.status),
     );
     const designComplete = workflows.some((w) =>
-      ["발주완료", "최종확정", "제작완료", "발송완료"].includes(w.status),
+      ["발주완료", "최종확정", "시안확정", "제작완료", "발송완료"].includes(w.status),
     );
 
     // 4. 계정 정보

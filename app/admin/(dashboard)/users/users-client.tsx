@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Card,
   CardContent,
@@ -244,8 +244,11 @@ export default function UsersClient({
     [activeYearTab, pagingEnabled, selectedCohortId, sortMode],
   );
 
+  // 첫 페이지는 서버가 이미 내려줬으므로 조건이 바뀐 뒤부터 다시 받는다
+  const loadedFetch = useRef(fetchUsers);
   useEffect(() => {
-    if (!pagingEnabled) return;
+    if (!pagingEnabled || loadedFetch.current === fetchUsers) return;
+    loadedFetch.current = fetchUsers;
     fetchUsers(null);
   }, [fetchUsers, pagingEnabled]);
 

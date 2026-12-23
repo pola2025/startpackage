@@ -1,5 +1,6 @@
 "use client";
 
+import { fetchAllPages } from "@/lib/admin/fetch-all-pages";
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -66,16 +67,10 @@ export default function MarketingExtensionsPage() {
   const fetchRequests = async () => {
     try {
       setLoading(true);
-      const response = await fetch("/api/admin/marketing-extension/list");
-      const data = await response.json();
-
-      if (response.ok) {
-        // Filter by status
-        const filtered = data.filter((req: MarketingExtensionRequest) => req.status === statusFilter);
-        setRequests(filtered);
-      } else {
-        console.error("Failed to fetch requests:", data.error);
-      }
+      const all = await fetchAllPages<MarketingExtensionRequest>(
+        "/api/admin/marketing-extension/list",
+      );
+      setRequests(all.filter((request) => request.status === statusFilter));
     } catch (error) {
       console.error("Error fetching requests:", error);
     } finally {

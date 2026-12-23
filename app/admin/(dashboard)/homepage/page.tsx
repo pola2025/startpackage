@@ -1,5 +1,7 @@
 "use client";
 
+import { getHomepageStyleName } from "@/lib/homepage-styles";
+import { fetchAllPages } from "@/lib/admin/fetch-all-pages";
 import { useEffect, useState, useCallback } from "react";
 import {
   Card,
@@ -108,24 +110,6 @@ function SecretValue({
     </span>
   );
 }
-
-// 스타일 이름 매핑
-const STYLE_NAMES: Record<string, string> = {
-  "https://www.jnipartners.co.kr": "스타일 1",
-  "https://bizcoaching.co.kr/": "스타일 2",
-  "https://startpackage-demo-style3.vercel.app/": "스타일 3",
-  "https://biznuri.co.kr/": "스타일 4",
-  "https://www.wiztion.com/": "스타일 5",
-  "https://brpartners.kr/": "스타일 6",
-  "https://startpackagedemo.vercel.app/": "스타일 7",
-  "https://hopebizgroup.com/": "스타일 8",
-  "https://gopartners.cc/": "스타일 9",
-  // 레거시 URL 지원
-  "https://startpackage-demo2.vercel.app/": "스타일 8",
-  "https://startpackage-demo3.vercel.app/": "스타일 9",
-  "https://mjgood.imweb.me/": "스타일 2",
-  "https://fpbiz.imweb.me/": "스타일 6",
-};
 
 export default function HomepageManagementPage() {
   const [users, setUsers] = useState<User[]>([]);
@@ -244,20 +228,16 @@ export default function HomepageManagementPage() {
   const fetchData = async () => {
     try {
       setLoading(true);
-      const usersRes = await fetch("/api/admin/homepage");
-
-      if (usersRes.ok) {
-        const data: User[] = await usersRes.json();
-        setUsers(data);
-        // 기수 필터는 목록에 나온 회원의 기수로 채운다
-        const cohortMap = new Map<string, Cohort>();
-        for (const user of data) {
-          if (user.cohort) cohortMap.set(user.cohort.id, user.cohort);
-        }
-        setCohorts(
-          [...cohortMap.values()].sort((a, b) => b.name.localeCompare(a.name, "ko", { numeric: true })),
-        );
+      const data = await fetchAllPages<User>("/api/admin/homepage");
+      setUsers(data);
+      // 기수 필터는 목록에 나온 회원의 기수로 채운다
+      const cohortMap = new Map<string, Cohort>();
+      for (const user of data) {
+        if (user.cohort) cohortMap.set(user.cohort.id, user.cohort);
       }
+      setCohorts(
+        [...cohortMap.values()].sort((a, b) => b.name.localeCompare(a.name, "ko", { numeric: true })),
+      );
     } catch (error) {
       console.error("Failed to fetch data:", error);
       alert("데이터를 불러오는데 실패했습니다.");
@@ -382,7 +362,7 @@ export default function HomepageManagementPage() {
 
   const getStyleName = (url: string | null | undefined) => {
     if (!url) return null;
-    return STYLE_NAMES[url] || "커스텀";
+    return getHomepageStyleName(url) || "커스텀";
   };
 
   const openDetailDialog = async (user: User) => {

@@ -159,8 +159,11 @@ export default function WorkflowsClient({
     [filters, pagingEnabled],
   );
 
+  // 첫 페이지는 서버가 이미 내려줬으므로 조건이 바뀐 뒤부터 다시 받는다
+  const loadedFetch = useRef(fetchWorkflowPage);
   useEffect(() => {
-    if (!pagingEnabled) return;
+    if (!pagingEnabled || loadedFetch.current === fetchWorkflowPage) return;
+    loadedFetch.current = fetchWorkflowPage;
     fetchWorkflowPage(null);
   }, [fetchWorkflowPage, pagingEnabled]);
 

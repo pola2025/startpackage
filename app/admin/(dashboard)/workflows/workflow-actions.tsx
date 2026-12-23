@@ -1,5 +1,6 @@
 "use client";
 
+import { fetchAllPages } from "@/lib/admin/fetch-all-pages";
 import { getHomepageStyleName } from "@/lib/homepage-styles";
 
 import { useState, useEffect } from "react";
@@ -87,13 +88,9 @@ export default function WorkflowActions({ workflow }: WorkflowActionsProps) {
 
   const fetchDesignHistory = async () => {
     try {
-      const response = await fetch(
-        `/api/admin/workflows/${workflow.id}/design-history`,
+      setDesignHistory(
+        await fetchAllPages(`/api/admin/workflows/${workflow.id}/design-history`),
       );
-      if (response.ok) {
-        const data = await response.json();
-        setDesignHistory(data);
-      }
     } catch (error) {
       console.error("Failed to fetch design history:", error);
     }

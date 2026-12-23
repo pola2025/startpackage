@@ -43,6 +43,7 @@ export default function UserLayout({
   );
   // 로그인한 적이 있으면 로그아웃·세션 만료이므로 돌아갈 화면을 남기지 않는다.
   const wasAuthenticated = useRef(false);
+  const eventSourceRef = useRef<EventSource | null>(null);
 
   // 미확인 메시지 가져오기
   const fetchUnreadCount = async () => {
@@ -100,7 +101,7 @@ export default function UserLayout({
       router.push(wasAuthenticated.current ? "/" : loginPathFor(pathname, window.location.search));
     } else if (
       status === "authenticated" &&
-      (session?.user as any)?.role === "admin"
+      userRole === "admin"
     ) {
       router.push("/admin");
     } else if (status === "authenticated") {
@@ -108,8 +109,15 @@ export default function UserLayout({
       fetchUnreadCount();
       fetchPendingDesignCount();
 
-      // ✅ SSE 연결로 실시간 알림 받기
+      // SSE 는 끊겼을 때만 화면 이동 시 다시 연결한다
+      if (
+        eventSourceRef.current &&
+        eventSourceRef.current.readyState !== EventSource.CLOSED
+      ) {
+        return;
+      }
       const eventSource = new EventSource("/api/notifications/stream");
+      eventSourceRef.current = eventSource;
 
       eventSource.onopen = () => {
         console.log("✅ SSE 연결 성공");
@@ -125,7 +133,7 @@ export default function UserLayout({
             fetchUnreadCount();
 
             // 문의하기 페이지가 아닌 경우에만 모달 표시
-            if (!pathname.includes("/communication")) {
+            if (!window.location.pathname.includes("/communication")) {
               setShowNotificationModal(true);
             }
           }
@@ -138,13 +146,10 @@ export default function UserLayout({
         console.error("❌ SSE 연결 오류:", error);
         eventSource.close();
       };
-
-      return () => {
-        console.log("🔌 SSE 연결 종료");
-        eventSource.close();
-      };
     }
-  }, [status, session, router, pathname]);
+  }, [status, userRole, router, pathname]);
+
+  useEffect(() => () => eventSourceRef.current?.close(), []);
 
   if (status === "loading") {
     return (

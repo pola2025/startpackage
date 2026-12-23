@@ -1,5 +1,6 @@
 "use client";
 
+import { fetchAllPages } from "@/lib/admin/fetch-all-pages";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -52,11 +53,7 @@ export default function WorkflowCreateButton() {
   const loadUsers = async () => {
     setLoadingUsers(true);
     try {
-      const response = await fetch("/api/admin/users");
-      if (response.ok) {
-        const data = await response.json();
-        setUsers(data);
-      }
+      setUsers(await fetchAllPages<User>("/api/admin/users"));
     } catch (error) {
       console.error("사용자 목록 불러오기 실패:", error);
     } finally {
