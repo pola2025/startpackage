@@ -127,7 +127,7 @@ function transformNestedSecrets(
   return copy;
 }
 
-function isSecretField(field: string): field is SecretField {
+export function isSecretField(field: string): field is SecretField {
   return (SECRET_FIELDS as readonly string[]).includes(field);
 }
 

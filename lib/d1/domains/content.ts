@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { randomUUID } from "node:crypto";
-import { DataServiceError, type Database, type SqlValue } from "../database";
+import { DataServiceError, type Database, type SqlValue, type Statement } from "../database";
+import { submissionChangeStatements } from "../commands/submission-changes";
 import { decodeRow } from "../row-codec";
 import { parsePageSize, signCursor, verifyCursor } from "../read-policy";
 import { encryptSubmissionSecrets } from "@/lib/security/submission-secrets";
@@ -23,12 +24,12 @@ async function requireAdmin(db: Database, adminId: string) {
 }
 
 /** submissions 행이 있으면 UPDATE, 없으면 INSERT (값은 이미 암호화된 상태) */
-async function upsertSubmissionColumns(db: Database, userId: string, columns: Record<string, SqlValue>) {
+async function upsertSubmissionColumns(db: Database, userId: string, columns: Record<string, SqlValue>, logs: Statement[] = []) {
   const keys = Object.keys(columns);
   const now = Date.now();
   const existing = await db.prepare('SELECT "id" FROM "submissions" WHERE "userId" = ? LIMIT 1').bind(userId).first<{ id: string }>();
   if (existing) {
-    await db.prepare(`UPDATE "submissions" SET ${keys.map((key) => `"${key}" = ?`).join(",")}, "updatedAt" = ? WHERE "userId" = ?`).bind(...keys.map((key) => columns[key]), now, userId).all();
+    await db.batch([db.prepare(`UPDATE "submissions" SET ${keys.map((key) => `"${key}" = ?`).join(",")}, "updatedAt" = ? WHERE "userId" = ?`).bind(...keys.map((key) => columns[key]), now, userId), ...logs]);
   } else {
     await db.prepare(`INSERT INTO "submissions" ("id","userId",${keys.map((key) => `"${key}"`).join(",")},"createdAt","updatedAt") VALUES (?, ?, ${keys.map(() => "?").join(",")}, ?, ?)`).bind(randomUUID(), userId, ...keys.map((key) => columns[key]), now, now).all();
   }
@@ -96,12 +97,15 @@ export async function contentOperation(db: Database, operation: string, input: u
       해외결제카드앞면URL: z.string().max(2048), 해외결제카드뒷면URL: z.string().max(2048).nullable(), 해외결제카드유효기간: z.string().max(16), 해외결제카드CVC: z.string().max(8), GmailID: z.string().max(256), GmailPW: z.string().max(256),
     }).strict() }).strict(), input);
     await requireUser(db, data.userId);
-    const existing = await db.prepare('SELECT "id" FROM "submissions" WHERE "userId" = ? LIMIT 1').bind(data.userId).first<{ id: string }>();
+    const existing = await db.prepare('SELECT * FROM "submissions" WHERE "userId" = ? LIMIT 1').bind(data.userId).first<Record<string, unknown>>();
     const now = Date.now();
     const encryptedChanges = encryptSubmissionSecrets(data.changes, data.userId, _encryptionKey);
     const values = HOMEPAGE_FIELDS.map((field) => encryptedChanges[field]);
     if (existing) {
-      await db.prepare(`UPDATE "submissions" SET ${HOMEPAGE_FIELDS.map((field) => `"${field}" = ?`).join(",")}, "updatedAt" = ? WHERE "userId" = ?`).bind(...values, now, data.userId).all();
+      await db.batch([
+        db.prepare(`UPDATE "submissions" SET ${HOMEPAGE_FIELDS.map((field) => `"${field}" = ?`).join(",")}, "updatedAt" = ? WHERE "userId" = ?`).bind(...values, now, data.userId),
+        ...submissionChangeStatements(db, { userId: data.userId, current: existing, next: encryptedChanges, now, key: _encryptionKey }),
+      ]);
     } else {
       await db.prepare(`INSERT INTO "submissions" ("id","userId",${HOMEPAGE_FIELDS.map((field) => `"${field}"`).join(",")},"createdAt","updatedAt") VALUES (?, ?, ${HOMEPAGE_FIELDS.map(() => "?").join(",")}, ?, ?)`).bind(randomUUID(), data.userId, ...values, now, now).all();
     }
@@ -119,13 +123,14 @@ export async function contentOperation(db: Database, operation: string, input: u
       type: z.enum(["instagram", "google"]), loginId: z.string().trim().min(1).max(256), password: z.string().min(1).max(256), memo: z.string().max(1000).nullable(),
     }).strict() }).strict(), input);
     await requireUser(db, data.userId);
-    const before = await db.prepare('SELECT "MetaSetupRequestedAt" FROM "submissions" WHERE "userId" = ? LIMIT 1').bind(data.userId).first<{ MetaSetupRequestedAt: number | null }>();
+    const before = await db.prepare('SELECT * FROM "submissions" WHERE "userId" = ? LIMIT 1').bind(data.userId).first<Record<string, unknown>>();
     const account: Record<string, string> = data.request.type === "instagram"
       ? { InstagramID: data.request.loginId, InstagramPW: data.request.password }
       : { MetaGoogleID: data.request.loginId, MetaGooglePW: data.request.password };
     const encrypted = encryptSubmissionSecrets(account, data.userId, _encryptionKey) as Record<string, SqlValue>;
     const requestedAt = Date.now();
-    await upsertSubmissionColumns(db, data.userId, { ...encrypted, MetaSetupType: data.request.type, MetaSetupMemo: data.request.memo, MetaSetupRequestedAt: requestedAt });
+    const columns = { ...encrypted, MetaSetupType: data.request.type, MetaSetupMemo: data.request.memo, MetaSetupRequestedAt: requestedAt };
+    await upsertSubmissionColumns(db, data.userId, columns, submissionChangeStatements(db, { userId: data.userId, current: before, next: columns, now: requestedAt, key: _encryptionKey }));
     const notification = await db.prepare(NOTIFICATION_CONTEXT_SQL).bind(data.userId).first<Record<string, unknown>>();
     return { success: true, updated: Boolean(before?.MetaSetupRequestedAt), requestedAt, notification };
   }

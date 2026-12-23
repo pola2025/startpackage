@@ -2893,6 +2893,40 @@
       ]
     },
     {
+      "name": "submission_change_logs",
+      "model": "SubmissionChangeLog",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "array": false,
+          "nullable": false,
+          "prismaRequired": true
+        },
+        {
+          "name": "userId",
+          "type": "String",
+          "array": false,
+          "nullable": false,
+          "prismaRequired": true
+        },
+        {
+          "name": "changes",
+          "type": "Json",
+          "array": false,
+          "nullable": false,
+          "prismaRequired": true
+        },
+        {
+          "name": "createdAt",
+          "type": "DateTime",
+          "array": false,
+          "nullable": false,
+          "prismaRequired": true
+        }
+      ]
+    },
+    {
       "name": "cohort_roster",
       "model": "CohortRoster",
       "fields": [

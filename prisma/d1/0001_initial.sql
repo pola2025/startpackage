@@ -583,6 +583,16 @@ CREATE INDEX "ad_automation_payments_userId_idx" ON "ad_automation_payments" ("u
 CREATE INDEX "ad_automation_payments_paymentDate_idx" ON "ad_automation_payments" ("paymentDate");
 CREATE INDEX "ad_automation_payments_status_idx" ON "ad_automation_payments" ("status");
 
+CREATE TABLE "submission_change_logs" (
+  "id" TEXT PRIMARY KEY NOT NULL,
+  "userId" TEXT NOT NULL,
+  "changes" TEXT NOT NULL CHECK ("changes" IS NULL OR json_valid("changes")),
+  "createdAt" INTEGER NOT NULL DEFAULT (unixepoch('now') * 1000),
+  FOREIGN KEY ("userId") REFERENCES "users" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE INDEX "submission_change_logs_userId_createdAt_idx" ON "submission_change_logs" ("userId", "createdAt");
+
 CREATE TABLE "cohort_roster" (
   "id" TEXT PRIMARY KEY NOT NULL,
   "cohortId" TEXT NOT NULL,

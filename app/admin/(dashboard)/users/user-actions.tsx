@@ -26,6 +26,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { SubmissionChangeLog } from "@/components/submission/submission-change-log";
 import {
   MoreVertical,
   Trash2,
@@ -688,6 +689,9 @@ export default function UserActions({ user }: UserActionsProps) {
             </div>
           ) : submission ? (
             <div className="space-y-6 mt-4">
+              <SubmissionChangeLog
+                url={`/api/admin/users/${user.id}/submission/changes`}
+              />
               {/* 기본 정보 */}
               <div className="space-y-3 p-4 bg-gray-50 rounded-lg border border-gray-200">
                 <h3 className="font-semibold text-gray-900">기본 정보</h3>

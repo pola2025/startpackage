@@ -109,6 +109,7 @@ model User {
   workflows                 Workflow[]
   notifications             Notification[]
   marketingExtensionRequests MarketingExtensionRequest[]
+  submissionChangeLogs       SubmissionChangeLog[]
   communicationThreads      CommunicationThread[]
   modalDismissals           ModalDismissal[]
   alertDismissals           AlertDismissal[]
@@ -1018,6 +1019,19 @@ model AdAutomationPayment {
   @@map("ad_automation_payments")
 }
 
+
+// 수강생이 제출 정보를 고친 기록. 비밀값·파일은 값 없이 항목만 남긴다.
+model SubmissionChangeLog {
+  id      String @id @default(cuid())
+  userId  String
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  changes Json // [{ field, before?, after? }]
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@map("submission_change_logs")
+}
 
 // ============================================
 // 기수 대상자 명단 · 기수 자동 안내 기록

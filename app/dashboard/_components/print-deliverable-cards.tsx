@@ -38,6 +38,7 @@ import {
 } from "@/lib/submission/parts";
 
 import { OrderedItemsNotice } from "@/components/submission/ordered-items-notice";
+import { SubmissionChangeLog } from "@/components/submission/submission-change-log";
 import { lockedWorkflowTypes } from "@/lib/design-confirm";
 
 type Submission = Record<string, unknown> | null;
@@ -437,6 +438,11 @@ export default function PrintDeliverableCards({
           </span>
         </div>
         <OrderedItemsNotice workflows={workflows} />
+        {/* 저장하면 접힌 상태로 새로 그려 다음에 열 때 최신 기록을 받는다 */}
+        <SubmissionChangeLog
+          key={String(submission?.updatedAt)}
+          url="/api/submission/changes"
+        />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-3 auto-rows-fr">
           {visibleDeliverables.map((d) => {
             const filled = d.fields.filter((f) =>

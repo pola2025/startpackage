@@ -12,6 +12,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { SubmissionChangeLog } from "@/components/submission/submission-change-log";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FileText, ExternalLink, Loader2 } from "lucide-react";
 
@@ -113,6 +114,12 @@ export default function SubmissionViewButton({
                   )}
                 </div>
               )}
+
+              <div className="mt-4">
+                <SubmissionChangeLog
+                  url={`/api/admin/users/${workflow.userId}/submission/changes`}
+                />
+              </div>
 
               <Tabs defaultValue={getDefaultTab()} className="mt-4">
                 <div className="overflow-x-auto">

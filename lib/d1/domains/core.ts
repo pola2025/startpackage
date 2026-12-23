@@ -5,6 +5,7 @@ import { calculateExpectedArrival } from "@/lib/utils/businessDays";
 import { calculateDesignDeadline } from "@/lib/utils/dateCalculator";
 import { isShippingPolicyCohort } from "@/lib/shipping-policy";
 import { buildConfirmSnapshot, validateConfirmPayload, type ShippingSnapshot } from "@/lib/design-confirm";
+import { listSubmissionChanges, submissionChangeStatements } from "../commands/submission-changes";
 import { decodeRow } from "../row-codec";
 import { dropMaskedSecretFields, encryptSubmissionSecrets } from "@/lib/security/submission-secrets";
 import {
@@ -20,6 +21,7 @@ export type CoreOperation =
   | "submission-get"
   | "submission-update"
   | "submission-save"
+  | "submission-changes-list"
   | "request-print"
   | "workflows-list"
   | "workflow-get"
@@ -139,7 +141,7 @@ async function submissionGet(db: Database, input: CoreInput): Promise<unknown> {
   };
 }
 
-async function updateSubmission(db: Database, input: CoreInput): Promise<unknown> {
+async function updateSubmission(db: Database, input: CoreInput, key?: string): Promise<unknown> {
   const id = userId(input);
   const values = input.data;
   if (!values || typeof values !== "object" || Array.isArray(values)) throw new DataServiceError(400, "Invalid submission data");
@@ -156,6 +158,7 @@ async function updateSubmission(db: Database, input: CoreInput): Promise<unknown
   const statements = [
     db.prepare('INSERT OR IGNORE INTO "submissions" ("id", "userId", "createdAt", "updatedAt") SELECT ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM "users" WHERE "id" = ?)').bind(crypto.randomUUID(), id, now, now, id),
     db.prepare(`UPDATE "submissions" SET ${assignments.join(", ")}, "updatedAt" = ? WHERE "userId" = ?${shippingGuard.sql}`).bind(...params),
+    ...submissionChangeStatements(db, { userId: id, current, next: Object.fromEntries(entries), now, key }),
   ];
   const user = await db.prepare('SELECT "id" FROM "users" WHERE "id" = ? LIMIT 1').bind(id).first();
   if (!user) throw new DataServiceError(404, "User not found");
@@ -165,7 +168,7 @@ async function updateSubmission(db: Database, input: CoreInput): Promise<unknown
   return submission(db, input);
 }
 
-async function saveSubmission(db: Database, input: CoreInput): Promise<unknown> {
+async function saveSubmission(db: Database, input: CoreInput, key?: string): Promise<unknown> {
   const id = userId(input);
   const values = input.data;
   if (!values || typeof values !== "object" || Array.isArray(values)) throw new DataServiceError(400, "Invalid submission data");
@@ -190,6 +193,7 @@ async function saveSubmission(db: Database, input: CoreInput): Promise<unknown> 
     const params: SqlValue[] = entries.map(([, value]) => sqlValue(value));
     params.push(now, id, ...shippingGuard.values);
     statements.push(db.prepare(`UPDATE "submissions" SET ${assignments.join(", ")}, "updatedAt" = ? WHERE "userId" = ?${shippingGuard.sql}`).bind(...params));
+    statements.push(...submissionChangeStatements(db, { userId: id, current, next: Object.fromEntries(entries), now, key }));
   }
   const logoId = crypto.randomUUID();
   statements.push(db.prepare(`INSERT INTO "workflows" ("id", "userId", "type", "status", "isDraft", "draftSavedAt", "createdAt", "updatedAt")
@@ -691,8 +695,9 @@ export async function coreOperation(db: Database, operation: string, input: Core
     }
     case "confirm-design": return confirmDesign(db, scopedInput as unknown as ConfirmInput);
     case "submission-get": return submissionGet(db, scopedInput);
-    case "submission-update": return updateSubmission(db, securedSubmissionInput(scopedInput, options.encryptionKey));
-    case "submission-save": return saveSubmission(db, securedSubmissionInput(scopedInput, options.encryptionKey));
+    case "submission-update": return updateSubmission(db, securedSubmissionInput(scopedInput, options.encryptionKey), options.encryptionKey);
+    case "submission-save": return saveSubmission(db, securedSubmissionInput(scopedInput, options.encryptionKey), options.encryptionKey);
+    case "submission-changes-list": return listSubmissionChanges(db, userId(scopedInput));
     case "request-print": return requestPrint(db, scopedInput);
     case "workflows-list": return listWorkflows(db, scopedInput);
     case "workflow-get": return getWorkflow(db, scopedInput);

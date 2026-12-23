@@ -136,6 +136,19 @@ describe("content D1 Meta setup operations", () => {
     expect(submissionRow(db)!.MetaSetupMemo).toBeNull();
   });
 
+  it("meta-setup-request 재요청에서 바뀐 항목을 수정 기록에 남긴다", async () => {
+    const db = seed();
+    await op(db, "meta-setup-request", { userId: "user-1", request });
+    await op(db, "meta-setup-request", { userId: "user-1", request });
+    expect(db.raw.prepare("SELECT COUNT(*) AS n FROM submission_change_logs").get()).toEqual({ n: 0 });
+    await op(db, "meta-setup-request", { userId: "user-1", request: { ...request, loginId: "changed_id", password: "changed-pw" } });
+    const row = db.raw.prepare("SELECT changes FROM submission_change_logs").get() as { changes: string };
+    expect(JSON.parse(row.changes)).toEqual([
+      { field: "InstagramID", before: request.loginId, after: "changed_id" },
+      { field: "InstagramPW" },
+    ]);
+  });
+
   it("meta-setup-request rejects invalid input and unknown users", async () => {
     const db = seed();
     await expect(op(db, "meta-setup-request", { userId: "user-1", request: { ...request, type: "naver" } })).rejects.toMatchObject({ status: 400 });

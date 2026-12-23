@@ -48,6 +48,55 @@ function freshDatabase(): SQLiteDatabase {
 }
 
 describe("coreOperation", () => {
+  describe("수정 기록", () => {
+    const encryptionKey = Buffer.alloc(32, 7).toString("base64");
+    const save = (db: SQLiteDatabase, data: Record<string, unknown>, now: number) =>
+      coreOperation(db, "submission-save", { userId: "user-test", data, now }, { encryptionKey });
+    const list = async (db: SQLiteDatabase) =>
+      ((await coreOperation(db, "submission-changes-list", { userId: "user-test" })) as { items: { createdAt: number; changes: unknown[] }[] }).items;
+
+    it("처음 입력은 빼고, 바뀐 항목만 시각과 함께 최신순으로 남긴다", async () => {
+      const db = database();
+      await save(db, { 업종: "광고업", 주소: "서울" }, 100);
+      await save(db, { 업종: "광고업" }, 200);
+      expect(await list(db)).toEqual([]);
+      await save(db, { 업종: "컨설팅업", 주소: "서울" }, 300);
+      await save(db, { 주소: null }, 400);
+      expect((await list(db)).map(({ createdAt, changes }) => ({ createdAt, changes }))).toEqual([
+        { createdAt: 400, changes: [{ field: "주소", before: "서울", after: null }] },
+        { createdAt: 300, changes: [{ field: "업종", before: "광고업", after: "컨설팅업" }] },
+      ]);
+    });
+
+    it("비밀번호와 파일은 값 없이 바꾼 사실만 남기고, 같은 비밀번호 재저장은 기록하지 않는다", async () => {
+      const db = database();
+      await save(db, { 네이버클라우드PW: "old-pw", 사업자등록증URL: "https://example.com/a.png" }, 100);
+      await save(db, { 네이버클라우드PW: "old-pw" }, 200);
+      expect(await list(db)).toEqual([]);
+      await save(db, { 네이버클라우드PW: "new-pw", 사업자등록증URL: "https://example.com/b.png" }, 300);
+      expect((await list(db))[0].changes).toEqual([{ field: "네이버클라우드PW" }, { field: "사업자등록증URL" }]);
+    });
+
+    it("발주로 잠긴 배송지 수정이 거절되면 기록도 남지 않는다", async () => {
+      const db = database();
+      await save(db, { 인쇄물받을주소: "서울" }, 100);
+      db.raw.prepare('INSERT INTO "workflows" ("id", "userId", "type", "status", "updatedAt") VALUES (?, ?, ?, ?, ?)').run("wf-lock", "user-test", "명함", "발주요청", 0);
+      await expect(save(db, { 인쇄물받을주소: "부산" }, 200)).rejects.toMatchObject({ status: 409 });
+      expect(await list(db)).toEqual([]);
+    });
+
+    it("목록 조회가 인덱스를 쓰고 증분 스키마가 초기 스키마와 같다", () => {
+      const db = database();
+      const plan = JSON.stringify(db.raw.prepare('EXPLAIN QUERY PLAN SELECT "id" FROM "submission_change_logs" WHERE "userId" = ? ORDER BY "createdAt" DESC LIMIT 50').all("u"));
+      expect(plan).toContain("submission_change_logs_userId_createdAt_idx");
+      expect(plan).not.toContain("TEMP B-TREE");
+      const columns = (raw: DatabaseSync) => raw.prepare('PRAGMA table_info("submission_change_logs")').all();
+      const incremental = new DatabaseSync(":memory:");
+      incremental.exec(readFileSync("prisma/d1/0016_submission_change_logs.sql", "utf8"));
+      expect(columns(incremental)).toEqual(columns(db.raw));
+    });
+  });
+
   it("creates a missing submission before saving the first intake fields", async () => {
     const db = freshDatabase();
     const result = await coreOperation(db, "submission-save", { userId: "user-test", data: { 브랜드명: "첫 접수", 홈페이지스타일: "기본" }, now: 100 });
