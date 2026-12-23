@@ -15,8 +15,8 @@ import { Shield } from "lucide-react";
  * - InstagramPW (선택)
  * - 네이버검색광고ID (선택)
  * - 네이버검색광고PW (선택)
- * - 네이버클라우드ID (선택)
- * - 네이버클라우드PW (선택)
+ * - 솔라피ID (선택)
+ * - 솔라피PW (선택)
  * - GmailID (선택)
  * - GmailPW (선택)
  */
@@ -38,7 +38,7 @@ export function StepMarketing({ formData, onChange, errors = {} }: StepMarketing
     const hasAnyValue =
       formData.InstagramID?.trim() ||
       formData.네이버검색광고ID?.trim() ||
-      formData.네이버클라우드ID?.trim() ||
+      formData.솔라피ID?.trim() ||
       formData.GmailID?.trim();
 
     if (hasAnyValue) {
@@ -47,7 +47,7 @@ export function StepMarketing({ formData, onChange, errors = {} }: StepMarketing
   }, [
     formData.InstagramID,
     formData.네이버검색광고ID,
-    formData.네이버클라우드ID,
+    formData.솔라피ID,
     formData.GmailID,
     setCanProceed,
     markStepComplete,
@@ -139,32 +139,32 @@ export function StepMarketing({ formData, onChange, errors = {} }: StepMarketing
           </div>
         </div>
 
-        {/* 네이버 클라우드 */}
+        {/* 솔라피 */}
         <div className="space-y-3">
           <p className="text-sm font-medium text-gray-700 flex items-center gap-2">
-            <span className="text-lg">☁️</span>
-            네이버 클라우드 계정
+            <span className="text-lg">✉️</span>
+            솔라피 계정
           </p>
           <p className="text-xs text-gray-400">
-            💡 SMS 발송 서비스에 필요합니다
+            💡 문자와 알림톡 발송에 필요합니다
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <StepField label="아이디" error={errors.네이버클라우드ID}>
+            <StepField label="아이디" error={errors.솔라피ID}>
               <Input
-                id="네이버클라우드ID"
-                value={formData.네이버클라우드ID || ""}
-                onChange={(e) => onChange("네이버클라우드ID", e.target.value)}
-                placeholder="네이버 클라우드 ID"
+                id="솔라피ID"
+                value={formData.솔라피ID || ""}
+                onChange={(e) => onChange("솔라피ID", e.target.value)}
+                placeholder="솔라피 ID"
                 className="h-12 text-base"
                 autoComplete="username"
               />
             </StepField>
-            <StepField label="비밀번호" error={errors.네이버클라우드PW}>
+            <StepField label="비밀번호" error={errors.솔라피PW}>
               <Input
-                id="네이버클라우드PW"
+                id="솔라피PW"
                 type="password"
-                value={formData.네이버클라우드PW || ""}
-                onChange={(e) => onChange("네이버클라우드PW", e.target.value)}
+                value={formData.솔라피PW || ""}
+                onChange={(e) => onChange("솔라피PW", e.target.value)}
                 placeholder="비밀번호"
                 className="h-12 text-base"
                 autoComplete="current-password"

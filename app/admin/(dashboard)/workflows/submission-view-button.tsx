@@ -686,26 +686,49 @@ export default function SubmissionViewButton({
                     </div>
                   </div>
 
-                  {/* 네이버 클라우드 */}
+                  {/* 솔라피 */}
                   <div className="space-y-3 p-4 bg-gold-50 rounded-lg border border-gold-200">
                     <h3 className="font-semibold text-gray-900">
-                      네이버 클라우드
+                      솔라피
                     </h3>
                     <div className="grid grid-cols-2 gap-3 text-sm">
                       <div>
                         <span className="text-gray-600">ID:</span>
                         <p className="font-medium text-gray-900">
-                          {submission.네이버클라우드ID || "-"}
+                          {submission.솔라피ID || "-"}
                         </p>
                       </div>
                       <div>
                         <span className="text-gray-600">비밀번호:</span>
                         <p className="font-medium text-gray-900">
-                          {submission.네이버클라우드PW || "-"}
+                          {submission.솔라피PW || "-"}
                         </p>
                       </div>
                     </div>
                   </div>
+
+                  {/* 솔라피로 바꾸기 전에 낸 네이버 클라우드 계정 */}
+                  {submission.네이버클라우드ID && (
+                    <div className="space-y-3 p-4 bg-gold-50 rounded-lg border border-gold-200">
+                      <h3 className="font-semibold text-gray-900">
+                        네이버 클라우드
+                      </h3>
+                      <div className="grid grid-cols-2 gap-3 text-sm">
+                        <div>
+                          <span className="text-gray-600">ID:</span>
+                          <p className="font-medium text-gray-900">
+                            {submission.네이버클라우드ID || "-"}
+                          </p>
+                        </div>
+                        <div>
+                          <span className="text-gray-600">비밀번호:</span>
+                          <p className="font-medium text-gray-900">
+                            {submission.네이버클라우드PW || "-"}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
 
                   {/* Instagram */}
                   <div className="space-y-3 p-4 bg-pink-50 rounded-lg border border-pink-200">

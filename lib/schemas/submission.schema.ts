@@ -84,6 +84,8 @@ export const submissionSchema = z.object({
   네이버검색광고PW: z.string().optional(),
   네이버클라우드ID: z.string().optional(),
   네이버클라우드PW: z.string().optional(),
+  솔라피ID: z.string().optional(),
+  솔라피PW: z.string().optional(),
   InstagramID: z.string().optional(),
   InstagramPW: z.string().optional(),
   GmailID: z.string().optional(),

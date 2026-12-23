@@ -1047,17 +1047,33 @@ export default function UserActions({ user }: UserActionsProps) {
                     </p>
                   </div>
                   <div>
-                    <span className="text-gray-600">네이버 클라우드 ID:</span>
+                    <span className="text-gray-600">솔라피 ID:</span>
                     <p className="font-medium text-gray-900">
-                      {submission.네이버클라우드ID || "-"}
+                      {submission.솔라피ID || "-"}
                     </p>
                   </div>
                   <div>
-                    <span className="text-gray-600">네이버 클라우드 PW:</span>
+                    <span className="text-gray-600">솔라피 PW:</span>
                     <p className="font-medium text-gray-900">
-                      <SecretValue field="네이버클라우드PW" value={revealedSecrets.네이버클라우드PW || submission.네이버클라우드PW} onReveal={handleRevealSecret} />
+                      <SecretValue field="솔라피PW" value={revealedSecrets.솔라피PW || submission.솔라피PW} onReveal={handleRevealSecret} />
                     </p>
                   </div>
+                  {submission.네이버클라우드ID && (
+                    <>
+                      <div>
+                        <span className="text-gray-600">네이버 클라우드 ID:</span>
+                        <p className="font-medium text-gray-900">
+                          {submission.네이버클라우드ID || "-"}
+                        </p>
+                      </div>
+                      <div>
+                        <span className="text-gray-600">네이버 클라우드 PW:</span>
+                        <p className="font-medium text-gray-900">
+                          <SecretValue field="네이버클라우드PW" value={revealedSecrets.네이버클라우드PW || submission.네이버클라우드PW} onReveal={handleRevealSecret} />
+                        </p>
+                      </div>
+                    </>
+                  )}
                   <div>
                     <span className="text-gray-600">Instagram ID:</span>
                     <p className="font-medium text-gray-900">

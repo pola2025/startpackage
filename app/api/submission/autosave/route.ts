@@ -49,6 +49,8 @@ const ALLOWED_FIELDS = [
   "네이버검색광고PW",
   "네이버클라우드ID",
   "네이버클라우드PW",
+  "솔라피ID",
+  "솔라피PW",
   "InstagramID",
   "InstagramPW",
   "GmailID",

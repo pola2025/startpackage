@@ -154,6 +154,8 @@ model Submission {
   네이버검색광고PW String?
   네이버클라우드ID String?
   네이버클라우드PW String?
+  솔라피ID        String?
+  솔라피PW        String?
   InstagramID     String?
   InstagramPW     String?
   GmailID         String? // Gmail 계정 ID (메일발신용)
@@ -208,7 +210,7 @@ model Submission {
   계좌명의자명   String? // 사업자 대표와 다를 경우 입력 (비어있으면 사업자대표명 = 명의자)
 
   // SMS 발신 등록용 서류
-  문자발송사용여부        String? // "사용" | "미사용" (미사용이면 아래 서류·네이버클라우드 계정 불필요)
+  문자발송사용여부        String? // "사용" | "미사용" (미사용이면 아래 서류·솔라피 계정 불필요)
   대표자생년월일          String?
   대표자신분증URL        String?
   통신서비스이용증명원URL String?

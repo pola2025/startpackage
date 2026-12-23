@@ -50,7 +50,7 @@ export type CoreInput = Record<string, unknown>;
 
 const SUBMISSION_FIELDS = new Set([
   "사업자등록증URL", "프로필사진URL", "브랜드명", "brandNameEnglish", "업종", "주소",
-  "메타광고관리자값", "네이버검색광고ID", "네이버검색광고PW", "네이버클라우드ID", "네이버클라우드PW",
+  "메타광고관리자값", "네이버검색광고ID", "네이버검색광고PW", "네이버클라우드ID", "네이버클라우드PW", "솔라피ID", "솔라피PW",
   "InstagramID", "InstagramPW", "GmailID", "GmailPW", "홈페이지스타일", "홈페이지컬러컨셉",
   "홈페이지제작방식", "아임웹ID", "아임웹PW", "아임웹관리자PW", "도메인주소", "도메인관리사이트",
   "도메인관리ID", "도메인관리PW", "해외결제카드앞면URL", "해외결제카드뒷면URL", "해외결제카드유효기간",

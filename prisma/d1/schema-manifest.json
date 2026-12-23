@@ -403,6 +403,20 @@
           "prismaRequired": false
         },
         {
+          "name": "솔라피ID",
+          "type": "String",
+          "array": false,
+          "nullable": true,
+          "prismaRequired": false
+        },
+        {
+          "name": "솔라피PW",
+          "type": "String",
+          "array": false,
+          "nullable": true,
+          "prismaRequired": false
+        },
+        {
           "name": "InstagramID",
           "type": "String",
           "array": false,

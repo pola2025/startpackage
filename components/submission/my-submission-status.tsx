@@ -580,12 +580,12 @@ export function MySubmissionStatus({
               value={submission.네이버검색광고PW}
             />
             <InfoRow
-              label="네이버클라우드 ID"
-              value={submission.네이버클라우드ID}
+              label="솔라피 ID"
+              value={submission.솔라피ID}
             />
             <InfoRow
-              label="네이버클라우드 PW"
-              value={submission.네이버클라우드PW}
+              label="솔라피 PW"
+              value={submission.솔라피PW}
             />
             <button
               onClick={() => onNavigateToSection("marketing")}

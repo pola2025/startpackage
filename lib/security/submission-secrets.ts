@@ -10,6 +10,7 @@ const SECRET_FIELDS = [
   "도메인관리PW",
   "네이버검색광고PW",
   "네이버클라우드PW",
+  "솔라피PW",
   "InstagramPW",
   "아임웹PW",
   "아임웹관리자PW",

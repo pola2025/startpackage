@@ -73,6 +73,8 @@ CREATE TABLE "submissions" (
   "네이버검색광고PW" TEXT,
   "네이버클라우드ID" TEXT,
   "네이버클라우드PW" TEXT,
+  "솔라피ID" TEXT,
+  "솔라피PW" TEXT,
   "InstagramID" TEXT,
   "InstagramPW" TEXT,
   "GmailID" TEXT,

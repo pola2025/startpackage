@@ -133,11 +133,16 @@ describe("smsUsage / smsChecklist", () => {
       "대표자신분증URL",
       "통신서비스이용증명원URL",
       "신용카드앞면URL",
-      "네이버클라우드ID",
-      "네이버클라우드PW",
+      "솔라피ID",
+      "솔라피PW",
     ]);
     expect(items[0].done).toBe(true);
     expect(items.slice(1).every((entry) => !entry.done)).toBe(true);
+  });
+
+  it("예전에 네이버클라우드 계정을 냈으면 계정 항목은 완료로 본다", () => {
+    const items = smsChecklist({ 문자발송사용여부: "사용", 네이버클라우드ID: "old", 네이버클라우드PW: "****" });
+    expect(items.filter((entry) => entry.key.startsWith("솔라피")).every((entry) => entry.done)).toBe(true);
   });
 });
 

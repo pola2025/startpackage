@@ -38,6 +38,8 @@ export const SUBMISSION_SLACK_FIELDS = [
   ["네이버검색광고PW", "네이버 검색광고 비밀번호"],
   ["네이버클라우드ID", "네이버 클라우드 ID"],
   ["네이버클라우드PW", "네이버 클라우드 비밀번호"],
+  ["솔라피ID", "솔라피 아이디"],
+  ["솔라피PW", "솔라피 비밀번호"],
   ["InstagramID", "Instagram ID"],
   ["InstagramPW", "Instagram 비밀번호"],
 ] as const;

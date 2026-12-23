@@ -263,8 +263,8 @@ export default function SubmissionPage() {
           const hasMarketing =
             data.네이버검색광고ID ||
             data.네이버검색광고PW ||
-            data.네이버클라우드ID ||
-            data.네이버클라우드PW ||
+            data.솔라피ID ||
+            data.솔라피PW ||
             data.InstagramID ||
             data.GmailID;
 
@@ -314,8 +314,8 @@ export default function SubmissionPage() {
       submission &&
       (submission.네이버검색광고ID ||
         submission.네이버검색광고PW ||
-        submission.네이버클라우드ID ||
-        submission.네이버클라우드PW ||
+        submission.솔라피ID ||
+        submission.솔라피PW ||
         submission.InstagramID ||
         submission.GmailID)
     );
@@ -2095,61 +2095,61 @@ export default function SubmissionPage() {
                   </div>
                 </details>
 
-                {/* 네이버 클라우드 */}
+                {/* 솔라피 */}
                 <details
                   className="rounded-lg border border-gray-200"
                   open={
                     !!(
-                      submission?.네이버클라우드ID ||
-                      submission?.네이버클라우드PW
+                      submission?.솔라피ID ||
+                      submission?.솔라피PW
                     )
                   }
                 >
                   <summary className="cursor-pointer px-4 py-2.5 flex items-center justify-between select-none list-none hover:bg-gray-50 rounded-lg">
                     <span className="text-sm font-semibold text-gray-800">
-                      네이버 클라우드
+                      솔라피
                     </span>
                     <span
-                      className={`text-xs px-2 py-0.5 rounded-full ${submission?.네이버클라우드ID ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-500"}`}
+                      className={`text-xs px-2 py-0.5 rounded-full ${submission?.솔라피ID ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-500"}`}
                     >
-                      {submission?.네이버클라우드ID ? "입력됨" : "미입력"}
+                      {submission?.솔라피ID ? "입력됨" : "미입력"}
                     </span>
                   </summary>
                   <div className="px-4 pb-4 pt-2 space-y-3 border-t border-gray-100">
                     <p className="text-xs text-gray-500 bg-gray-50 border-l-2 border-l-gray-300 pl-2 py-1">
                       <a
-                        href="https://www.ncloud.com/"
+                        href="https://console.solapi.com/signup"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="underline font-medium"
                       >
-                        네이버 클라우드 가입하기 →
+                        솔라피 가입하기 →
                       </a>{" "}
-                      가입 후 결제수단 등록 필요. 사업자 대표 명의 계정으로
-                      진행.
+                      대표자 명의로 본인인증과 사업자 정보 등록까지 마쳐
+                      주세요.
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="space-y-1">
-                        <Label htmlFor="네이버클라우드ID" className="text-xs">
+                        <Label htmlFor="솔라피ID" className="text-xs">
                           ID
                         </Label>
                         <Input
-                          id="네이버클라우드ID"
-                          name="네이버클라우드ID"
-                          defaultValue={submission?.네이버클라우드ID}
+                          id="솔라피ID"
+                          name="솔라피ID"
+                          defaultValue={submission?.솔라피ID}
                           disabled={!isEditingMarketing}
                           className="h-8 text-sm"
                         />
                       </div>
                       <div className="space-y-1">
-                        <Label htmlFor="네이버클라우드PW" className="text-xs">
+                        <Label htmlFor="솔라피PW" className="text-xs">
                           비밀번호
                         </Label>
                         <Input
-                          id="네이버클라우드PW"
-                          name="네이버클라우드PW"
+                          id="솔라피PW"
+                          name="솔라피PW"
                           type="password"
-                          defaultValue={submission?.네이버클라우드PW}
+                          defaultValue={submission?.솔라피PW}
                           disabled={!isEditingMarketing}
                           className="h-8 text-sm"
                         />

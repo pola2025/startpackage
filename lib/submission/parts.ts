@@ -119,8 +119,9 @@ export function smsChecklist(sub: Submission): PartItem[] {
     item(sub, "대표자신분증URL", "대표자 신분증"),
     item(sub, "통신서비스이용증명원URL", "통신서비스 이용증명원"),
     item(sub, "신용카드앞면URL", "신용카드 번호 면"),
-    item(sub, "네이버클라우드ID", "네이버클라우드 아이디"),
-    item(sub, "네이버클라우드PW", "네이버클라우드 비밀번호"),
+    // 솔라피로 바꾸기 전에 네이버클라우드 계정을 낸 사람은 낸 것으로 본다
+    { key: "솔라피ID", label: "솔라피 아이디", done: filled(sub?.솔라피ID) || filled(sub?.네이버클라우드ID) },
+    { key: "솔라피PW", label: "솔라피 비밀번호", done: filled(sub?.솔라피PW) || filled(sub?.네이버클라우드PW) },
   ];
 }
 
