@@ -1,7 +1,6 @@
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
-import { notificationManager } from "@/lib/notifications/notification-manager";
 import { z } from "zod";
 import { recordId } from "@/lib/validation/schemas";
 import { isD1RuntimeEnabled } from "@/lib/d1/runtime";
@@ -59,10 +58,6 @@ export async function POST(request: Request) {
         designThread?: { id?: string; status?: string; currentVersion?: number };
         message?: unknown;
       };
-      notificationManager.notifyUser(userId, {
-        type: "new_message",
-        data: { threadId: result.designThread?.id ?? "", count: 1, timestamp: new Date().toISOString() },
-      });
       return NextResponse.json({
         success: result.success ?? true,
         isNewWorkflow: result.isNewWorkflow ?? false,
@@ -231,17 +226,6 @@ export async function POST(request: Request) {
         },
       });
     }
-
-    // ✅ 실시간 알림 전송 (SSE) - "new_message" 타입으로 클라이언트 새로고침 트리거
-    console.log("[CREATE DESIGN THREAD] SSE 알림 전송 중...", userId);
-    notificationManager.notifyUser(userId, {
-      type: "new_message",
-      data: {
-        threadId: designThread.id,
-        count: 1,
-        timestamp: new Date().toISOString(),
-      },
-    });
 
     console.log("[CREATE DESIGN THREAD] 시안 쓰레드 생성 성공:", designThread.id);
 

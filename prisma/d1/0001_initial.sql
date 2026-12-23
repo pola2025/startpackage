@@ -15,7 +15,6 @@ CREATE TABLE "cohorts" (
   "updatedAt" INTEGER NOT NULL
 );
 
-CREATE INDEX "cohorts_isActive_idx" ON "cohorts" ("isActive");
 CREATE INDEX "cohorts_자료제출마감일_idx" ON "cohorts" ("자료제출마감일");
 
 CREATE TABLE "users" (
@@ -56,7 +55,6 @@ CREATE TABLE "users" (
 );
 
 CREATE INDEX "users_cohortId_idx" ON "users" ("cohortId");
-CREATE INDEX "users_email_idx" ON "users" ("email");
 CREATE INDEX "users_status_idx" ON "users" ("status");
 
 CREATE TABLE "submissions" (
@@ -175,7 +173,6 @@ CREATE TABLE "workflows" (
 );
 
 CREATE UNIQUE INDEX "workflows_userId_type_key_unique" ON "workflows" ("userId", "type");
-CREATE INDEX "workflows_userId_idx" ON "workflows" ("userId");
 CREATE INDEX "workflows_type_idx" ON "workflows" ("type");
 CREATE INDEX "workflows_status_idx" ON "workflows" ("status");
 
@@ -194,7 +191,6 @@ CREATE TABLE "design_threads" (
   FOREIGN KEY ("workflowId") REFERENCES "workflows" ("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
 
-CREATE INDEX "design_threads_status_idx" ON "design_threads" ("status");
 
 CREATE TABLE "design_final_files" (
   "id" TEXT PRIMARY KEY NOT NULL,
@@ -227,8 +223,6 @@ CREATE TABLE "design_thread_messages" (
   FOREIGN KEY ("threadId") REFERENCES "design_threads" ("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
 
-CREATE INDEX "design_thread_messages_threadId_idx" ON "design_thread_messages" ("threadId");
-CREATE INDEX "design_thread_messages_createdAt_idx" ON "design_thread_messages" ("createdAt");
 
 CREATE TABLE "workflow_logs" (
   "id" TEXT PRIMARY KEY NOT NULL,
@@ -243,8 +237,6 @@ CREATE TABLE "workflow_logs" (
   FOREIGN KEY ("workflowId") REFERENCES "workflows" ("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
 
-CREATE INDEX "workflow_logs_workflowId_idx" ON "workflow_logs" ("workflowId");
-CREATE INDEX "workflow_logs_createdAt_idx" ON "workflow_logs" ("createdAt");
 
 CREATE TABLE "design_history" (
   "id" TEXT PRIMARY KEY NOT NULL,
@@ -257,8 +249,6 @@ CREATE TABLE "design_history" (
   FOREIGN KEY ("workflowId") REFERENCES "workflows" ("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
 
-CREATE INDEX "design_history_workflowId_idx" ON "design_history" ("workflowId");
-CREATE INDEX "design_history_createdAt_idx" ON "design_history" ("createdAt");
 
 CREATE TABLE "notifications" (
   "id" TEXT PRIMARY KEY NOT NULL,
@@ -277,11 +267,6 @@ CREATE TABLE "notifications" (
   FOREIGN KEY ("userId") REFERENCES "users" ("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
 
-CREATE INDEX "notifications_userId_idx" ON "notifications" ("userId");
-CREATE INDEX "notifications_type_idx" ON "notifications" ("type");
-CREATE INDEX "notifications_channel_idx" ON "notifications" ("channel");
-CREATE INDEX "notifications_status_idx" ON "notifications" ("status");
-CREATE INDEX "notifications_sentAt_idx" ON "notifications" ("sentAt");
 
 CREATE TABLE "admins" (
   "id" TEXT PRIMARY KEY NOT NULL,
@@ -311,8 +296,6 @@ CREATE TABLE "admin_requests" (
   "updatedAt" INTEGER NOT NULL
 );
 
-CREATE INDEX "admin_requests_status_idx" ON "admin_requests" ("status");
-CREATE INDEX "admin_requests_email_idx" ON "admin_requests" ("email");
 
 CREATE TABLE "settings" (
   "id" TEXT PRIMARY KEY NOT NULL,
@@ -340,7 +323,6 @@ CREATE TABLE "marketing_extension_requests" (
 );
 
 CREATE INDEX "marketing_extension_requests_userId_idx" ON "marketing_extension_requests" ("userId");
-CREATE INDEX "marketing_extension_requests_status_idx" ON "marketing_extension_requests" ("status");
 CREATE INDEX "marketing_extension_requests_requestDate_idx" ON "marketing_extension_requests" ("requestDate");
 
 CREATE TABLE "education_access_events" (
@@ -363,7 +345,6 @@ CREATE TABLE "education_access_events" (
 CREATE INDEX "education_access_events_createdAt_id_idx" ON "education_access_events" ("createdAt", "id");
 CREATE INDEX "education_access_events_eventType_createdAt_id_idx" ON "education_access_events" ("eventType", "createdAt", "id");
 CREATE INDEX "education_access_events_userId_createdAt_id_idx" ON "education_access_events" ("userId", "createdAt", "id");
-CREATE INDEX "education_access_events_ipHash_createdAt_id_idx" ON "education_access_events" ("ipHash", "createdAt", "id");
 
 CREATE TABLE "education_extension_requests" (
   "id" TEXT PRIMARY KEY NOT NULL,
@@ -405,8 +386,6 @@ CREATE TABLE "education_rate_windows" (
   "updatedAt" INTEGER NOT NULL
 );
 
-CREATE INDEX "education_rate_windows_action_updatedAt_idx" ON "education_rate_windows" ("action", "updatedAt");
-CREATE INDEX "education_rate_windows_blockedUntil_idx" ON "education_rate_windows" ("blockedUntil");
 
 CREATE TABLE "communication_threads" (
   "id" TEXT PRIMARY KEY NOT NULL,
@@ -421,8 +400,6 @@ CREATE TABLE "communication_threads" (
   FOREIGN KEY ("userId") REFERENCES "users" ("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
 
-CREATE INDEX "communication_threads_userId_idx" ON "communication_threads" ("userId");
-CREATE INDEX "communication_threads_status_idx" ON "communication_threads" ("status");
 CREATE INDEX "communication_threads_lastReplyAt_idx" ON "communication_threads" ("lastReplyAt");
 
 CREATE TABLE "communication_messages" (
@@ -442,8 +419,6 @@ CREATE TABLE "communication_messages" (
   FOREIGN KEY ("threadId") REFERENCES "communication_threads" ("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
 
-CREATE INDEX "communication_messages_threadId_idx" ON "communication_messages" ("threadId");
-CREATE INDEX "communication_messages_createdAt_idx" ON "communication_messages" ("createdAt");
 
 CREATE TABLE "announcements" (
   "id" TEXT PRIMARY KEY NOT NULL,
@@ -458,7 +433,6 @@ CREATE TABLE "announcements" (
   "updatedAt" INTEGER NOT NULL
 );
 
-CREATE INDEX "announcements_published_idx" ON "announcements" ("published");
 CREATE INDEX "announcements_createdAt_idx" ON "announcements" ("createdAt");
 
 CREATE TABLE "content_tips" (
@@ -477,8 +451,6 @@ CREATE TABLE "content_tips" (
   "updatedAt" INTEGER NOT NULL
 );
 
-CREATE INDEX "content_tips_published_idx" ON "content_tips" ("published");
-CREATE INDEX "content_tips_category_idx" ON "content_tips" ("category");
 CREATE INDEX "content_tips_createdAt_idx" ON "content_tips" ("createdAt");
 
 CREATE TABLE "modal_dismissals" (
@@ -531,7 +503,6 @@ CREATE TABLE "system_alerts" (
 );
 
 CREATE INDEX "system_alerts_isActive_startDate_endDate_idx" ON "system_alerts" ("isActive", "startDate", "endDate");
-CREATE INDEX "system_alerts_priority_idx" ON "system_alerts" ("priority");
 
 CREATE TABLE "alert_dismissals" (
   "id" TEXT PRIMARY KEY NOT NULL,
@@ -561,7 +532,6 @@ CREATE TABLE "ad_automation_history" (
 );
 
 CREATE INDEX "ad_automation_history_userId_idx" ON "ad_automation_history" ("userId");
-CREATE INDEX "ad_automation_history_createdAt_idx" ON "ad_automation_history" ("createdAt");
 
 CREATE TABLE "ad_automation_payments" (
   "id" TEXT PRIMARY KEY NOT NULL,
@@ -582,8 +552,6 @@ CREATE TABLE "ad_automation_payments" (
 );
 
 CREATE INDEX "ad_automation_payments_userId_idx" ON "ad_automation_payments" ("userId");
-CREATE INDEX "ad_automation_payments_paymentDate_idx" ON "ad_automation_payments" ("paymentDate");
-CREATE INDEX "ad_automation_payments_status_idx" ON "ad_automation_payments" ("status");
 
 CREATE TABLE "submission_change_logs" (
   "id" TEXT PRIMARY KEY NOT NULL,
@@ -626,7 +594,6 @@ CREATE TABLE "cohort_reminders" (
 
 CREATE UNIQUE INDEX "cohort_reminders_cohortId_kind_phone_key_unique" ON "cohort_reminders" ("cohortId", "kind", "phone");
 
-CREATE INDEX "users_cohort_status_created_id_keyset" ON "users" ("cohortId", "status", "createdAt", "id");
 CREATE INDEX "workflows_user_status_created_id_keyset" ON "workflows" ("userId", "status", "createdAt", "id");
 CREATE INDEX "workflow_logs_workflow_created_id_keyset" ON "workflow_logs" ("workflowId", "createdAt", "id");
 CREATE INDEX "design_history_workflow_created_id_keyset" ON "design_history" ("workflowId", "createdAt", "id");

@@ -1,4 +1,4 @@
-import { cleanup, render, waitFor } from "@testing-library/react";
+import { act, cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -19,7 +19,7 @@ vi.mock("@/components/ui/design-confirmation-modal", () => ({
   DesignConfirmationModal: () => null,
 }));
 vi.mock("@/components/ui/message-notification-modal", () => ({
-  MessageNotificationModal: () => null,
+  MessageNotificationModal: () => <p>새 답변 모달</p>,
 }));
 vi.mock("@/components/ui/system-alert-modal", () => ({
   SystemAlertModal: () => null,
@@ -38,13 +38,6 @@ vi.mock("@/components/ui/support-contact-notice", () => ({
 
 import UserLayout from "./layout";
 
-class FakeEventSource {
-  onopen: (() => void) | null = null;
-  onmessage: ((event: { data: string }) => void) | null = null;
-  onerror: (() => void) | null = null;
-  close() {}
-}
-
 function visit(pathname: string, search = "") {
   mocks.pathname = pathname;
   window.history.pushState({}, "", `${pathname}${search}`);
@@ -58,7 +51,6 @@ describe("UserLayout", () => {
       "fetch",
       vi.fn(async () => Response.json({ unreadCount: 0, workflows: [] })),
     );
-    vi.stubGlobal("EventSource", FakeEventSource);
     vi.spyOn(console, "log").mockImplementation(() => {});
   });
 
@@ -109,5 +101,23 @@ describe("UserLayout", () => {
     view.rerender(<UserLayout>내용</UserLayout>);
     await waitFor(() => expect(mocks.router.push).toHaveBeenCalledWith("/"));
     expect(mocks.router.push).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows the reply modal only when the unread count rises", async () => {
+    visit("/dashboard");
+    mocks.session = { data: { user: { name: "수강생" } }, status: "authenticated" };
+    let unread = 2;
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ unreadCount: unread, workflows: [] })));
+    const view = render(<UserLayout>내용</UserLayout>);
+    const checked = () =>
+      vi.mocked(fetch).mock.calls.filter(([url]) => url === "/api/communication/unread-count").length;
+    await waitFor(() => expect(checked()).toBe(1));
+    await act(async () => {});
+    expect(view.queryByText("새 답변 모달")).toBeNull();
+
+    unread = 3;
+    act(() => void document.dispatchEvent(new Event("visibilitychange")));
+    expect(await view.findByText("새 답변 모달")).toBeInTheDocument();
+    expect(checked()).toBe(2);
   });
 });

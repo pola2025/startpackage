@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   callDataService: vi.fn(),
-  notifyUser: vi.fn(),
   sendEmail: vi.fn(),
 }));
 
@@ -24,9 +23,6 @@ vi.mock("@/lib/d1/service-client", () => {
   }
   return { callDataService: mocks.callDataService, DataServiceRequestError };
 });
-vi.mock("@/lib/notifications/notification-manager", () => ({
-  notificationManager: { notifyUser: mocks.notifyUser },
-}));
 vi.mock("@/lib/email/resendClient", () => ({
   sendEmail: mocks.sendEmail,
   getAdminMessageEmailHTML: () => "<p>안내</p>",
@@ -68,13 +64,6 @@ describe("POST /api/admin/communication/create-thread with D1 runtime", () => {
     const response = await create();
 
     expect(response.status).toBe(200);
-    expect(mocks.notifyUser).toHaveBeenCalledWith(
-      userId,
-      expect.objectContaining({
-        type: "new_message",
-        data: expect.objectContaining({ threadId: "thread-1" }),
-      }),
-    );
     expect(mocks.sendEmail).toHaveBeenCalledWith(
       expect.objectContaining({
         to: "member@test.invalid",
@@ -94,7 +83,6 @@ describe("POST /api/admin/communication/create-thread with D1 runtime", () => {
     const response = await create();
 
     expect(response.status).toBe(200);
-    expect(mocks.notifyUser).toHaveBeenCalledTimes(1);
     expect(mocks.sendEmail).not.toHaveBeenCalled();
   });
 });

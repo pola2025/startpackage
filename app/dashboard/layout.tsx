@@ -24,6 +24,7 @@ import {
   GuideVideoDialog,
 } from "@/components/ui/guide-video-notice";
 import type { MetaSetupStage } from "@/lib/submission/parts";
+import { usePolling } from "@/hooks/use-polling";
 
 export default function UserLayout({
   children,
@@ -43,19 +44,22 @@ export default function UserLayout({
   );
   // 로그인한 적이 있으면 로그아웃·세션 만료이므로 돌아갈 화면을 남기지 않는다.
   const wasAuthenticated = useRef(false);
-  const eventSourceRef = useRef<EventSource | null>(null);
+  const lastUnreadRef = useRef<number | null>(null);
 
-  // 미확인 메시지 가져오기
+  // 미확인 메시지 가져오기. 지난번보다 늘었으면 새 답변이 온 것이다
   const fetchUnreadCount = async () => {
-    try {
-      const response = await fetch("/api/communication/unread-count");
-      if (response.ok) {
-        const data = await response.json();
-        setUnreadCount(data.unreadCount);
-      }
-    } catch (error) {
-      console.error("Failed to fetch unread count:", error);
+    const response = await fetch("/api/communication/unread-count");
+    if (!response.ok) return false;
+    const count = Number((await response.json()).unreadCount) || 0;
+    const arrived = lastUnreadRef.current !== null && count > lastUnreadRef.current;
+    lastUnreadRef.current = count;
+    setUnreadCount(count);
+    if (arrived) {
+      if (window.location.pathname.includes("/communication"))
+        window.dispatchEvent(new Event("communication-new-message"));
+      else setShowNotificationModal(true);
     }
+    return true;
   };
 
   // 시안 검토 요청 개수 가져오기
@@ -94,6 +98,17 @@ export default function UserLayout({
     return () => window.removeEventListener("meta-setup-updated", onUpdated);
   }, [status, userRole]);
 
+  const isStudent = status === "authenticated" && userRole !== "admin";
+  usePolling(fetchUnreadCount, 60_000, isStudent);
+
+  // 문의를 읽으면 배지를 바로 맞춘다
+  useEffect(() => {
+    if (!isStudent) return;
+    const onRead = () => void fetchUnreadCount().catch(() => {});
+    window.addEventListener("communication-read", onRead);
+    return () => window.removeEventListener("communication-read", onRead);
+  }, [isStudent]);
+
   useEffect(() => {
     if (status === "authenticated") wasAuthenticated.current = true;
     if (status === "unauthenticated") {
@@ -105,51 +120,9 @@ export default function UserLayout({
     ) {
       router.push("/admin");
     } else if (status === "authenticated") {
-      // 초기 데이터 가져오기
-      fetchUnreadCount();
       fetchPendingDesignCount();
-
-      // SSE 는 끊겼을 때만 화면 이동 시 다시 연결한다
-      if (
-        eventSourceRef.current &&
-        eventSourceRef.current.readyState !== EventSource.CLOSED
-      ) {
-        return;
-      }
-      const eventSource = new EventSource("/api/notifications/stream");
-      eventSourceRef.current = eventSource;
-
-      eventSource.onopen = () => {
-        console.log("✅ SSE 연결 성공");
-      };
-
-      eventSource.onmessage = (event) => {
-        try {
-          const data = JSON.parse(event.data);
-          console.log("📩 SSE 이벤트 수신:", data);
-
-          if (data.type === "new_message") {
-            // 배지 카운트 새로고침
-            fetchUnreadCount();
-
-            // 문의하기 페이지가 아닌 경우에만 모달 표시
-            if (!window.location.pathname.includes("/communication")) {
-              setShowNotificationModal(true);
-            }
-          }
-        } catch (error) {
-          console.error("SSE 메시지 파싱 실패:", error);
-        }
-      };
-
-      eventSource.onerror = (error) => {
-        console.error("❌ SSE 연결 오류:", error);
-        eventSource.close();
-      };
     }
   }, [status, userRole, router, pathname]);
-
-  useEffect(() => () => eventSourceRef.current?.close(), []);
 
   if (status === "loading") {
     return (
@@ -181,11 +154,11 @@ export default function UserLayout({
       {/* 시안 확인 자동 모달 */}
       <DesignConfirmationModal />
 
-      {/* 메시지 알림 모달 - SSE로 제어 */}
+      {/* 새 답변 알림 모달 */}
       {showNotificationModal && (
         <MessageNotificationModal
           onRead={() => {
-            fetchUnreadCount();
+            void fetchUnreadCount().catch(() => {});
             setShowNotificationModal(false);
           }}
           onClose={() => setShowNotificationModal(false)}

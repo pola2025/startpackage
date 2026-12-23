@@ -35,7 +35,6 @@ model Cohort {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([isActive])
   @@index([자료제출마감일])
   @@map("cohorts")
 }
@@ -122,7 +121,6 @@ model User {
   updatedAt DateTime @updatedAt
 
   @@index([cohortId])
-  @@index([email])
   @@index([status])
   @@map("users")
 }
@@ -321,7 +319,6 @@ model Workflow {
   updatedAt DateTime @updatedAt
 
   @@unique([userId, type])
-  @@index([userId])
   @@index([type])
   @@index([status])
   @@map("workflows")
@@ -360,7 +357,6 @@ model DesignThread {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([status])
   @@map("design_threads")
 }
 
@@ -418,8 +414,6 @@ model DesignThreadMessage {
 
   createdAt DateTime @default(now())
 
-  @@index([threadId])
-  @@index([createdAt])
   @@map("design_thread_messages")
 }
 
@@ -448,8 +442,6 @@ model WorkflowLog {
 
   createdAt DateTime @default(now())
 
-  @@index([workflowId])
-  @@index([createdAt])
   @@map("workflow_logs")
 }
 
@@ -469,8 +461,6 @@ model DesignHistory {
 
   createdAt DateTime @default(now())
 
-  @@index([workflowId])
-  @@index([createdAt])
   @@map("design_history")
 }
 
@@ -503,11 +493,6 @@ model Notification {
   sentAt    DateTime @default(now())
   createdAt DateTime @default(now())
 
-  @@index([userId])
-  @@index([type])
-  @@index([channel])
-  @@index([status])
-  @@index([sentAt])
   @@map("notifications")
 }
 
@@ -557,8 +542,6 @@ model AdminRequest {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([status])
-  @@index([email])
   @@map("admin_requests")
 }
 
@@ -609,7 +592,6 @@ model MarketingExtensionRequest {
   updatedAt DateTime @updatedAt
 
   @@index([userId])
-  @@index([status])
   @@index([requestDate])
   @@map("marketing_extension_requests")
 }
@@ -638,7 +620,6 @@ model EducationAccessEvent {
   @@index([createdAt, id])
   @@index([eventType, createdAt, id])
   @@index([userId, createdAt, id])
-  @@index([ipHash, createdAt, id])
   @@map("education_access_events")
 }
 
@@ -684,8 +665,6 @@ model EducationRateWindow {
   blockedUntil    DateTime?
   updatedAt       DateTime @updatedAt
 
-  @@index([action, updatedAt])
-  @@index([blockedUntil])
   @@map("education_rate_windows")
 }
 
@@ -716,8 +695,6 @@ model CommunicationThread {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([userId])
-  @@index([status])
   @@index([lastReplyAt])
   @@map("communication_threads")
 }
@@ -750,8 +727,6 @@ model CommunicationMessage {
 
   createdAt DateTime @default(now())
 
-  @@index([threadId])
-  @@index([createdAt])
   @@map("communication_messages")
 }
 
@@ -780,7 +755,6 @@ model Announcement {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([published])
   @@index([createdAt])
   @@map("announcements")
 }
@@ -817,8 +791,6 @@ model ContentTip {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([published])
-  @@index([category]) // 카테고리별 조회 최적화
   @@index([createdAt])
   @@map("content_tips")
 }
@@ -927,7 +899,6 @@ model SystemAlert {
   updatedAt DateTime @updatedAt
 
   @@index([isActive, startDate, endDate])
-  @@index([priority])
   @@map("system_alerts")
 }
 
@@ -979,7 +950,6 @@ model AdAutomationHistory {
   createdAt DateTime @default(now())
 
   @@index([userId])
-  @@index([createdAt])
   @@map("ad_automation_history")
 }
 
@@ -1016,8 +986,6 @@ model AdAutomationPayment {
   updatedAt DateTime @updatedAt
 
   @@index([userId])
-  @@index([paymentDate])
-  @@index([status])
   @@map("ad_automation_payments")
 }
 

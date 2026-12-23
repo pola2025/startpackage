@@ -40,7 +40,9 @@ export async function POST(request: NextRequest) {
       const results: { userName: string; types: string[]; success: boolean; error?: string }[] = [];
       let successCount = 0;
       let failedCount = 0;
-      const followUps: Promise<void>[] = [];
+      let recordFailed = 0;
+      // 발송 결과는 함께 기다리되 저장은 한 건씩 한다. 한꺼번에 저장하면 데이터 서비스가 몰려 기록이 빠질 수 있다
+      let records = Promise.resolve();
       for (const item of data) {
         try {
           const result = await callDataService<{ user: { id: string; 이름: string; 연락처: string | null }; workflows: Array<Record<string, unknown>> }>("admin-notifications/grouped-design-data", { adminId, userId: item.userId, workflowIds: item.workflowIds });
@@ -50,12 +52,24 @@ export async function POST(request: NextRequest) {
           const message = types.length === 1 ? `[스타트패키지]\n\n${result.user.이름}님, ${types[0]} 디자인 시안이 업로드되었습니다.\n\n확인 부탁드립니다.` : `[스타트패키지]\n\n${result.user.이름}님, 디자인 시안이 업로드되었습니다.\n\n▶ 완료된 시안\n${types.map((t) => `- ${t}`).join("\n")}\n\n확인 부탁드립니다.`;
           const adminFrom = getSenderPhoneByAdmin(session.user?.email);
           const sent = await sendMemberNotice({ to: result.user.연락처, alimtalk: designReadyTemplate({ name: result.user.이름 || "회원", items: types }), sms: { content: message, from: adminFrom, forceLms: true } });
-          followUps.push(resolveNoticeOutcome(sent).then(async (outcome) => { await recordMemberNotice({ adminId, userId: result.user.id, type: "시안완료", title: "[스타트패키지] 시안 완료 알림", message, sentByName: (session.user as any).name || "관리자", send: sent, outcome }); await logOutboundNotice({ userId: result.user.id, notice: "시안 완료·확정 요청 안내", channel: outcome.channel, note: outcome.note, items: types, sentByName: (session.user as any).name || "관리자" }); }).catch((error) => console.error("발송 기록 실패:", error)));
+          const outcome = resolveNoticeOutcome(sent);
+          outcome.catch(() => {});
+          const sentByName = (session.user as any).name || "관리자";
+          records = records.then(async () => {
+            try {
+              const resolved = await outcome;
+              await recordMemberNotice({ adminId, userId: result.user.id, type: "시안완료", title: "[스타트패키지] 시안 완료 알림", message, sentByName, send: sent, outcome: resolved });
+              await logOutboundNotice({ userId: result.user.id, notice: "시안 완료·확정 요청 안내", channel: resolved.channel, note: resolved.note, items: types, sentByName });
+            } catch (error) {
+              recordFailed++;
+              console.error("발송 기록 실패:", error);
+            }
+          });
           successCount++; results.push({ userName: result.user.이름, types, success: true });
         } catch (error) { failedCount++; results.push({ userName: "처리 중 오류", types: [], success: false, error: "LMS 발송 실패" }); console.error("LMS 발송 실패:", error); }
       }
-      await Promise.all(followUps);
-      return NextResponse.json({ success: successCount, failed: failedCount, details: results });
+      await records;
+      return NextResponse.json({ success: successCount, failed: failedCount, recordFailed, details: results });
     }
 
     const results: {

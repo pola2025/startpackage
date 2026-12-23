@@ -1,7 +1,6 @@
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
-import { notificationManager } from "@/lib/notifications/notification-manager";
 import { z } from "zod";
 import { recordId } from "@/lib/validation/schemas";
 import { sendEmail, getAdminMessageEmailHTML } from "@/lib/email/resendClient";
@@ -40,17 +39,6 @@ async function notifyNewAdminThread(input: {
   content: string;
 }) {
   const { userId, userName, email, threadId, title, category, content } = input;
-
-  // ✅ 실시간 알림 전송 (SSE)
-  console.log("[CREATE THREAD] SSE 알림 전송 중...", userId);
-  notificationManager.notifyUser(userId, {
-    type: "new_message",
-    data: {
-      threadId,
-      count: 1,
-      timestamp: new Date().toISOString(),
-    },
-  });
 
   // ✅ 이메일 알림 발송 (새 스레드 생성 시에만, 서비스 알림이므로 수신동의 무관)
   if (email) {

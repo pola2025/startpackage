@@ -273,6 +273,19 @@ function UserCommunicationContent() {
   const selectedThreadIdRef = useRef<string | null>(null);
   selectedThreadIdRef.current = selectedThread?.id ?? null;
 
+  const markRead = async (threadId: string) => {
+    try {
+      await fetch("/api/communication/mark-read", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ threadId }),
+      });
+      window.dispatchEvent(new Event("communication-read"));
+    } catch (error) {
+      console.error("Failed to mark as read:", error);
+    }
+  };
+
   const fetchThreads = async () => {
     try {
       setLoading(true);
@@ -349,16 +362,7 @@ function UserCommunicationContent() {
     setLastMessageCount(messages.length);
     setNewMessageAlert(false);
 
-    // 읽음 처리
-    try {
-      await fetch("/api/communication/mark-read", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ threadId: thread.id }),
-      });
-    } catch (error) {
-      console.error("Failed to mark as read:", error);
-    }
+    await markRead(thread.id);
   };
 
   const loadMoreMessages = async () => {
@@ -394,31 +398,14 @@ function UserCommunicationContent() {
   useEffect(() => {
     fetchThreads();
 
-    // ✅ SSE 연결로 실시간 스레드 업데이트
-    const eventSource = new EventSource("/api/notifications/stream");
-
-    eventSource.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-
-        if (data.type === "new_message") {
-          console.log("📩 새 메시지 도착, 스레드 목록 새로고침");
-          fetchThreads(); // 스레드 목록 자동 새로고침
-        }
-      } catch (error) {
-        console.error("SSE 메시지 파싱 실패:", error);
-      }
+    // 레이아웃이 새 답변을 확인하면 목록을 다시 받고, 열어 둔 문의는 읽은 것으로 처리한다
+    const onNewMessage = async () => {
+      await fetchThreads();
+      if (selectedThreadIdRef.current) await markRead(selectedThreadIdRef.current);
     };
-
-    eventSource.onerror = (error) => {
-      console.error("❌ SSE 연결 오류:", error);
-      eventSource.close();
-    };
-
-    return () => {
-      console.log("🔌 문의하기 페이지 SSE 연결 종료");
-      eventSource.close();
-    };
+    window.addEventListener("communication-new-message", onNewMessage);
+    return () =>
+      window.removeEventListener("communication-new-message", onNewMessage);
   }, []);
 
   const handleFileUpload = async (file: File, isNewThread: boolean = false) => {

@@ -191,7 +191,6 @@ def generate(source: str) -> str:
         lines.append("")
 
     keyset_indexes = [
-        ("users", "users_cohort_status_created_id_keyset", ["cohortId", "status", "createdAt", "id"]),
         ("workflows", "workflows_user_status_created_id_keyset", ["userId", "status", "createdAt", "id"]),
         ("workflow_logs", "workflow_logs_workflow_created_id_keyset", ["workflowId", "createdAt", "id"]),
         ("design_history", "design_history_workflow_created_id_keyset", ["workflowId", "createdAt", "id"]),

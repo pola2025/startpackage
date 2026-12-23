@@ -1,7 +1,6 @@
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
-import { notificationManager } from "@/lib/notifications/notification-manager";
 import { isD1RuntimeEnabled } from "@/lib/d1/runtime";
 import { callDataService } from "@/lib/d1/service-client";
 import { dataServiceErrorResponse } from "@/lib/d1/route-errors";
@@ -27,17 +26,6 @@ async function notifyAdminReply(input: {
   } = input;
   const escapeHtml = (text: string) =>
     text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-  // ✅ 실시간 알림 전송 (SSE)
-  console.log("[REPLY API] SSE 알림 전송 중...", userId);
-  notificationManager.notifyUser(userId, {
-    type: "new_message",
-    data: {
-      threadId,
-      count: 1,
-      timestamp: new Date().toISOString(),
-    },
-  });
 
   // 사용자에게 텔레그램 알림
   try {

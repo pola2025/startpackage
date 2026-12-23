@@ -5,7 +5,6 @@ const mocks = vi.hoisted(() => {
   process.env.TELEGRAM_WEBHOOK_SECRET = "telegram-reply-test-secret";
   return {
     callDataService: vi.fn(),
-    notifyUser: vi.fn(),
     postMessage: vi.fn(),
     fetch: vi.fn(),
   };
@@ -24,9 +23,6 @@ vi.mock("@/lib/d1/service-client", () => {
   }
   return { callDataService: mocks.callDataService, DataServiceRequestError };
 });
-vi.mock("@/lib/notifications/notification-manager", () => ({
-  notificationManager: { notifyUser: mocks.notifyUser },
-}));
 vi.mock("@/lib/notification/slackClient", () => ({
   postMessage: mocks.postMessage,
 }));
@@ -78,10 +74,6 @@ describe("POST /api/admin/communication/telegram-reply with D1 runtime", () => {
       success: true,
       message: { id: "message-1" },
     });
-    expect(mocks.notifyUser).toHaveBeenCalledWith(
-      "user-1",
-      expect.objectContaining({ type: "new_message" }),
-    );
     const [url, init] = mocks.fetch.mock.calls[0] as [string, { body: string }];
     expect(url).toContain("api.telegram.org");
     expect(JSON.parse(init.body)).toMatchObject({ chat_id: "tg-1" });
@@ -98,6 +90,5 @@ describe("POST /api/admin/communication/telegram-reply with D1 runtime", () => {
 
     expect(response.status).toBe(401);
     expect(mocks.callDataService).not.toHaveBeenCalled();
-    expect(mocks.notifyUser).not.toHaveBeenCalled();
   });
 });

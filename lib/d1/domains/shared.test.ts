@@ -153,7 +153,17 @@ describe("shared D1 operations", () => {
     const retryPage = await sharedOperation(db, "scheduled-notification-page", { pageSize: 1, cursorSecret: secret, fanoutKey: "tip-retry", leaseToken: "lease-retry" }) as { items: Array<{ id: string }> };
     await sharedOperation(db, "scheduled-notification-deliveries", { fanoutKey: "tip-retry", leaseToken: "lease-retry", deliveries: [{ userId: retryPage.items[0].id, status: "pending" }] });
     await sharedOperation(db, "scheduled-notification-advance", { fanoutKey: "tip-retry", leaseToken: "lease-retry", completed: false });
-    const retried = await sharedOperation(db, "scheduled-notification-page", { pageSize: 1, cursorSecret: secret, fanoutKey: "tip-retry", leaseToken: "lease-retry" }) as { items: Array<{ id: string }> };
-    expect(retried.items[0].id).toBe(retryPage.items[0].id);
+    // 실패한 사람이 있어도 처음 받는 사람이 먼저다
+    const retryInput = { cursorSecret: secret, fanoutKey: "tip-retry", leaseToken: "lease-retry" };
+    const next = await sharedOperation(db, "scheduled-notification-page", { ...retryInput, pageSize: 1 }) as typeof retryPage;
+    expect(next.items[0].id).not.toBe(retryPage.items[0].id);
+
+    // 방금 실패한 사람은 건너뛰고 남은 사람이 있다고 알린 뒤, 한 시간이 지나면 다시 보낸다
+    sqlite.exec("DELETE FROM users WHERE id LIKE 'user-%' AND id <> '" + retryPage.items[0].id + "'");
+    sqlite.exec("UPDATE users SET 콘텐츠팁이메일수신 = 0 WHERE id <> '" + retryPage.items[0].id + "'");
+    expect(await sharedOperation(db, "scheduled-notification-page", { ...retryInput, pageSize: 50 })).toMatchObject({ items: [], hasMore: true });
+    const retried = await sharedOperation(db, "scheduled-notification-page", { ...retryInput, pageSize: 50, now: Date.now() + 61 * 60_000 }) as { items: Array<{ id: string }>; hasMore: boolean };
+    expect(retried.items.map((item) => item.id)).toEqual([retryPage.items[0].id]);
+    expect(retried.hasMore).toBe(false);
   });
 });

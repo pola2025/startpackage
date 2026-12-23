@@ -276,11 +276,7 @@ async function scheduledNotificationPage(db: Database, input: SharedInput): Prom
   if (progress?.completed) return { items: [], completed: true, hasMore: false };
   if (!progress || progress.leaseToken !== leaseToken) throw new DataServiceError(409, "Fanout lease unavailable");
   const cursor = typeof progress?.cursor === "string" ? progress.cursor : undefined;
-  const pendingRows = await all(db, `SELECT u."id", u."이름", u."email", u."연락처", u."cohortId", u."SMS수신동의", u."이메일수신동의"
-    FROM "notification_fanout_deliveries" d INNER JOIN "users" u ON u."id" = d."userId"
-    WHERE d."fanoutKey" = ? AND d."status" = 'pending' AND u."콘텐츠팁이메일수신" = 1 AND COALESCE(u."email", '') <> ''
-    ORDER BY d."userId" ASC LIMIT ?`, [fanoutKey, size]);
-  const freshSize = Math.max(0, size - pendingRows.length);
+  // 처음 받는 사람을 먼저 보낸다. 실패한 사람이 쌓여도 새로 받을 사람이 밀리지 않는다
   const freshValues: SqlValue[] = [1];
   let continuation = 'WHERE u."콘텐츠팁이메일수신" = ? AND COALESCE(u."email", \'\') <> \'\' AND d."userId" IS NULL';
   if (cursor) {
@@ -293,10 +289,20 @@ async function scheduledNotificationPage(db: Database, input: SharedInput): Prom
   const freshRows = await all(db, `SELECT u."id", u."이름", u."email", u."연락처", u."cohortId", u."SMS수신동의", u."이메일수신동의"
     FROM "users" u LEFT JOIN "notification_fanout_deliveries" d
       ON d."fanoutKey" = ? AND d."userId" = u."id"
-    ${continuation} ORDER BY u."id" ASC LIMIT ?`, [fanoutKey, ...freshValues, freshSize + 1]);
-  const freshItems = freshRows.slice(0, freshSize).map((row) => decodeRow("users", row));
-  const hasMore = freshRows.length > freshSize;
-  const items = [...pendingRows.map((row) => decodeRow("users", row)), ...freshItems];
+    ${continuation} ORDER BY u."id" ASC LIMIT ?`, [fanoutKey, ...freshValues, size + 1]);
+  const freshItems = freshRows.slice(0, size).map((row) => decodeRow("users", row));
+  // 남는 자리는 오래전에 실패한 사람부터 다시 보낸다. 한 시간 안에 시도한 사람은 이번에 건너뛴다
+  const retrySize = size - freshItems.length;
+  const pendingRows = await all(db, `SELECT u."id", u."이름", u."email", u."연락처", u."cohortId", u."SMS수신동의", u."이메일수신동의", d."updatedAt" AS "triedAt"
+    FROM "notification_fanout_deliveries" d INNER JOIN "users" u ON u."id" = d."userId"
+    WHERE d."fanoutKey" = ? AND d."status" = 'pending' AND u."콘텐츠팁이메일수신" = 1 AND COALESCE(u."email", '') <> ''
+    ORDER BY d."updatedAt" ASC, d."userId" ASC LIMIT ?`, [fanoutKey, retrySize + 1]);
+  const retryBefore = now(input) - 60 * 60_000;
+  const retryItems = pendingRows.slice(0, retrySize)
+    .filter((row) => Number(row.triedAt) <= retryBefore)
+    .map(({ triedAt: _triedAt, ...row }) => decodeRow("users", row));
+  const hasMore = freshRows.length > size || pendingRows.length > retryItems.length;
+  const items = [...freshItems, ...retryItems];
   if (items.length) {
     const timestamp = now(input);
     await db.batch(items.map((item) => db.prepare(`INSERT OR IGNORE INTO "notification_fanout_deliveries"

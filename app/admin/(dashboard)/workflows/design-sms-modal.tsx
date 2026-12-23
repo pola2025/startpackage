@@ -52,6 +52,7 @@ export default function DesignSMSModal({
   const [result, setResult] = useState<{
     success: number;
     failed: number;
+    recordFailed?: number;
     details: { userName: string; types: string[]; success: boolean; error?: string }[];
   } | null>(null);
 
@@ -217,6 +218,12 @@ export default function DesignSMSModal({
               <p className="text-gray-600 mt-1">
                 성공 {result.success}건 / 실패 {result.failed}건
               </p>
+              {!!result.recordFailed && (
+                <p className="mt-1 text-sm text-red-600">
+                  문자는 보냈지만 {result.recordFailed}건은 발송 기록을 남기지
+                  못했습니다. 다시 보내지 마세요.
+                </p>
+              )}
             </div>
 
             <ScrollArea className="h-[200px]">

@@ -15,17 +15,10 @@ vi.mock("@/hooks/use-media-query", () => ({ useIsMobile: () => false }));
 
 import UserCommunicationPage from "./page";
 
-class FakeEventSource {
-  onmessage: ((event: MessageEvent) => void) | null = null;
-  onerror: ((event: Event) => void) | null = null;
-  close() {}
-}
-
 describe("UserCommunicationPage entry links", () => {
   beforeEach(() => {
     navigation.search = "";
     navigation.router.replace.mockClear();
-    vi.stubGlobal("EventSource", FakeEventSource);
     vi.stubGlobal(
       "fetch",
       vi.fn(async () => new Response(JSON.stringify({ items: [] }))),

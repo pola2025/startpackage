@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   callDataService: vi.fn(),
-  notifyUser: vi.fn(),
   sendTelegramMessage: vi.fn(),
   sendInquiryTelegramMessage: vi.fn(),
   postMessage: vi.fn(),
@@ -26,9 +25,6 @@ vi.mock("@/lib/d1/service-client", () => {
   }
   return { callDataService: mocks.callDataService, DataServiceRequestError };
 });
-vi.mock("@/lib/notifications/notification-manager", () => ({
-  notificationManager: { notifyUser: mocks.notifyUser },
-}));
 vi.mock("@/lib/notification/telegramClient", () => ({
   sendTelegramMessage: mocks.sendTelegramMessage,
   sendInquiryTelegramMessage: mocks.sendInquiryTelegramMessage,
@@ -77,13 +73,6 @@ describe("POST /api/admin/communication/reply with D1 runtime", () => {
       success: true,
       message: { id: "message-1" },
     });
-    expect(mocks.notifyUser).toHaveBeenCalledWith(
-      "user-1",
-      expect.objectContaining({
-        type: "new_message",
-        data: expect.objectContaining({ threadId: "thread-1" }),
-      }),
-    );
     expect(mocks.sendTelegramMessage).toHaveBeenCalledWith(
       expect.stringContaining("시안 문의"),
       "tg-1",
@@ -114,7 +103,6 @@ describe("POST /api/admin/communication/reply with D1 runtime", () => {
     await reply();
 
     expect(mocks.sendTelegramMessage).not.toHaveBeenCalled();
-    expect(mocks.notifyUser).toHaveBeenCalledTimes(1);
   });
 
   it("saves the reply without notifying when the data service returns no notify context", async () => {
@@ -126,7 +114,6 @@ describe("POST /api/admin/communication/reply with D1 runtime", () => {
     const response = await reply();
 
     expect(response.status).toBe(200);
-    expect(mocks.notifyUser).not.toHaveBeenCalled();
     expect(mocks.postMessage).not.toHaveBeenCalled();
   });
 });

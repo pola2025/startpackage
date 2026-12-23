@@ -1,6 +1,5 @@
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
-import { notificationManager } from "@/lib/notifications/notification-manager";
 import { timingSafeEqual } from "crypto";
 import { isD1RuntimeEnabled } from "@/lib/d1/runtime";
 import { callDataService } from "@/lib/d1/service-client";
@@ -18,16 +17,6 @@ async function notifyTelegramReply(input: {
   content: string;
 }) {
   const { threadId, userId, title, userName, telegramChatId, content } = input;
-
-  // SSE 알림 전송
-  notificationManager.notifyUser(userId, {
-    type: "new_message",
-    data: {
-      threadId,
-      count: 1,
-      timestamp: new Date().toISOString(),
-    },
-  });
 
   // 사용자에게 텔레그램 알림 (telegramChatId가 있는 경우) - 문의하기 전용 봇 사용
   if (telegramChatId) {

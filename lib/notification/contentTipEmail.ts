@@ -35,6 +35,8 @@ async function sendD1Notifications(tip: ContentTip, requestedLeaseToken?: string
       nextCursor?: string;
       hasMore: boolean;
     }>("shared-domain/scheduled-notification-page", { fanoutKey: tip.id, leaseToken, pageSize: 50 });
+    // 남은 사람이 모두 방금 실패한 사람이면 다음 예약 실행에서 다시 보낸다
+    if (!page.items.length && page.hasMore) break;
     const results = await Promise.allSettled(page.items.map(async (user) => {
       const sent = await sendEmail({
         to: user.email,
@@ -68,7 +70,7 @@ async function sendD1Notifications(tip: ContentTip, requestedLeaseToken?: string
     });
     pages += 1;
   }
-  if (!completed) console.warn("콘텐츠 팁 이메일 대상이 페이지 예산을 초과했습니다. 저장된 커서부터 계속합니다.");
+  if (!completed) console.warn("콘텐츠 팁 이메일을 다 보내지 못했습니다. 다음 예약 실행에서 이어 보냅니다.");
   console.log(`✅ 콘텐츠 팁 이메일 발송 완료: 성공 ${successCount}건, 실패 ${failCount}건`);
 }
 

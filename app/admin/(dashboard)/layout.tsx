@@ -32,6 +32,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { hasAdminAccess } from "@/lib/auth/admin-session";
 import { META_SETUP_CHANGED_EVENT } from "@/lib/admin/meta-setup-events";
+import { usePolling } from "@/hooks/use-polling";
 
 const navigation = [
   {
@@ -159,38 +160,16 @@ export default function AdminLayout({
   }, [status, isAdmin, router]);
 
   // 미확인 메시지 개수 가져오기
-  useEffect(() => {
-    if (status !== "authenticated" || !isAdmin) return;
-
-    let failures = 0;
-    const fetchUnreadCount = async () => {
-      // 숨긴 탭에서는 쉬고, 연속 5회 실패하면 멈춘다
-      if (document.hidden || failures >= 5) return;
-      try {
-        const response = await fetch("/api/admin/communication/unread-count");
-        if (response.ok) {
-          const data = await response.json();
-          setUnreadMessageCount(data.unreadCount);
-          failures = 0;
-        } else {
-          failures += 1;
-        }
-      } catch (error) {
-        failures += 1;
-        console.error("Failed to fetch unread count:", error);
-      }
-    };
-
-    fetchUnreadCount();
-
-    // 30초마다 갱신
-    const interval = setInterval(fetchUnreadCount, 30000);
-    document.addEventListener("visibilitychange", fetchUnreadCount);
-    return () => {
-      clearInterval(interval);
-      document.removeEventListener("visibilitychange", fetchUnreadCount);
-    };
-  }, [status, isAdmin]);
+  usePolling(
+    async () => {
+      const response = await fetch("/api/admin/communication/unread-count");
+      if (!response.ok) return false;
+      setUnreadMessageCount((await response.json()).unreadCount);
+      return true;
+    },
+    30_000,
+    status === "authenticated" && isAdmin,
+  );
 
   // Meta 설정요청 처리 대기 인원: 화면을 옮길 때 30초에 한 번만 다시 세고, 완료 처리하면 바로 다시 센다
   const refreshMetaPendingCount = useCallback(async (force = false) => {
