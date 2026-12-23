@@ -14,7 +14,6 @@ const META_SETUP_FIELDS = ["MetaSetupType", "InstagramID", "InstagramPW", "MetaG
 const NOTIFICATION_CONTEXT_SQL = 'SELECT u."이름" AS "name", u."email", u."연락처" AS "phone", u."slackChannelId", c."name" AS "cohortName", s."브랜드명" AS "brandName" FROM "users" u LEFT JOIN "cohorts" c ON c."id" = u."cohortId" LEFT JOIN "submissions" s ON s."userId" = u."id" WHERE u."id" = ? LIMIT 1';
 /** 처리 대기·완료 인원 (0013 부분 인덱스만 읽는다) */
 const META_SETUP_COUNTS_SQL = 'SELECT (SELECT COUNT(*) FROM "submissions" WHERE "MetaSetupRequestedAt" IS NOT NULL AND "MetaSetupDoneAt" IS NULL) AS "pending", (SELECT COUNT(*) FROM "submissions" WHERE "MetaSetupDoneAt" IS NOT NULL) AS "done"';
-const countCache = new Map<string, { value: number; expiresAt: number }>();
 
 async function requireAdmin(db: Database, adminId: string) {
   const admin = await db.prepare('SELECT "id", "role" FROM "admins" WHERE "id" = ? LIMIT 1').bind(adminId).first<{ id: string; role: string }>();
@@ -45,36 +44,6 @@ function parse<T>(schema: z.ZodType<T>, input: unknown): T {
   const result = schema.safeParse(input);
   if (!result.success) throw new DataServiceError(400, "Invalid input");
   return result.data;
-}
-
-async function timePage(db: Database, table: "announcements", where: string,
-  params: SqlValue[], input: { pageSize?: number; cursor?: string }, scope: string, secret: string) {
-  const size = parsePageSize(input.pageSize);
-  const countParams = [...params];
-  let continuation = "";
-  if (input.cursor) {
-    const cursor = verifyCursor(secret, input.cursor, scope, ["createdAt", "id"]);
-    const at = Number(cursor.sort[0].value);
-    if (!Number.isSafeInteger(at)) throw new DataServiceError(400, "Invalid cursor");
-    continuation = ' AND ("createdAt", "id") < (?, ?)';
-    params.push(at, cursor.sort[1].value);
-  }
-  const result = await db.prepare(`SELECT * FROM "${table}" WHERE ${where}${continuation} ORDER BY "createdAt" DESC,"id" DESC LIMIT ?`)
-    .bind(...params, size + 1).all<Record<string, unknown>>();
-  const items = result.results.slice(0, size).map(row => decodeRow(table, row));
-  const last = result.results.length > size ? result.results[size - 1] : undefined;
-  const countKey = JSON.stringify([table, where, countParams]);
-  const cachedCount = countCache.get(countKey);
-  let total = cachedCount && cachedCount.expiresAt > Date.now() ? cachedCount.value : -1;
-  if (total < 0) {
-    const countRow = await db.prepare(`SELECT COUNT(*) AS "total" FROM "${table}" WHERE ${where}`).bind(...countParams).first<{ total: number }>();
-    total = Number(countRow?.total ?? 0);
-    countCache.set(countKey, { value: total, expiresAt: Date.now() + 30_000 });
-    if (countCache.size > 100) countCache.delete(countCache.keys().next().value as string);
-  }
-  return { items, total, nextCursor: last ? signCursor(secret, { version: 1, scope, sort: [
-    { field: "createdAt", value: String(last.createdAt) }, { field: "id", value: String(last.id) },
-  ] }) : null };
 }
 
 export async function contentOperation(db: Database, operation: string, input: unknown, cursorSecret: string, _encryptionKey?: string): Promise<unknown> {
@@ -197,11 +166,6 @@ export async function contentOperation(db: Database, operation: string, input: u
       counts: { pending: Number(counts?.pending ?? 0), done: Number(counts?.done ?? 0) },
       nextCursor: last ? signCursor(cursorSecret, { version: 1, scope, sort: [{ field: "at", value: String(last[column]) }, { field: "id", value: String(last.id) }] }) : null,
     };
-  }
-  if (operation === "announcements") {
-    const data = parse(z.object({ ...paging, userId: identifier }).strict(), input);
-    await requireUser(db, data.userId);
-    return timePage(db, "announcements", '"published" = 1', [], data, `announcements:${data.userId}:all:all`, cursorSecret);
   }
   const data = parse(actor.passthrough(), input);
   const user = await requireUser(db, data.userId);

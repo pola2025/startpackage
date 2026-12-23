@@ -48,11 +48,11 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/education/course/[...path]": ["./private/education-course/**/*"],
   },
-  // 없앤 콘텐츠 제작 Tip 화면의 즐겨찾기는 첫 화면으로 보낸다
+  // 없앤 화면(콘텐츠 제작 Tip·제작사례, 마케팅 소식)의 즐겨찾기는 첫 화면으로 보낸다
   async redirects() {
     return [
-      { source: "/dashboard/content-tips/:path*", destination: "/dashboard", permanent: false },
-      { source: "/admin/content-tips", destination: "/admin", permanent: false },
+      { source: "/dashboard/:page(content-tips|content-samples|announcements)/:path*", destination: "/dashboard", permanent: false },
+      { source: "/admin/:page(content-tips|announcements)", destination: "/admin", permanent: false },
     ];
   },
   async headers() {

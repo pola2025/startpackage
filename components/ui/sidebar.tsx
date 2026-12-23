@@ -10,7 +10,6 @@ import {
   Workflow,
   BookOpen,
   MessageSquare,
-  Megaphone,
   LogOut,
   Menu,
   X,
@@ -19,7 +18,6 @@ import {
   ChevronDown,
   Hammer,
   GraduationCap,
-  Images,
   PenTool,
   Smartphone,
   UserPen,
@@ -81,7 +79,6 @@ export function Sidebar({
   const isInGuideGroup = [
     "/dashboard/guides",
     "/dashboard/design-threads",
-    "/dashboard/announcements",
   ].some((p) => pathname.startsWith(p));
 
   const [productionOpen, setProductionOpen] = useState(true);
@@ -129,18 +126,6 @@ export function Sidebar({
         href: "/dashboard/design-threads",
         icon: Palette,
         label: "시안 확인",
-        badge: null,
-      },
-      {
-        href: "/dashboard/announcements",
-        icon: Megaphone,
-        label: "마케팅 소식",
-        badge: null,
-      },
-      {
-        href: "/dashboard/content-samples",
-        icon: Images,
-        label: "콘텐츠 제작사례",
         badge: null,
       },
       {

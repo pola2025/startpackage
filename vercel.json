@@ -8,10 +8,6 @@
       "maxDuration": 30,
       "memory": 1024
     },
-    "app/api/announcements/upload/route.ts": {
-      "maxDuration": 30,
-      "memory": 1024
-    },
     "app/api/communication/upload/route.ts": {
       "maxDuration": 30,
       "memory": 1024

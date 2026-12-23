@@ -227,16 +227,6 @@ export default function OnlineMarketingPage() {
                     주세요. 이후 콘텐츠에 그 목소리로 생성해 적용합니다.
                   </span>
                 </div>
-
-                <Button
-                  asChild
-                  variant="outline"
-                  className="mt-3 w-full border-green-600 text-green-700 hover:bg-green-50"
-                >
-                  <Link href="/dashboard/content-samples">
-                    콘텐츠 제작사례 보기
-                  </Link>
-                </Button>
               </div>
 
               <div className="mt-4 flex items-start gap-2 rounded-md border border-gray-200 bg-gray-50 p-2.5 text-xs leading-relaxed text-gray-600">

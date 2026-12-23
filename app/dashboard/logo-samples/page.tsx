@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Info, PenTool } from "lucide-react";
-import { LOGO_SAMPLES } from "@/lib/content-samples";
+import { LOGO_SAMPLES } from "@/lib/logo-samples";
 
 export default function LogoSamplesPage() {
   const [industry, setIndustry] = useState("전체");

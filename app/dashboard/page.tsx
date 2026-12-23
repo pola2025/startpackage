@@ -113,9 +113,6 @@ export default async function UserDashboard() {
 
   user.submission = maskSubmissionSecretsDeep(user.submission);
 
-  // 읽지 않은 공지사항 (나중에 구현)
-  const unreadAnnouncements = 0;
-
   const dday = user.cohort?.자료제출마감일
     ? formatDday(user.cohort.자료제출마감일)
     : null;
@@ -409,18 +406,6 @@ export default async function UserDashboard() {
       message: "마케팅 지원 연장이 거절되었습니다",
       link: "/dashboard/status",
       badge: "확인필요",
-    });
-  }
-
-  // 13. 새 공지사항
-  if (unreadAnnouncements > 0) {
-    notifications.push({
-      id: "announcements",
-      priority: 4,
-      type: "info",
-      message: `새 공지사항 ${unreadAnnouncements}건이 있습니다`,
-      link: "/dashboard/announcements",
-      badge: "공지",
     });
   }
 

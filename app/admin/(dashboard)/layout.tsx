@@ -111,11 +111,6 @@ const navigation = [
     icon: Globe,
   },
   {
-    name: "마케팅 소식",
-    href: "/admin/announcements",
-    icon: Megaphone,
-  },
-  {
     name: "교육자료 접근",
     href: "/admin/education-access",
     icon: BookOpenCheck,
