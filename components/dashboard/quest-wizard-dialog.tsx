@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import {
   Dialog,
@@ -392,6 +392,10 @@ interface QuestWizardDialogProps {
   initialField?: string | null;
   /** 마지막 단계 저장 뒤 보여 줄 접수 확인 화면 (없으면 바로 닫힘) */
   completion?: QuestCompletion;
+  /** true면 initialField 한 항목만 고치고 저장하면 닫힌다 */
+  editOnly?: boolean;
+  /** 입력 칸 위에 보여 줄 안내 */
+  notice?: ReactNode;
 }
 
 export default function QuestWizardDialog({
@@ -406,6 +410,8 @@ export default function QuestWizardDialog({
   onComplete,
   initialField,
   completion,
+  editOnly = false,
+  notice,
 }: QuestWizardDialogProps) {
   const router = useRouter();
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -476,7 +482,7 @@ export default function QuestWizardDialog({
   const step = visibleSteps[safeIdx];
   const currentValue = values[step.field] ?? "";
   const pendingFile = pendingFiles[step.field];
-  const isLast = safeIdx === visibleSteps.length - 1;
+  const isLast = editOnly || safeIdx === visibleSteps.length - 1;
   const isFirst = safeIdx === 0;
   const progress = ((safeIdx + 1) / visibleSteps.length) * 100;
 
@@ -706,7 +712,7 @@ export default function QuestWizardDialog({
     const ok = await saveCurrent();
     if (!ok) return;
     if (isLast) {
-      if (completion) {
+      if (completion && !editOnly) {
         // 저장이 끝난 값으로 접수 여부를 판단한다 (파일은 저장 뒤 주소로 바뀜)
         setFinished({ missing: completion.check(latestValuesRef.current) });
         return;
@@ -810,8 +816,9 @@ export default function QuestWizardDialog({
             )
           ) : (
           <>
+          {notice}
           {/* 진행 표시 */}
-          <div className="space-y-1.5">
+          <div className={cn("space-y-1.5", editOnly && "hidden")}>
             <div className="flex items-center justify-between text-xs">
               <span className="font-medium text-gov-blue">
                 {safeIdx + 1} / {visibleSteps.length} 단계
@@ -1157,14 +1164,16 @@ export default function QuestWizardDialog({
             <Button
               variant="outline"
               size="sm"
-              onClick={handlePrev}
-              disabled={isFirst || saving}
+              onClick={editOnly ? onClose : handlePrev}
+              disabled={(!editOnly && isFirst) || saving}
               className="gap-1"
             >
-              <ChevronLeft className="w-4 h-4" />
-              이전
+              {!editOnly && <ChevronLeft className="w-4 h-4" />}
+              {editOnly ? "취소" : "이전"}
             </Button>
-            <div className="flex items-center gap-1.5">
+            <div
+              className={cn("flex items-center gap-1.5", editOnly && "hidden")}
+            >
               {visibleSteps.map((_, idx) => (
                 <span
                   key={idx}
@@ -1189,7 +1198,7 @@ export default function QuestWizardDialog({
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : isLast ? (
                 <>
-                  완료 <Check className="w-4 h-4" />
+                  {editOnly ? "저장" : "완료"} <Check className="w-4 h-4" />
                 </>
               ) : (
                 <>

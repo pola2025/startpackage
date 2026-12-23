@@ -20,6 +20,7 @@ import {
   Lightbulb,
   LogOut,
   User,
+  UserPen,
   Palette,
   Hammer,
   GraduationCap,
@@ -224,6 +225,13 @@ export function MobileMoreMenu({
             href: "/dashboard/communication?new=materials",
             icon: Paperclip,
             label: "자료·정보 추가 전달",
+            badge: null,
+          })}
+
+          {renderLink({
+            href: "/dashboard#my-info",
+            icon: UserPen,
+            label: "내 정보 수정",
             badge: null,
           })}
 

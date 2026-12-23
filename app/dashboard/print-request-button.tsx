@@ -25,7 +25,7 @@ export default function PrintRequestButton({
 
     if (
       !confirm(
-        "디자인 시안 제작을 요청하시겠습니까?\n\n요청 후에는 제출 자료를 수정할 수 없습니다."
+        "디자인 시안 제작을 요청하시겠습니까?\n\n시안을 확정하거나 발주가 들어간 품목은 이후 정보를 수정해도 바뀌지 않습니다."
       )
     ) {
       return;

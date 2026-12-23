@@ -1,3 +1,5 @@
+import { isLogoConfirmed } from "@/lib/submission/parts";
+
 /**
  * 시안 확정 게이트 공용 규칙 (서버·클라이언트 공유)
  *
@@ -64,6 +66,19 @@ export const ORDER_STARTED_STATUSES = [
 
 export function canConfirmDesign(workflowStatus: string) {
   return !ORDER_STARTED_STATUSES.includes(workflowStatus);
+}
+
+/** 확정·발주가 끝나 제출 정보를 고쳐도 바뀌지 않는 품목 */
+export function lockedWorkflowTypes(
+  workflows: { type: string; status: string }[],
+): string[] {
+  return workflows
+    .filter(
+      (w) =>
+        !canConfirmDesign(w.status) ||
+        (w.type === "로고" && isLogoConfirmed(w.status)),
+    )
+    .map((w) => w.type);
 }
 
 export interface ShippingSnapshot {

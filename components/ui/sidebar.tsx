@@ -23,6 +23,7 @@ import {
   Images,
   PenTool,
   Smartphone,
+  UserPen,
 } from "lucide-react";
 import { signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -251,6 +252,17 @@ export function Sidebar({
           >
             <LayoutDashboard className="w-5 h-5 mr-3" />
             대시보드
+          </Button>
+        </Link>
+
+        {/* 내 정보 수정 - 대시보드 안의 수정 구간으로 바로 이동 */}
+        <Link href="/dashboard#my-info" onClick={closeMobile}>
+          <Button
+            variant="ghost"
+            className="w-full justify-start h-9 text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+          >
+            <UserPen className="w-5 h-5 mr-3" />
+            내 정보 수정
           </Button>
         </Link>
 

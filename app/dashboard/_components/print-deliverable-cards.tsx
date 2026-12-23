@@ -37,7 +37,25 @@ import {
   type PartItem,
 } from "@/lib/submission/parts";
 
+import { OrderedItemsNotice } from "@/components/submission/ordered-items-notice";
+import { lockedWorkflowTypes } from "@/lib/design-confirm";
+
 type Submission = Record<string, unknown> | null;
+
+/** 저장된 값을 그대로 보여 줄 항목 (파일 주소·시안 번호·비밀값은 제외) */
+const VISIBLE_VALUE_KEYS = [
+  "브랜드명",
+  "업종",
+  "주소",
+  "대표번호",
+  "이메일",
+  "인쇄물받을주소",
+  "은행명",
+  "계좌번호",
+];
+
+/** 고치면 뒤 단계 답도 함께 바뀔 수 있어 이어서 확인하는 항목 */
+const FOLLOW_UP_KEYS = ["은행명", "계좌번호", "문자발송사용여부"];
 
 interface WorkflowSummary {
   type: string;
@@ -298,6 +316,8 @@ export default function PrintDeliverableCards({
   const [questId, setQuestId] = useState<string | null>(null);
   // 위자드 열 때 바로 진입할 항목(field). null이면 첫(또는 첫 미완료) 스텝
   const [initialField, setInitialField] = useState<string | null>(null);
+  /** 이미 낸 항목을 눌렀으면 그 항목만 고치고 닫는다 */
+  const [editOnly, setEditOnly] = useState(false);
   /** 직전에 완료한 wizardId (완료 banner 표시용) */
   const [justCompleted, setJustCompleted] = useState<string | null>(null);
 
@@ -355,7 +375,7 @@ export default function PrintDeliverableCards({
 
   return (
     <>
-      <div className="space-y-2">
+      <div id="my-info" className="scroll-mt-20 space-y-2 lg:scroll-mt-6">
         {/* 완료 banner — 5초 자동 사라짐 + 다음 카드 CTA (관공서 톤: 정부24식 안내 박스) */}
         {completionBanner && (
           <div className="flex items-center gap-3 p-3 rounded bg-emerald-50 border border-emerald-200 text-slate-900 animate-in fade-in slide-in-from-top-1 duration-300">
@@ -388,6 +408,7 @@ export default function PrintDeliverableCards({
                   } else {
                     setQuestId(nextId);
                     setInitialField(null);
+                    setEditOnly(false);
                   }
                 }}
                 className="flex-shrink-0 px-3 py-1.5 text-xs font-bold rounded bg-gov-blue text-white hover:bg-gov-blue-700 transition-colors"
@@ -409,12 +430,13 @@ export default function PrintDeliverableCards({
         {/* 섹션 헤더 — 관공서 양식 헤더 톤 */}
         <div className="flex items-baseline justify-between px-1 pt-1">
           <h2 className="text-sm md:text-base font-bold text-slate-900">
-            신청 항목별 필요 정보
+            내 정보 확인·수정
           </h2>
           <span className="text-[11px] text-slate-500">
-            항목을 눌러 필요한 정보를 입력하세요
+            항목을 누르면 입력하거나 수정할 수 있습니다
           </span>
         </div>
+        <OrderedItemsNotice workflows={workflows} />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-3 auto-rows-fr">
           {visibleDeliverables.map((d) => {
             const filled = d.fields.filter((f) =>
@@ -429,7 +451,8 @@ export default function PrintDeliverableCards({
               (f) => !f.auto && !isFieldDone(f, submission, workflows),
             );
 
-            const openField = (field: string | null) => {
+            const openField = (field: string | null, edit = false) => {
+              setEditOnly(edit);
               // 홈페이지 카드 = 위자드 다이얼로그가 아닌 전용 페이지로 이동
               if (d.wizardId === "website-info") {
                 router.push("/dashboard/homepage");
@@ -439,6 +462,7 @@ export default function PrintDeliverableCards({
                 // 기본 정보 미완성 → 기본 정보부터 유도
                 setQuestId("basic-info");
                 setInitialField(null);
+                setEditOnly(false);
                 return;
               }
               setQuestId(d.wizardId);
@@ -525,11 +549,14 @@ export default function PrintDeliverableCards({
                             ? undefined
                             : (e) => {
                                 e.stopPropagation();
-                                openField(f.key);
+                                openField(
+                                  f.key,
+                                  has && !FOLLOW_UP_KEYS.includes(f.key),
+                                );
                               }
                         }
                         title={f.auto ? undefined : `${f.label} 확인 / 변경`}
-                        className={`flex items-center gap-1.5 text-[11px] ${
+                        className={`flex items-center gap-1.5 py-1 text-[11px] md:py-0 ${
                           !f.auto
                             ? "cursor-pointer rounded px-1 -mx-1 hover:bg-gov-blue-50 hover:text-gov-blue"
                             : ""
@@ -548,13 +575,19 @@ export default function PrintDeliverableCards({
                         ) : (
                           <Circle className="w-3 h-3 text-amber-500 flex-shrink-0" />
                         )}
-                        <span
-                          className={
-                            has ? "line-through decoration-slate-300" : ""
-                          }
-                        >
-                          {f.label}
-                        </span>
+                        <span className="flex-shrink-0">{f.label}</span>
+                        {has && !f.auto && (
+                          <>
+                            {VISIBLE_VALUE_KEYS.includes(f.key) && (
+                              <span className="min-w-0 truncate font-medium text-slate-900">
+                                {String(submission?.[f.key] ?? "")}
+                              </span>
+                            )}
+                            <span className="ml-auto flex-shrink-0 font-semibold text-gov-blue">
+                              수정
+                            </span>
+                          </>
+                        )}
                         {f.auto && (
                           <span className="text-[9px] text-slate-400 ml-auto whitespace-nowrap">
                             자동
@@ -616,12 +649,18 @@ export default function PrintDeliverableCards({
             setInitialField(null);
           }}
           initialField={initialField}
+          editOnly={editOnly}
+          notice={
+            lockedWorkflowTypes(workflows).length > 0 && (
+              <OrderedItemsNotice workflows={workflows} />
+            )
+          }
           onComplete={() => {
             // questId는 onComplete 직후 onClose에서 null로 바뀌므로 여기서 미리 캡처
             if (questId) setJustCompleted(questId);
           }}
-          title={quest.title}
-          description={quest.description}
+          title={editOnly ? "내 정보 수정" : quest.title}
+          description={editOnly ? undefined : quest.description}
           steps={
             shippingRequired
               ? quest.steps

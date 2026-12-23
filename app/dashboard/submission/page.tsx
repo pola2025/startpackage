@@ -25,6 +25,7 @@ import {
   ExternalLink,
   Shield,
 } from "lucide-react";
+import { OrderedItemsNotice } from "@/components/submission/ordered-items-notice";
 import { SLACK_ONLY_MARKER } from "@/lib/constants/sensitiveFields";
 import {
   LOGO_DESCRIPTION_MIN_LENGTH,
@@ -653,6 +654,8 @@ export default function SubmissionPage() {
       </div>
 
       {/* 진행률: 헤더 완성도%에 통합, 탭 트리거에 미니 바 표시 */}
+
+      <OrderedItemsNotice workflows={workflows} />
 
       {/* 상태 배너 */}
       {submission?.isComplete ? (
