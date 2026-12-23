@@ -11,15 +11,7 @@ export type SharedOperation =
   | "user-slack-channel-update"
   | "guide-video-watched"
   | "password-reset-start"
-  | "dashboard-context"
-  | "scheduled-notification-page"
-  | "scheduled-notification-deliveries"
-  | "scheduled-notification-delivery"
-  | "scheduled-notification-register"
-  | "scheduled-notification-incomplete"
-  | "scheduled-notification-claim"
-  | "scheduled-notification-release"
-  | "scheduled-notification-advance";
+  | "dashboard-context";
 
 export type SharedInput = Record<string, unknown>;
 type Row = Record<string, unknown>;
@@ -268,137 +260,6 @@ async function dashboardContext(db: Database, input: SharedInput): Promise<unkno
   };
 }
 
-async function scheduledNotificationPage(db: Database, input: SharedInput): Promise<unknown> {
-  const size = parsePageSize(input.pageSize);
-  const fanoutKey = requiredString(input, "fanoutKey", 128);
-  const leaseToken = requiredString(input, "leaseToken", 256);
-  const progress = await first(db, 'SELECT "cursor", "completed", "leaseToken" FROM "notification_fanouts" WHERE "fanoutKey" = ? LIMIT 1', [fanoutKey]);
-  if (progress?.completed) return { items: [], completed: true, hasMore: false };
-  if (!progress || progress.leaseToken !== leaseToken) throw new DataServiceError(409, "Fanout lease unavailable");
-  const cursor = typeof progress?.cursor === "string" ? progress.cursor : undefined;
-  // 처음 받는 사람을 먼저 보낸다. 실패한 사람이 쌓여도 새로 받을 사람이 밀리지 않는다
-  const freshValues: SqlValue[] = [1];
-  let continuation = 'WHERE u."콘텐츠팁이메일수신" = ? AND COALESCE(u."email", \'\') <> \'\' AND d."userId" IS NULL';
-  if (cursor) {
-    const decoded = verifyCursor(secret(input), cursor, `shared-scheduled-notifications:${fanoutKey}`, ["id"]);
-    const id = String(decoded.sort[0]?.value ?? "");
-    if (!identifier.test(id)) throw new DataServiceError(400, "Invalid cursor");
-    continuation += ' AND u."id" > ?';
-    freshValues.push(id);
-  }
-  const freshRows = await all(db, `SELECT u."id", u."이름", u."email", u."연락처", u."cohortId", u."SMS수신동의", u."이메일수신동의"
-    FROM "users" u LEFT JOIN "notification_fanout_deliveries" d
-      ON d."fanoutKey" = ? AND d."userId" = u."id"
-    ${continuation} ORDER BY u."id" ASC LIMIT ?`, [fanoutKey, ...freshValues, size + 1]);
-  const freshItems = freshRows.slice(0, size).map((row) => decodeRow("users", row));
-  // 남는 자리는 오래전에 실패한 사람부터 다시 보낸다. 한 시간 안에 시도한 사람은 이번에 건너뛴다
-  const retrySize = size - freshItems.length;
-  const pendingRows = await all(db, `SELECT u."id", u."이름", u."email", u."연락처", u."cohortId", u."SMS수신동의", u."이메일수신동의", d."updatedAt" AS "triedAt"
-    FROM "notification_fanout_deliveries" d INNER JOIN "users" u ON u."id" = d."userId"
-    WHERE d."fanoutKey" = ? AND d."status" = 'pending' AND u."콘텐츠팁이메일수신" = 1 AND COALESCE(u."email", '') <> ''
-    ORDER BY d."updatedAt" ASC, d."userId" ASC LIMIT ?`, [fanoutKey, retrySize + 1]);
-  const retryBefore = now(input) - 60 * 60_000;
-  const retryItems = pendingRows.slice(0, retrySize)
-    .filter((row) => Number(row.triedAt) <= retryBefore)
-    .map(({ triedAt: _triedAt, ...row }) => decodeRow("users", row));
-  const hasMore = freshRows.length > size || pendingRows.length > retryItems.length;
-  const items = [...freshItems, ...retryItems];
-  if (items.length) {
-    const timestamp = now(input);
-    await db.batch(items.map((item) => db.prepare(`INSERT OR IGNORE INTO "notification_fanout_deliveries"
-      ("fanoutKey", "userId", "status", "updatedAt") VALUES (?, ?, 'pending', ?)`).bind(fanoutKey, String(item.id), timestamp)));
-  }
-  return {
-    items,
-    hasMore,
-    ...(freshItems.length ? { nextCursor: signCursor(secret(input), {
-      version: 1,
-      scope: `shared-scheduled-notifications:${fanoutKey}`,
-      sort: [{ field: "id", value: String(freshItems[freshItems.length - 1].id) }],
-    }) } : cursor ? { nextCursor: cursor } : {}),
-  };
-}
-
-async function markScheduledNotificationDelivery(db: Database, input: SharedInput): Promise<unknown> {
-  const fanoutKey = requiredString(input, "fanoutKey", 128);
-  const userId = safeId(input, "userId");
-  const status = requiredString(input, "status", 16);
-  if (status !== "pending" && status !== "sent") throw new DataServiceError(400, "Invalid delivery status");
-  await write(db, `INSERT INTO "notification_fanout_deliveries" ("fanoutKey", "userId", "status", "updatedAt")
-    VALUES (?, ?, ?, ?) ON CONFLICT("fanoutKey", "userId") DO UPDATE SET "status" = excluded."status", "updatedAt" = excluded."updatedAt"`,
-    [fanoutKey, userId, status, now(input)]);
-  return { fanoutKey, userId, status };
-}
-
-async function markScheduledNotificationDeliveries(db: Database, input: SharedInput): Promise<unknown> {
-  const fanoutKey = requiredString(input, "fanoutKey", 128);
-  const leaseToken = requiredString(input, "leaseToken", 256);
-  const progress = await first(db, 'SELECT "leaseToken", "completed" FROM "notification_fanouts" WHERE "fanoutKey" = ? LIMIT 1', [fanoutKey]);
-  if (!progress || progress.leaseToken !== leaseToken || progress.completed) throw new DataServiceError(409, "Fanout lease unavailable");
-  if (!Array.isArray(input.deliveries) || input.deliveries.length > 100) {
-    throw new DataServiceError(400, "Invalid deliveries");
-  }
-  const timestamp = now(input);
-  const deliveries = input.deliveries.map((entry) => {
-    if (!entry || typeof entry !== "object") throw new DataServiceError(400, "Invalid delivery");
-    const item = entry as Record<string, unknown>;
-    const userId = safeId(item, "userId");
-    const status = requiredString(item, "status", 16);
-    if (status !== "pending" && status !== "sent") throw new DataServiceError(400, "Invalid delivery status");
-    return { userId, status };
-  });
-  await db.batch(deliveries.map(({ userId, status }) => db.prepare(`INSERT INTO "notification_fanout_deliveries" ("fanoutKey", "userId", "status", "updatedAt")
-    VALUES (?, ?, ?, ?) ON CONFLICT("fanoutKey", "userId") DO UPDATE SET "status" = excluded."status", "updatedAt" = excluded."updatedAt"`).bind(fanoutKey, userId, status, timestamp)));
-  return { fanoutKey, count: deliveries.length };
-}
-
-async function registerScheduledNotification(db: Database, input: SharedInput): Promise<unknown> {
-  const fanoutKey = safeId(input, "fanoutKey");
-  const timestamp = now(input);
-  await write(db, `INSERT OR IGNORE INTO "notification_fanouts" ("fanoutKey", "cursor", "completed", "updatedAt") VALUES (?, NULL, 0, ?)`, [fanoutKey, timestamp]);
-  return { fanoutKey };
-}
-
-async function listIncompleteScheduledNotifications(db: Database, input: SharedInput): Promise<unknown> {
-  const timestamp = now(input);
-  const rows = await all(db, `SELECT f."fanoutKey", f."cursor", f."updatedAt", t."title", t."description", t."linkType", t."linkUrl"
-    FROM "notification_fanouts" f INNER JOIN "content_tips" t ON t."id" = f."fanoutKey"
-    WHERE f."completed" = 0 AND (f."leaseUntil" IS NULL OR f."leaseUntil" <= ?)
-    ORDER BY f."updatedAt" ASC, f."fanoutKey" ASC LIMIT 5`, [timestamp]);
-  return { items: rows };
-}
-
-async function claimScheduledNotification(db: Database, input: SharedInput): Promise<unknown> {
-  const fanoutKey = safeId(input, "fanoutKey");
-  const leaseToken = requiredString(input, "leaseToken", 256);
-  const timestamp = now(input);
-  const leaseUntil = timestamp + 5 * 60_000;
-  const result = await db.prepare(`UPDATE "notification_fanouts" SET "leaseToken" = ?, "leaseUntil" = ?, "updatedAt" = ?
-    WHERE "fanoutKey" = ? AND "completed" = 0 AND ("leaseUntil" IS NULL OR "leaseUntil" <= ? OR "leaseToken" = ?)`)
-    .bind(leaseToken, leaseUntil, timestamp, fanoutKey, timestamp, leaseToken).all();
-  if (!result.success || (result.meta.changes ?? 0) !== 1) throw new DataServiceError(409, "Fanout lease unavailable");
-  return { fanoutKey, leaseToken, leaseUntil };
-}
-
-async function releaseScheduledNotification(db: Database, input: SharedInput): Promise<unknown> {
-  const fanoutKey = safeId(input, "fanoutKey");
-  const leaseToken = requiredString(input, "leaseToken", 256);
-  await write(db, 'UPDATE "notification_fanouts" SET "leaseToken" = NULL, "leaseUntil" = NULL, "updatedAt" = ? WHERE "fanoutKey" = ? AND "leaseToken" = ?', [now(input), fanoutKey, leaseToken]);
-  return { fanoutKey };
-}
-
-async function advanceScheduledNotification(db: Database, input: SharedInput): Promise<unknown> {
-  const fanoutKey = requiredString(input, "fanoutKey", 128);
-  const leaseToken = requiredString(input, "leaseToken", 256);
-  const cursor = typeof input.cursor === "string" ? input.cursor : null;
-  const completed = input.completed === true ? 1 : 0;
-  const timestamp = now(input);
-  const result = await db.prepare(`UPDATE "notification_fanouts" SET "cursor" = ?, "completed" = ?, "updatedAt" = ?, "leaseToken" = ${completed ? "NULL" : "\"leaseToken\""}, "leaseUntil" = ${completed ? "NULL" : "\"leaseUntil\""}
-    WHERE "fanoutKey" = ? AND "leaseToken" = ? AND "completed" = 0`).bind(cursor, completed, timestamp, fanoutKey, leaseToken).all();
-  if (!result.success || (result.meta.changes ?? 0) !== 1) throw new DataServiceError(409, "Fanout lease unavailable");
-  return { fanoutKey, cursor, completed: Boolean(completed) };
-}
-
 export async function sharedOperation(
   db: Database,
   operation: SharedOperation | `shared-domain/${SharedOperation}` | string,
@@ -417,14 +278,6 @@ export async function sharedOperation(
     case "guide-video-watched": return markGuideVideoWatched(db, input);
     case "password-reset-start": return startPasswordReset(db, input);
     case "dashboard-context": return dashboardContext(db, input);
-    case "scheduled-notification-page": return scheduledNotificationPage(db, input);
-    case "scheduled-notification-deliveries": return markScheduledNotificationDeliveries(db, input);
-    case "scheduled-notification-delivery": return markScheduledNotificationDelivery(db, input);
-    case "scheduled-notification-register": return registerScheduledNotification(db, input);
-    case "scheduled-notification-incomplete": return listIncompleteScheduledNotifications(db, input);
-    case "scheduled-notification-claim": return claimScheduledNotification(db, input);
-    case "scheduled-notification-release": return releaseScheduledNotification(db, input);
-    case "scheduled-notification-advance": return advanceScheduledNotification(db, input);
     default: throw new DataServiceError(404, "Unknown shared operation");
   }
 }

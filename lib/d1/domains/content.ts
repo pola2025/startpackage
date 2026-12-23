@@ -9,7 +9,6 @@ import { encryptSubmissionSecrets } from "@/lib/security/submission-secrets";
 const identifier = z.string().min(1).max(128);
 const actor = z.object({ userId: identifier });
 const paging = { pageSize: z.number().int().min(1).max(50).optional(), cursor: z.string().max(2048).optional() };
-const categories = ["instagram", "meta_ads", "naver_blog", "ai"] as const;
 const HOMEPAGE_FIELDS = ["홈페이지제작방식", "홈페이지스타일", "홈페이지컬러컨셉", "해외결제카드앞면URL", "해외결제카드뒷면URL", "해외결제카드유효기간", "해외결제카드CVC", "GmailID", "GmailPW"] as const;
 const META_SETUP_FIELDS = ["MetaSetupType", "InstagramID", "InstagramPW", "MetaGoogleID", "MetaGooglePW", "MetaSetupMemo", "MetaSetupRequestedAt", "MetaSetupDoneAt", "MetaSystemUserToken", "MetaThreadsToken", "MetaTokenEmailSentAt"] as const;
 const NOTIFICATION_CONTEXT_SQL = 'SELECT u."이름" AS "name", u."email", u."연락처" AS "phone", u."slackChannelId", c."name" AS "cohortName", s."브랜드명" AS "brandName" FROM "users" u LEFT JOIN "cohorts" c ON c."id" = u."cohortId" LEFT JOIN "submissions" s ON s."userId" = u."id" WHERE u."id" = ? LIMIT 1';
@@ -48,7 +47,7 @@ function parse<T>(schema: z.ZodType<T>, input: unknown): T {
   return result.data;
 }
 
-async function timePage(db: Database, table: "content_tips" | "announcements", where: string,
+async function timePage(db: Database, table: "announcements", where: string,
   params: SqlValue[], input: { pageSize?: number; cursor?: string }, scope: string, secret: string) {
   const size = parsePageSize(input.pageSize);
   const countParams = [...params];
@@ -199,27 +198,10 @@ export async function contentOperation(db: Database, operation: string, input: u
       nextCursor: last ? signCursor(cursorSecret, { version: 1, scope, sort: [{ field: "at", value: String(last[column]) }, { field: "id", value: String(last.id) }] }) : null,
     };
   }
-  if (operation === "public-tips" || operation === "announcements" || operation === "category-tips") {
-    const data = parse(z.object({ ...paging, userId: identifier.optional(), category: z.enum(categories).optional(), subCategory: z.string().max(128).nullable().optional() }).strict(), input);
-    if (operation !== "public-tips") {
-      if (!data.userId) throw new DataServiceError(401, "Unauthorized");
-      await requireUser(db, data.userId);
-    }
-    const scope = `${operation}:${data.userId ?? "public"}:${data.category ?? "all"}:${data.subCategory ?? "all"}`;
-    const table = operation === "announcements" ? "announcements" : "content_tips";
-    let where = '"published" = 1';
-    const params: SqlValue[] = [];
-    if (operation === "category-tips") {
-      if (!data.category) throw new DataServiceError(400, "Category required");
-      where += ' AND "category" = ?'; params.push(data.category);
-      if (data.subCategory) { where += ' AND "subCategory" = ?'; params.push(data.subCategory); }
-    }
-    const page = await timePage(db, table, where, params, data, scope, cursorSecret) as { items: unknown[]; total: number; nextCursor: string | null };
-    if (operation === "category-tips" && data.category) {
-      const subCategories = await db.prepare('SELECT DISTINCT "subCategory" FROM "content_tips" WHERE "published" = 1 AND "category" = ? AND "subCategory" IS NOT NULL ORDER BY "subCategory" LIMIT 100').bind(data.category).all<{ subCategory: string }>();
-      return { ...page, availableSubCategories: subCategories.results.map((row) => row.subCategory) };
-    }
-    return page;
+  if (operation === "announcements") {
+    const data = parse(z.object({ ...paging, userId: identifier }).strict(), input);
+    await requireUser(db, data.userId);
+    return timePage(db, "announcements", '"published" = 1', [], data, `announcements:${data.userId}:all:all`, cursorSecret);
   }
   const data = parse(actor.passthrough(), input);
   const user = await requireUser(db, data.userId);

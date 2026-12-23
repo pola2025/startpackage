@@ -48,6 +48,13 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/education/course/[...path]": ["./private/education-course/**/*"],
   },
+  // 없앤 콘텐츠 제작 Tip 화면의 즐겨찾기는 첫 화면으로 보낸다
+  async redirects() {
+    return [
+      { source: "/dashboard/content-tips/:path*", destination: "/dashboard", permanent: false },
+      { source: "/admin/content-tips", destination: "/admin", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

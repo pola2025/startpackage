@@ -17,7 +17,6 @@ import {
   BookOpen,
   MessageSquare,
   Megaphone,
-  Lightbulb,
   LogOut,
   User,
   UserPen,
@@ -93,12 +92,6 @@ export function MobileMoreMenu({
       href: "/dashboard/announcements",
       icon: Megaphone,
       label: "마케팅 소식",
-      badge: null,
-    },
-    {
-      href: "/dashboard/content-tips",
-      icon: Lightbulb,
-      label: "콘텐츠 제작 Tip",
       badge: null,
     },
     {

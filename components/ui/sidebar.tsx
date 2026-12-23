@@ -11,7 +11,6 @@ import {
   BookOpen,
   MessageSquare,
   Megaphone,
-  Lightbulb,
   LogOut,
   Menu,
   X,
@@ -83,7 +82,6 @@ export function Sidebar({
     "/dashboard/guides",
     "/dashboard/design-threads",
     "/dashboard/announcements",
-    "/dashboard/content-tips",
   ].some((p) => pathname.startsWith(p));
 
   const [productionOpen, setProductionOpen] = useState(true);
@@ -137,12 +135,6 @@ export function Sidebar({
         href: "/dashboard/announcements",
         icon: Megaphone,
         label: "마케팅 소식",
-        badge: null,
-      },
-      {
-        href: "/dashboard/content-tips",
-        icon: Lightbulb,
-        label: "콘텐츠 제작 Tip",
         badge: null,
       },
       {

@@ -19,7 +19,6 @@
   },
   "regions": ["icn1"],
   "crons": [
-    { "path": "/api/cron/content-tip-notifications", "schedule": "0 3 * * *" },
     { "path": "/api/cron/cohort-reminders", "schedule": "0 1 * * *" }
   ]
 }

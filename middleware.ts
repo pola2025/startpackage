@@ -11,8 +11,7 @@ const MAIN_HOST = "polaai.co.kr";
 const EDUCATION_HOST = process.env.EDUCATION_HOST || "mkt.polaai.co.kr";
 
 export function middleware(request: NextRequest) {
-  const isContentTipCron = request.nextUrl.pathname === "/api/cron/content-tip-notifications";
-  if (isMigrationMaintenance() && !isContentTipCron) {
+  if (isMigrationMaintenance()) {
     return NextResponse.json(
       { error: MIGRATION_MAINTENANCE_MESSAGE, code: "MIGRATION_MAINTENANCE" },
       { status: 503, headers: { "Retry-After": "300", "Cache-Control": "no-store" } },

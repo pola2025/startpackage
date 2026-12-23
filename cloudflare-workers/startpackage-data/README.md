@@ -16,7 +16,6 @@ D1 uses numeric epoch dates, integer booleans, and encoded JSON. Domain response
 - `READ_LIMITER` permits 600 requests per minute per key per Cloudflare location, checked first for the service and then the principal. Maximum in-flight requests per isolate is 32. This allows ordinary multi-query page loads while bounding traffic bursts. It is not an exact global spending cap: [Cloudflare documents regional, eventually consistent counters](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
 - Login attempts separately reserve an atomic account budget of 5 and IP budget of 50 in 15 minutes. These are attempt budgets, including successful attempts. A scheduled Worker task deletes at most 2,000 expired login keys per 15-minute run through the expiry index, retaining two days.
 - Communication unread/message counts use transactional SQL triggers. Selected aggregate reads have short TTL caches; cold caches can still scan matching indexed rows. Inspect EXPLAIN and `rows_read`, not only returned row counts.
-- Content-tip email delivery records progress and leases, batches result writes, and processes at most five recipient pages per invocation. A secured Vercel GET cron resumes up to five unfinished jobs daily at 12:00 KST. The app must provision `CRON_SECRET`; a cron declaration alone is not evidence of successful live delivery. External send success followed by a lost DB acknowledgement remains a retry ambiguity without provider idempotency.
 
 ## Cutover order
 
