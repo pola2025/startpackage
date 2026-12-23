@@ -34,9 +34,9 @@ export type NoticeOutcome = {
   note?: string;
 };
 
-// 실측에서 결과가 1초 안팎에 정해졌다. 한 번 더 기다려도 없으면 확인 전으로 기록한다.
+// SENS 는 1초 안팎, 솔라피는 4초 남짓에 결과가 정해졌다(2026-12-23 실측). 한 번 더 기다려도 없으면 확인 전으로 기록한다.
 const FIRST_LOOKUP_AFTER_MS = 1500;
-const SECOND_LOOKUP_AFTER_MS = 2000;
+const SECOND_LOOKUP_AFTER_MS = 3500;
 
 const defaultSleep = (ms: number) =>
   new Promise<void>((resolve) => setTimeout(resolve, ms));

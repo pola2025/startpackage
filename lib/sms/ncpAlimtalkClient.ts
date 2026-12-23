@@ -10,6 +10,7 @@
 
 import crypto from "crypto";
 import { smsTypeFor } from "./ncpSensClient";
+import { relayRoute, sensRoute, type SendRoute } from "./sendRoute";
 
 export type AlimtalkButton =
   | { type: "WL"; name: string; linkMobile: string; linkPc: string }
@@ -32,7 +33,6 @@ export type AlimtalkResult = {
   description?: string;
 };
 
-const BASE_URL = "https://sens.apigw.ntruss.com";
 const REQUEST_TIMEOUT_MS = 10_000;
 
 function config() {
@@ -54,15 +54,16 @@ async function call(
   method: "GET" | "POST",
   path: string,
   body?: unknown,
+  route: SendRoute = sensRoute(),
 ): Promise<{ status: number; body: any }> {
-  const { accessKey, secretKey } = config();
+  const { accessKey, secretKey } = route;
   const timestamp = Date.now().toString();
   const signature = crypto
     .createHmac("sha256", secretKey)
     .update(`${method} ${path}\n${timestamp}\n${accessKey}`)
     .digest("base64");
 
-  const response = await fetch(`${BASE_URL}${path}`, {
+  const response = await fetch(`${route.baseUrl}${path}`, {
     method,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
@@ -82,7 +83,8 @@ function messagesPath(): string {
 }
 
 /**
- * 알림톡 발송을 요청한다. 실패하면 SENS 가 failover.content 를 문자로 보낸다.
+ * 알림톡 발송을 요청한다. 발송 서버(솔라피)에 먼저 보내고, 승인 전 템플릿처럼 거절되면 SENS 로 보낸다.
+ * 실패하면 SENS 는 failover.content 를, 솔라피는 템플릿 본문과 버튼 링크를 문자로 보낸다.
  * 요청이 거절되면 accepted: false 를 돌려주고, 응답을 받지 못하면(시간 초과 등) 예외를 던진다.
  * 응답을 못 받은 경우는 SENS 가 이미 접수했을 수 있으므로 호출 쪽에서 문자를 다시 보내지 않는다.
  */
@@ -92,7 +94,12 @@ export async function requestAlimtalk(input: {
   failover: { content: string; from?: string };
 }): Promise<AlimtalkRequestResult> {
   const { message, failover } = input;
-  const response = await call("POST", messagesPath(), {
+  const relay = relayRoute();
+  // 솔라피는 대체 문자의 발신번호를 직접 받아야 한다
+  const from =
+    failover.from ||
+    (relay ? process.env.NCP_SENDER_PHONE || process.env.NCP_PHONE_NUMBER : undefined);
+  const body = {
     plusFriendId: config().channelId,
     templateCode: message.templateCode,
     messages: [
@@ -103,13 +110,23 @@ export async function requestAlimtalk(input: {
         useSmsFailover: true,
         failoverConfig: {
           type: smsTypeFor(failover.content),
-          ...(failover.from ? { from: failover.from } : {}),
+          ...(from ? { from } : {}),
           content: failover.content,
         },
       },
     ],
-  });
+  };
 
+  if (relay) {
+    const relayed = await call("POST", messagesPath(), body, relay);
+    if (relayed.status === 202 && relayed.body?.requestId) {
+      return { accepted: true, messageId: String(relayed.body.requestId) };
+    }
+    // 4xx 는 보내지 않은 것이 확실하다. 5xx 는 접수됐을 수 있어 다시 보내지 않는다.
+    if (relayed.status >= 500) throw new Error(`발송 서버 응답 오류 HTTP ${relayed.status}`);
+  }
+
+  const response = await call("POST", messagesPath(), body);
   const first = response.body?.messages?.[0];
   if (response.status === 202 && first?.requestStatusCode === "A000" && first.messageId) {
     return { accepted: true, messageId: String(first.messageId) };
@@ -129,8 +146,12 @@ export async function requestAlimtalk(input: {
 /** 접수된 알림톡의 실제 결과를 조회한다. 조회에 실패하면 pending 으로 본다. */
 export async function getAlimtalkResult(messageId: string): Promise<AlimtalkResult> {
   try {
-    const response = await call("GET", `${messagesPath()}/${encodeURIComponent(messageId)}`);
-    const result = response.body;
+    // 결과는 접수한 곳에만 있다. 솔라피 접수 번호는 G4V 로 시작한다.
+    const relay = messageId.startsWith("G4V") ? relayRoute() : null;
+    const response = relay
+      ? await call("GET", `${messagesPath()}?requestId=${encodeURIComponent(messageId)}`, undefined, relay)
+      : await call("GET", `${messagesPath()}/${encodeURIComponent(messageId)}`);
+    const result = relay ? response.body?.messages?.[0] : response.body;
     if (response.status !== 200 || !result) return { state: "pending" };
 
     if (result.messageStatusName === "success") return { state: "delivered" };
@@ -140,7 +161,7 @@ export async function getAlimtalkResult(messageId: string): Promise<AlimtalkResu
     const failover = result.failover;
     if (!failover) return { state: "failed", description };
     // 대체 문자가 접수됐고 실패로 끝나지 않았으면 문자로 나간 것으로 본다.
-    if (failover.requestStatusName === "success" && failover.messageStatusName !== "fail") {
+    if ((relay || failover.requestStatusName === "success") && failover.messageStatusName !== "fail") {
       return { state: "failover", description };
     }
     return { state: "failed", description };

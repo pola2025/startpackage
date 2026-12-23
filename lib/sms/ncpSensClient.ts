@@ -6,6 +6,7 @@
  */
 
 import crypto from "crypto";
+import { relayRoute, sensRoute } from "./sendRoute";
 
 // ============================================
 // 타입 정의
@@ -53,11 +54,12 @@ export class NCPSensClient {
   constructor() {
     // 환경변수에서 로드
     this.serviceId = process.env.NCP_SERVICE_ID || "";
-    this.accessKey = process.env.NCP_ACCESS_KEY || "";
-    this.secretKey = process.env.NCP_SECRET_KEY || "";
+    const route = relayRoute() ?? sensRoute();
+    this.accessKey = route.accessKey;
+    this.secretKey = route.secretKey;
     this.senderPhone =
       process.env.NCP_SENDER_PHONE || process.env.NCP_PHONE_NUMBER || "";
-    this.baseUrl = "https://sens.apigw.ntruss.com";
+    this.baseUrl = route.baseUrl;
 
     // 환경변수 체크는 실제 발송 시점에 수행
     console.log("🔧 NCP SENS 설정:");

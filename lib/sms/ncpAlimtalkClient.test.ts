@@ -29,6 +29,7 @@ describe("ncpAlimtalkClient", () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
   });
 
   it("is off unless both the service and the channel are configured", () => {
@@ -72,6 +73,54 @@ describe("ncpAlimtalkClient", () => {
       },
     });
     expect(body.messages[0].buttons).toHaveLength(3);
+  });
+
+  describe("발송 서버", () => {
+    const input = {
+      to: "01066246615",
+      message: signupRemindTemplate(),
+      failover: { content: "문자" },
+    };
+    beforeEach(() => {
+      vi.stubEnv("RELAY_ACCESS_KEY", "relay");
+      vi.stubEnv("RELAY_SECRET_KEY", "secret");
+      vi.stubEnv("NCP_SENDER_PHONE", "01098979834");
+    });
+
+    it("sends through the relay with an explicit failover sender and reads the result there", async () => {
+      fetchMock.mockResolvedValueOnce(json(202, { requestId: "G4V1" }));
+      expect(await requestAlimtalk(input)).toEqual({ accepted: true, messageId: "G4V1" });
+      const [url, init] = fetchMock.mock.calls[0];
+      expect(url).toMatch(/^https:\/\/sms\.polarad\.co\.kr\//);
+      expect(init.headers["x-ncp-iam-access-key"]).toBe("relay");
+      expect(JSON.parse(init.body).messages[0].failoverConfig.from).toBe("01098979834");
+
+      fetchMock.mockResolvedValueOnce(json(200, { messages: [{ messageStatusName: "success" }] }));
+      expect(await getAlimtalkResult("G4V1")).toEqual({ state: "delivered" });
+      expect(fetchMock.mock.calls[1][0]).toMatch(/^https:\/\/sms\.polarad\.co\.kr\/.*\?requestId=G4V1$/);
+
+      fetchMock.mockResolvedValueOnce(json(200, { messages: [] }));
+      expect(await getAlimtalkResult("G4V1")).toEqual({ state: "pending" });
+
+      fetchMock.mockResolvedValueOnce(
+        json(200, { messages: [{ messageStatusName: "fail", messageStatusDesc: "알림톡 미도달", failover: { messageStatusName: "success" } }] }),
+      );
+      expect(await getAlimtalkResult("G4V1")).toEqual({ state: "failover", description: "알림톡 미도달" });
+    });
+
+    it("falls back to SENS when the relay rejects an unapproved template", async () => {
+      fetchMock.mockResolvedValueOnce(json(400, { errorMessage: "템플릿이 아직 승인되지 않았습니다" }));
+      fetchMock.mockResolvedValueOnce(json(202, { messages: [{ messageId: "m-1", requestStatusCode: "A000" }] }));
+      expect(await requestAlimtalk(input)).toEqual({ accepted: true, messageId: "m-1" });
+      expect(new URL(fetchMock.mock.calls[1][0]).host).toBe("sens.apigw.ntruss.com");
+      expect(fetchMock.mock.calls[1][1].headers["x-ncp-iam-access-key"]).toBe("access");
+    });
+
+    it("does not send again when the relay outcome is unknown", async () => {
+      fetchMock.mockResolvedValueOnce(json(504, {}));
+      await expect(requestAlimtalk(input)).rejects.toThrow("504");
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
   });
 
   it("reports a rejected request so the caller can send the SMS itself", async () => {
