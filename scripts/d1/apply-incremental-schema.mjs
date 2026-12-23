@@ -240,6 +240,8 @@ async function main() {
     for (const match of sql.matchAll(/CREATE\s+TABLE\s+IF\s+NOT\s+EXISTS\s+"([^"]+)"/gi)) expected.tables.push(match[1]);
     for (const match of sql.matchAll(/CREATE\s+(?:UNIQUE\s+)?INDEX\s+IF\s+NOT\s+EXISTS\s+"([^"]+)"/gi)) expected.indexes.push(match[1]);
     for (const match of sql.matchAll(/CREATE\s+TRIGGER\s+IF\s+NOT\s+EXISTS\s+"([^"]+)"/gi)) expected.triggers.push(match[1]);
+    // 뒤 파일에서 지운 인덱스는 없어야 맞다
+    for (const match of sql.matchAll(/DROP\s+INDEX\s+IF\s+EXISTS\s+"([^"]+)"/gi)) expected.indexes = expected.indexes.filter((name) => name !== match[1]);
   }
   const pendingFiles = [];
   for (const file of files) {
