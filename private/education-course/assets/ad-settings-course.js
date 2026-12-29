@@ -109,7 +109,7 @@ function formBuilder(view,n){
   const preview=view==='end'?'<b>신청 완료</b><div class="line"></div><div class="line" style="width:70%"></div><div class="mini-btn">웹사이트 보기</div>':view==='intro'?'<b>상담 신청</b><div class="preview-copy">신청 내용을 확인한 뒤 담당자가 연락드립니다.</div><div class="mini-btn">계속</div>':'<b>상담 신청</b><div class="mini-field">회사명</div><div class="mini-field">업종</div><div class="mini-field">이름</div><div class="mini-field">전화번호</div><div class="mini-btn">계속</div>';
   return chrome(`<div class="editor">${tree('ad')}<section class="editor-main"></section>${score()}<div class="builder"><aside class="builder-nav"><h3>양식 만들기</h3>${nav.map(x=>`<div class="builder-step ${x===step?'active':''} ${nav.indexOf(x)<nav.indexOf(step)?'done':''}">${x}</div>`).join('')}</aside><section class="builder-content">${content}</section><aside class="builder-preview"><div class="builder-phone"><div class="brand-ball"></div>${preview}</div></aside><div class="builder-bottom"><button class="ui-btn">임시 저장</button><button class="ui-btn blue">${view==='end'?'양식 만들기':'다음'}</button></div></div></div>`,'광고 관리자 · 양식 만들기');
 }
-function reviewScreen(n){return chrome(`<div class="editor">${tree('ad')}<section class="editor-main"><div class="editor-top"><strong>변경 사항 확인</strong><span class="save">게시 전</span></div><div class="panel"><div class="panel-title">캠페인</div><div class="panel-body"><div class="form-row"><div><b>잠재 고객</b></div><div class="field selected">일일 $20.00 · 최고 볼륨</div><span class="setting-status">완료</span></div></div></div><div class="panel"><div class="panel-title">광고 세트</div><div class="panel-body"><div class="form-row"><div><b>인스턴트 양식</b><small>전국 광고 기준</small></div><div class="field selected">대한민국 · 최소 25세 · 한국어</div><span class="setting-status">완료</span></div></div></div><div class="panel"><div class="panel-title">광고</div><div class="panel-body"><div class="form-row"><div><b>대표 계정 · 양식</b></div><div class="field selected">연결 완료</div><span class="setting-status">완료</span></div></div></div></section>${score()}<div class="editor-foot"><button class="ui-btn">돌아가기</button>${go('동의하고 게시',n,'ui-btn blue no-touch','교육 중 누르지 않기')}</div></div>`,'광고 관리자 · 검토');}
+function reviewScreen(n){return chrome(`<div class="editor">${tree('ad')}<section class="editor-main review-list"><div class="editor-top"><strong>변경 사항 확인</strong><span class="save">게시 전</span></div><div class="panel"><div class="panel-title">캠페인</div><div class="panel-body"><div class="form-row"><div><b>잠재 고객</b></div><div class="field selected">일일 $20.00 · 최고 볼륨</div><span class="setting-status">완료</span></div></div></div><div class="panel"><div class="panel-title">광고 세트</div><div class="panel-body"><div class="form-row"><div><b>인스턴트 양식</b><small>전국 광고 기준</small></div><div class="field selected">대한민국 · 최소 25세 · 한국어</div><span class="setting-status">완료</span></div><div class="form-row"><div><b>약관 동의함</b></div><div class="field selected">홍보할 Facebook 페이지</div><span class="setting-status">확인</span></div></div></div><div class="panel"><div class="panel-title">광고</div><div class="panel-body"><div class="form-row"><div><b>대표 계정 · 양식</b></div><div class="field selected">연결 완료</div><span class="setting-status">완료</span></div></div></div></section>${score()}<div class="editor-foot"><button class="ui-btn">돌아가기</button>${go('동의하고 게시',n,'ui-btn blue no-touch','교육 중 누르지 않기')}</div></div>`,'광고 관리자 · 검토');}
 const courseScenes=[
   {cover:1,part:'A',ey:'CHAPTER 07A · META ADS',title:'잠재 고객 광고<br><em>캠페인 · 광고 세트</em>',desc:'다른 광고를 먼저 살펴본 뒤 캠페인과 광고 세트에서 바꿀 값만 설정합니다.',route:['광고 라이브러리','캠페인','광고 세트']},
   {cover:1,part:'B',ey:'CHAPTER 07B · META ADS',title:'잠재 고객 광고<br><em>광고 · 인스턴트 양식</em>',desc:'07A에서 만든 광고 세트에 이어 광고와 Meta 인스턴트 양식을 완성합니다.',route:['광고','인스턴트 양식','게시 전 확인']},
@@ -126,6 +126,8 @@ const courseScenes=[
  {ey:'STEP 08',title:'전환 위치를<br><em>먼저 펼칩니다</em>',desc:'기본값인 웹사이트 및 인스턴트 양식을 그대로 쓰지 않습니다.',mode:'설정',screen:'conversion'},
  {ey:'STEP 09',title:'단일 전환 위치<br><em>인스턴트 양식</em>',desc:'Meta 안에서 바로 접수받는 구조를 선택합니다.',mode:'설정',screen:'instant'},
  {ey:'STEP 10',title:'홍보할<br><em>Facebook 페이지</em>',desc:'사업에 맞는 비즈니스 페이지를 정확히 선택합니다.',mode:'설정',screen:'basics'},
+ {concept:'leadgenTerms',part:'A',ey:'STEP 10-1',title:'광고 전에<br><em>약관 동의 한 번</em>',desc:'약관에 동의하지 않은 페이지는 광고를 켤 때 동의 안내가 뜨고 광고가 게재되지 않습니다.'},
+ {concept:'leadgenTermsSteps',part:'A',ey:'STEP 10-2',title:'페이지를 고르고<br><em>동의</em>',desc:'Facebook에 로그인한 뒤 위쪽에서 홍보할 페이지를 고르세요. 페이지 옆에 ‘동의함’이 보이면 끝입니다.'},
  {ey:'STEP 11',title:'성과 목표는<br><em>잠재 고객 수 극대화</em>',desc:'결과당 비용 목표는 입력하지 않습니다.',mode:'그대로',screen:'performance'},
  {ey:'STEP 12',title:'시작·종료 날짜는<br><em>건드리지 않음</em>',desc:'시작일과 종료일은 기본값 그대로 두고 별도로 설정하지 않습니다.',mode:'그대로',screen:'schedule'},
  {ey:'STEP 13',title:'타겟에서 먼저<br><em>관리 옵션 표시</em>',desc:'위치, 최소 연령, 언어는 이 버튼을 눌러야 나타납니다.',mode:'먼저 누름',screen:'audienceClosed'},
@@ -158,6 +160,24 @@ const courseScenes=[
 const part=document.body.dataset.part==='B'?'B':'A';
 const scenes=courseScenes.filter(s=>(s.part||(parseInt(s.ey.slice(5),10)>20?'B':'A'))===part);
 function conceptSlide(s){
+  if(s.concept==='leadgenTerms'||s.concept==='leadgenTermsSteps'){
+    const url='https://www.facebook.com/ads/leadgen/tos';
+    const steps=s.concept==='leadgenTermsSteps';
+    const cards=steps
+      ? [['01','주소 열기'],['02','내 페이지 고르기'],['03','약관 읽고 동의'],['04','동의함 확인']]
+      : [['누가 하나요','페이지 전체 관리 권한이 있는 사람만 가능'],['언제 하나요','광고를 켜기 전, 페이지마다 한 번'],['어디에 적용되나요','광고 관리자와 프로그램(API)으로 만든 광고 모두']];
+    return `<section class="slide"><div class="concept lead-terms">
+      <div class="concept-copy"><span class="step-no">${s.ey}</span><h1>${s.title}</h1><p>${s.desc}</p></div>
+      <div class="library-panel"><div class="library-bar"><i></i>잠재 고객용 광고 약관</div>
+        <div class="library-body">
+          <div class="library-url">${url.slice('https://www.'.length)}</div>
+          <div class="library-steps${steps?' four':''}">${cards.map(([label,text])=>`<div class="library-step"><b>${label}</b><strong>${text}</strong></div>`).join('')}</div>
+          <p class="library-scope">${steps?'약관 미동의로 반려된 광고는 동의한 뒤 다시 게시하세요.':'광고 계정 권한만으로는 동의할 수 없습니다. 임시 광고를 만들 필요는 없습니다.'}</p>
+          <a class="library-link" href="${url}" target="_blank" rel="noopener noreferrer">약관 열기</a>
+          ${steps?'':`<button type="button" class="library-link leadgen-copy" data-leadgen-url="${url}" aria-live="polite">주소 복사</button>`}
+        </div>
+      </div></div></section>`;
+  }
   if(s.concept==='adLibrary')return `<section class="slide"><div class="concept"><div class="concept-copy"><span class="step-no">${s.ey}</span><h1>${s.title}</h1><p>${s.desc}</p></div><div class="library-panel library-site"><div class="library-site-head"><img src="${A}meta-glyph.svg" alt=""><b>광고 라이브러리</b><span>광고 라이브러리 보고서 &nbsp; API</span></div><div class="library-site-body"><span class="library-site-kicker">META AD LIBRARY</span><h2>광고 라이브러리</h2><p>Meta 기술에서 현재 게재 중인 광고를 검색할 수 있습니다.</p><div class="library-search-title"><h3>광고 검색</h3><small>국가와 광고 카테고리를 선택하세요</small></div><div class="library-control-row"><div class="library-field"><label>국가</label><div class="library-select" aria-label="국가 대한민국">대한민국 <span class="chevron" aria-hidden="true">⌄</span></div></div><div class="library-field library-category-field"><label for="library-category-toggle">광고 카테고리</label><button type="button" id="library-category-toggle" class="library-select category library-category-toggle" aria-expanded="false" aria-controls="library-category-menu"><span class="library-selected">광고 카테고리 선택</span><span class="chevron" aria-hidden="true">⌄</span></button><div id="library-category-menu" class="library-dropdown" hidden><button type="button" class="library-all-choice">모든 광고</button><div>사회 문제, 선거 또는 정치</div><div>주택</div><div>고용</div><div>금융 상품 및 서비스</div></div></div></div><form class="library-query" action="https://www.facebook.com/ads/library/" method="get" target="_blank" rel="noopener noreferrer"><input type="hidden" name="country" value="KR"><input type="hidden" name="ad_type" value="all"><input type="search" name="q" aria-label="광고주 또는 키워드 검색" placeholder="광고주 또는 키워드 검색" required disabled><button type="submit" disabled>검색</button></form><div class="library-practice" aria-live="polite">모든 광고가 선택됐습니다. 이제 광고주 이름이나 키워드를 검색해 보세요.</div><div class="library-site-footer"><span>교육용 연습 화면</span><a class="library-link" href="https://www.facebook.com/ads/library/?country=KR&amp;ad_type=all" target="_blank" rel="noopener noreferrer">실제 Meta 광고 라이브러리 열기</a></div></div></div></div></section>`;
   if(s.concept==='adLibraryRead')return `<section class="slide"><div class="concept"><div class="concept-copy"><span class="step-no">${s.ey}</span><h1>${s.title}</h1><p>${s.desc}</p></div><div class="library-panel library-example"><small>가상 예시 · 실제 광고 화면이 아닙니다</small><div class="library-ads"><article class="library-ad"><div class="library-ad-head">광고주 A<small>예시 광고</small></div><div class="library-art">무료 상담 안내</div><p>첫 문장과 제안 내용을 비교</p></article><article class="library-ad"><div class="library-ad-head">광고주 B<small>예시 광고</small></div><div class="library-art">서비스 특징 소개</div><p>이미지 구성과 행동 유도 비교</p></article></div><p class="library-scope">일반 광고는 주로 현재 게재 중인 광고를 볼 수 있습니다. 이 화면만으로 성과·매출·상세 타게팅은 알 수 없습니다.</p></div></div></section>`;
   if(s.concept==='goals')return `<section class="slide"><div class="concept"><div class="concept-copy"><span class="step-no">${s.ey}</span><h1>${s.title}</h1><p>${s.desc}</p></div><div class="goal-stack"><div class="goal-row active"><div class="goal-icon">A</div><div><strong>인지도</strong><span>상호와 이름을 먼저 기억시킬 때</span></div><b>가끔 사용</b></div><div class="goal-row active"><div class="goal-icon">T</div><div><strong>트래픽</strong><span>신청할 홈페이지 화면이 준비된 경우</span></div><b>조건부 사용</b></div><div class="goal-row active recommended"><div class="goal-icon">L</div><div><strong>잠재 고객</strong><span>광고 안에서 연락처를 바로 받을 때</span></div><b>교육 기본값</b></div><div class="goal-row goal-skip"><div class="goal-icon">−</div><div><strong>참여 · 앱 홍보 · 판매</strong><span>이번 과정에서는 설정하지 않습니다</span></div><b>제외</b></div></div></div></section>`;
@@ -191,4 +211,24 @@ const slides=[...document.querySelectorAll('.slide')];let index=0;const current=
 function show(n){index=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===index));current.textContent=String(index+1).padStart(2,'0');progress.style.width=`${(index+1)/slides.length*100}%`;prevButton.textContent=index===0?'이전 챕터':'이전';nextButton.textContent=index===slides.length-1?(part==='A'?'07B 이어서':'AI 자동화 설정'):'다음';history.replaceState(null,'',`#/${index+1}`)}
 function move(delta){if(delta<0&&index===0){location.href=previousChapter;return}if(delta>0&&index===slides.length-1){location.href=nextChapter;return}show(index+delta)}
 document.addEventListener('click',e=>{const target=e.target.closest('[data-go]');if(target){e.stopPropagation();show(Number(target.dataset.go))}});prevButton.onclick=()=>move(-1);nextButton.onclick=()=>move(1);document.getElementById('replay').onclick=()=>show(0);document.getElementById('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();const nextKeys=new Set(['ArrowRight','ArrowDown','PageDown',' ','Enter','MediaTrackNext']),previousKeys=new Set(['ArrowLeft','ArrowUp','PageUp','Backspace','MediaTrackPrevious']);addEventListener('keydown',e=>{if(e.repeat)return;if(nextKeys.has(e.key)){e.preventDefault();move(1);return}if(previousKeys.has(e.key)){e.preventDefault();move(-1);return}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);if(e.key.toLowerCase()==='r')show(index);if(e.key.toLowerCase()==='f')document.getElementById('full').click()});show(Math.max(0,(parseInt(location.hash.split('/')[1],10)||1)-1));
-document.querySelectorAll('.library-link').forEach(link=>link.addEventListener('keydown',event=>event.stopPropagation()));
+document.querySelectorAll('.library-link').forEach(link=>link.addEventListener('keydown',event=>{
+  if(!link.closest('.lead-terms')||event.key==='Enter'||event.key===' ')event.stopPropagation();
+}));
+const copyTerms=stage.querySelector('.leadgen-copy');
+copyTerms?.addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText(copyTerms.dataset.leadgenUrl);
+    copyTerms.textContent='복사 완료';
+  }catch{
+    const address=copyTerms.parentElement.querySelector('.library-url');
+    const fullAddress=document.createElement('input');
+    fullAddress.readOnly=true;
+    fullAddress.value=copyTerms.dataset.leadgenUrl;
+    fullAddress.className='library-url';
+    fullAddress.setAttribute('aria-label','복사할 전체 주소');
+    address.replaceWith(fullAddress);
+    fullAddress.select();
+    copyTerms.textContent='선택한 주소를 복사하세요';
+    fullAddress.addEventListener('blur',()=>fullAddress.replaceWith(address),{once:true});
+  }
+});
