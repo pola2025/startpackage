@@ -38,11 +38,10 @@
 .tab[aria-selected="true"] { border-color: var(--explorer-navy); background: var(--explorer-navy); color: #ffffff; }
 .tab:focus-visible, .tools button:focus-visible, .tools a:focus-visible, .selectionBar button:focus-visible { outline: 3px solid #22c55e; outline-offset: 2px; }
 
-.newBadge, .paidBadge, .selectedBadge, .pageCount { flex: none; padding: 2px 5px; border-radius: 999px; font-size: 10px; font-weight: 800; }
+.newBadge, .selectedBadge, .pageCount { flex: none; padding: 2px 5px; border-radius: 999px; font-size: 10px; font-weight: 800; }
 .newBadge, .selectedBadge { background: #dcfce7; color: #166534; }
-.paidBadge { background: #fff1cc; color: #8a4c08; }
 .pageCount { background: #edf2f6; color: #445a6e; }
-.tab[aria-selected="true"] .newBadge, .tab[aria-selected="true"] .paidBadge { background: rgba(255,255,255,.16); color: #ffffff; }
+.tab[aria-selected="true"] .newBadge { background: rgba(255,255,255,.16); color: #ffffff; }
 
 .viewer { overflow: hidden; border: 1px solid #bcc9d4; border-radius: 12px; background: #ffffff; }
 .viewerHeader { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 16px; border-bottom: 1px solid var(--explorer-line); }
@@ -73,11 +72,10 @@
 .selectionBar { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 15px 16px; border-top: 1px solid var(--explorer-line); background: #ffffff; }
 .selectionBar strong { color: var(--explorer-navy); font-size: 13px; }
 .selectionBar p { margin: 3px 0 0; color: var(--explorer-muted); font-size: 11px; line-height: 1.5; }
-.selectButton, .paidSelect { min-height: 44px; flex: none; padding: 10px 17px; border-radius: 7px; font-size: 13px; font-weight: 800; }
+.selectButton { min-height: 44px; flex: none; padding: 10px 17px; border-radius: 7px; font-size: 13px; font-weight: 800; }
 .selectButton { border: 1px solid var(--explorer-green); background: var(--explorer-green); color: #ffffff; }
 .selectButton:hover:not(:disabled) { border-color: var(--explorer-green-dark); background: var(--explorer-green-dark); }
-.selectButton:disabled, .paidSelect:disabled { cursor: not-allowed; opacity: .62; }
-.paidSelect { border: 1px solid #d79b32; background: #fff7e5; color: #7a460a; }
+.selectButton:disabled { cursor: not-allowed; opacity: .62; }
 .empty { padding: 28px; border: 1px solid var(--explorer-line); border-radius: 10px; background: #ffffff; color: #526579; text-align: center; }
 
 @keyframes explorer-spin { to { transform: rotate(360deg); } }

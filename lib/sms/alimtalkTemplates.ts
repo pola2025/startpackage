@@ -54,18 +54,6 @@ export function shippingStartTemplate(input: {
   };
 }
 
-/** 마케팅 지원 연장 승인 안내. 결제 계좌는 템플릿에 고정돼 있어 바뀌면 다시 검수받아야 한다. */
-export function marketingExtensionApprovedTemplate(input: {
-  endDate: string;
-  amount: string;
-}): AlimtalkMessage {
-  return {
-    templateCode: "spMktExtApproved01",
-    content: `[스타트패키지] 마케팅 지원 연장이 승인되었습니다.\n\n새로운 종료일: ${input.endDate}\n\n결제 정보: 우리은행 1005-302-954803 폴라애드(이재호) / ${input.amount}(VAT포함)`,
-    buttons: [link("내용 확인하기", `${SITE}/dashboard`)],
-  };
-}
-
 /**
  * 2주차 가입·자료 제출 안내. 아직 가입하지 않은 명단 대상자에게도 가므로 이름 변수를 두지 않는다.
  * 알림톡이 실패하면 같은 문구가 문자로 나간다.

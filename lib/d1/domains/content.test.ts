@@ -74,6 +74,13 @@ describe("content D1 operations", () => {
     expect(result.alerts.some((alert) => alert.id === "alert-100")).toBe(true);
   });
 
+  it("blocks new marketing extensions without writing a request", async () => {
+    const db = seed();
+    await expect(contentOperation(db, "marketing-extension-request", { userId: "user-1" }, "s".repeat(32)))
+      .rejects.toMatchObject({ status: 410 });
+    expect(db.raw.prepare('SELECT COUNT(*) AS total FROM "marketing_extension_requests"').get()).toEqual({ total: 0 });
+  });
+
   it("enforces one pending extension request with the migration index", () => {
     const db = seed();
     const timestamp = Date.now();

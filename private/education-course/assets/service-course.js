@@ -10,7 +10,6 @@
   const types=(scene)=>`<div class="surface logo-types zoomable media-gallery" data-detail="${scene.detail||scene.title}">${scene.items.map(item=>`<div class="logo-tile reveal"><img src="${A+item.src}" alt="${item.label}" data-label="${item.label}"><strong>${item.label}</strong></div>`).join('')}${scene.detailImages?.length?`<div class="detail-media-pool" hidden>${scene.detailImages.map(item=>`<img src="${A+item.src}" alt="${item.label}" data-label="${item.label}">`).join('')}</div>`:''}</div>`;
   const printCompare=(scene)=>`<div class="surface"><div class="print-compare"><div class="print-sample screen reveal"><strong>그라데이션<br>입체 질감<br>그림자 효과</strong></div><div class="print-divider"></div><div class="print-sample flat reveal"><strong>단순한 색상<br>명확한 외곽선</strong></div></div><div class="print-note">${scene.note}</div></div>`;
   const costs=(scene)=>`<div class="surface cost-list">${scene.rows.map(row=>`<div class="cost-row reveal"><strong>${row[0]}</strong><span>${row[1]}</span><b>${row[2]}</b></div>`).join('')}</div>`;
-  const products=(scene)=>`<div class="service-compare"><article class="service-product ads reveal"><span class="product-label">광고</span><h2>${scene.ads.title}</h2><p>${scene.ads.copy}</p><strong>${scene.ads.price}</strong></article><article class="service-product content reveal"><span class="product-label">콘텐츠</span><h2>${scene.content.title}</h2><p>${scene.content.copy}</p><strong>${scene.content.price}</strong></article>${scene.total?`<div class="bundle-total reveal"><span>두 상품 함께 신청</span><strong>${scene.total}</strong></div>`:''}</div>`;
   const channels=(scene)=>`<div class="surface channel-grid">${scene.items.map(item=>`<div class="channel reveal"><b>${item[0]}</b><span>${item[1]}</span></div>`).join('')}</div>`;
   const channelCards=(scene)=>`<div class="surface channel-card-grid">${scene.items.map((item,i)=>`<div class="channel-card reveal" style="animation-delay:${i*.12}s"><div class="channel-logo ${item.kind||''}"><img src="${A+item.logo}" alt="${item.title} 로고"></div><div><strong>${item.title}</strong><span>${item.copy}</span></div></div>`).join('')}</div>`;
   const flow=(scene)=>`<div class="surface flow">${scene.items.map((item,i)=>`${i?'<div class="flow-line"></div>':''}<div class="flow-step reveal" style="animation-delay:${i*.12}s"><span>STEP ${String(i+1).padStart(2,'0')}</span><b>${item[0]}</b><strong>${item[1]}</strong></div>`).join('')}</div>`;
@@ -36,7 +35,6 @@
     if(scene.visual==='logoTypes')return types(scene);
     if(scene.visual==='printCompare')return printCompare(scene);
     if(scene.visual==='costs')return costs(scene);
-    if(scene.visual==='products')return products(scene);
     if(scene.visual==='channels')return channels(scene);
     if(scene.visual==='channelCards')return channelCards(scene);
     if(scene.visual==='flow')return flow(scene);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HOMEPAGE_STYLE_OPTIONS, RETIRED_HOMEPAGE_STYLES, getHomepageStyleName, isPaidHomepageStyle } from '../homepage-styles';
+import { HOMEPAGE_STYLE_OPTIONS, RETIRED_HOMEPAGE_STYLES, getHomepageStyleName, getPreviousHomepageStyleName, isPaidHomepageStyle } from '../homepage-styles';
 
 describe('homepage replacement catalog', () => {
   it('excludes retired choices and keeps their historical labels', () => {
@@ -27,6 +27,9 @@ describe('homepage replacement catalog', () => {
     expect(getHomepageStyleName('https://jsbizfunding.kr/')).toBe('유료옵션 1');
     expect(getHomepageStyleName('https://startpackage-demo4.vercel.app/')).toBe('유료옵션 2');
     expect(getHomepageStyleName('https://richway-biz.com/')).toBe('유료옵션 3');
+    expect(getPreviousHomepageStyleName('https://startpackagedemo5.vercel.app/?old=1')).toBe('이전 옵션 3');
+    expect(getPreviousHomepageStyleName('유료옵션 2')).toBe('이전 옵션 2');
+    expect(getPreviousHomepageStyleName(HOMEPAGE_STYLE_OPTIONS[0].url)).toBeNull();
     expect(isPaidHomepageStyle('https://jsbizfunding.kr/')).toBe(true);
     expect(isPaidHomepageStyle('https://startpackage-demo4.vercel.app/')).toBe(true);
     expect(isPaidHomepageStyle('https://richway-biz.com/')).toBe(true);

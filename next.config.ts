@@ -51,7 +51,7 @@ const nextConfig: NextConfig = {
   // 없앤 화면(콘텐츠 제작 Tip·제작사례, 마케팅 소식)의 즐겨찾기는 첫 화면으로 보낸다
   async redirects() {
     return [
-      { source: "/dashboard/:page(content-tips|content-samples|announcements)/:path*", destination: "/dashboard", permanent: false },
+      { source: "/dashboard/:page(content-tips|content-samples|online-marketing|announcements)/:path*", destination: "/dashboard", permanent: false },
       { source: "/admin/:page(content-tips|announcements)", destination: "/admin", permanent: false },
     ];
   },

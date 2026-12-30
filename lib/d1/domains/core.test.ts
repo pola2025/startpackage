@@ -97,6 +97,14 @@ describe("coreOperation", () => {
     });
   });
 
+  it.each(["submission-save", "submission-update"] as const)("rejects retired styles on %s", async (operation) => {
+    const db = freshDatabase();
+    await expect(coreOperation(db, operation, {
+      userId: "user-test", data: { 홈페이지스타일: "https://richway-biz.com/?old=1" },
+    })).rejects.toMatchObject({ status: 400, message: "현재 선택할 수 없는 스타일입니다. 목록에서 다시 선택해 주세요." });
+    expect(db.raw.prepare("SELECT COUNT(*) AS count FROM submissions").get()).toEqual({ count: 0 });
+  });
+
   it("creates a missing submission before saving the first intake fields", async () => {
     const db = freshDatabase();
     const result = await coreOperation(db, "submission-save", { userId: "user-test", data: { 브랜드명: "첫 접수", 홈페이지스타일: "기본" }, now: 100 });

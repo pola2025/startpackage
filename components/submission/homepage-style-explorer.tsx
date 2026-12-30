@@ -3,11 +3,12 @@
 import {
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
   type KeyboardEvent,
 } from "react";
-import type { HomepageStyleOption } from "@/lib/homepage-styles";
+import { isPaidHomepageStyle, type HomepageStyleOption } from "@/lib/homepage-styles";
 import styles from "./homepage-style-explorer.module.css";
 
 type ViewportMode = "desktop" | "mobile";
@@ -38,11 +39,15 @@ function getDefaultUrl(options: HomepageStyleOption[], value?: string) {
 }
 
 export function HomepageStyleExplorer({
-  options,
+  options: suppliedOptions,
   value,
   onSelect,
   disabled = false,
 }: HomepageStyleExplorerProps) {
+  const options = useMemo(
+    () => suppliedOptions.filter((option) => !option.paid && !isPaidHomepageStyle(option.url)),
+    [suppliedOptions],
+  );
   const instanceId = useId();
   const [activeUrl, setActiveUrl] = useState(() =>
     getDefaultUrl(options, value),
@@ -200,9 +205,7 @@ export function HomepageStyleExplorer({
               onKeyDown={(event) => handleTabKeyDown(event, index)}
             >
               <span>{option.name}</span>
-              {option.paid ? (
-                <small className={styles.paidBadge}>문의</small>
-              ) : item.category === "new" ? (
+              {item.category === "new" ? (
                 <small className={styles.newBadge}>신규</small>
               ) : null}
             </button>
@@ -323,29 +326,19 @@ export function HomepageStyleExplorer({
           <div className={styles.selectionBar}>
             <div>
               <strong>
-                {active.paid
-                  ? "개별문의 스타일"
-                  : selected
-                    ? "현재 선택한 스타일"
-                    : "이 화면이 마음에 드시나요?"}
+                {selected ? "현재 선택한 스타일" : "이 화면이 마음에 드시나요?"}
               </strong>
               <p>
-                {active.paid
-                  ? "미리보기는 가능하며, 선택은 담당자 문의 후 진행합니다."
-                  : "탭 이동은 미리보기만 바꾸며 이 버튼을 눌러야 선택이 반영됩니다."}
+                탭 이동은 미리보기만 바꾸며 이 버튼을 눌러야 선택이 반영됩니다.
               </p>
             </div>
             <button
               type="button"
-              className={active.paid ? styles.paidSelect : styles.selectButton}
-              disabled={active.paid || disabled || selected}
+              className={styles.selectButton}
+              disabled={disabled || selected}
               onClick={() => onSelect(active.url)}
             >
-              {active.paid
-                ? "선택 불가 · 개별문의"
-                : selected
-                  ? "선택됨"
-                  : "이 스타일 선택"}
+              {selected ? "선택됨" : "이 스타일 선택"}
             </button>
           </div>
         ) : null}

@@ -1,3 +1,4 @@
+import { isPaidHomepageStyle } from "@/lib/homepage-styles";
 import { z } from "zod";
 import { randomUUID } from "node:crypto";
 import { DataServiceError, type Database, type SqlValue, type Statement } from "../database";
@@ -67,6 +68,9 @@ export async function contentOperation(db: Database, operation: string, input: u
     await requireUser(db, data.userId);
     const existing = await db.prepare('SELECT * FROM "submissions" WHERE "userId" = ? LIMIT 1').bind(data.userId).first<Record<string, unknown>>();
     const now = Date.now();
+    if (isPaidHomepageStyle(data.changes.홈페이지스타일) && data.changes.홈페이지스타일 !== existing?.홈페이지스타일) {
+      throw new DataServiceError(400, "현재 선택할 수 없는 스타일입니다. 목록에서 다시 선택해 주세요.");
+    }
     const encryptedChanges = encryptSubmissionSecrets(data.changes, data.userId, _encryptionKey);
     const values = HOMEPAGE_FIELDS.map((field) => encryptedChanges[field]);
     if (existing) {
@@ -211,24 +215,7 @@ export async function contentOperation(db: Database, operation: string, input: u
     return { success: true, alerts };
   }
   if (operation === "marketing-extension-request") {
-    const data = parse(actor.extend({ requestMessage: z.string().max(4000).optional() }).strict(), input);
-    const current = await db.prepare('SELECT "marketingSupportEnabled","marketingSupportEndDate","이름","email" FROM "users" WHERE "id" = ? LIMIT 1').bind(user.id).first<Record<string, unknown>>();
-    if (!current) throw new DataServiceError(404, "User not found");
-    if (current.marketingSupportEnabled !== 1 || typeof current.marketingSupportEndDate !== "number") throw new DataServiceError(400, "마케팅 지원이 활성화되지 않았습니다");
-    const pending = await db.prepare('SELECT "id" FROM "marketing_extension_requests" WHERE "userId" = ? AND "status" = ? LIMIT 1').bind(user.id, "pending").first();
-    if (pending) throw new DataServiceError(400, "이미 처리 대기 중인 연장 신청이 있습니다");
-    const currentEndDate = Number(current.marketingSupportEndDate);
-    const newEnd = new Date(currentEndDate);
-    newEnd.setDate(newEnd.getDate() + 56);
-    const now = Date.now();
-    const requestId = randomUUID();
-    try {
-      await db.prepare(`INSERT INTO "marketing_extension_requests" ("id","userId","requestDate","currentEndDate","newEndDate","requestMessage","status","createdAt","updatedAt") VALUES (?,?,?,?,?,?,?, ?, ?)`)
-        .bind(requestId, user.id, now, currentEndDate, newEnd.getTime(), data.requestMessage ?? "", "pending", now, now).all();
-    } catch {
-      throw new DataServiceError(409, "이미 처리 대기 중인 연장 신청이 있습니다");
-    }
-    return { success: true, id: requestId, currentEndDate, newEndDate: newEnd.getTime(), requestMessage: data.requestMessage ?? "", userName: current.이름, email: current.email };
+    throw new DataServiceError(410, "신청이 종료되었습니다.");
   }
   throw new DataServiceError(404, "Unknown content operation");
 }

@@ -151,7 +151,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           error:
-            "유료옵션은 Meta 광고 유료 결제 시 제공되며 개별문의가 필요합니다.",
+            "현재 선택할 수 없는 스타일입니다. 목록에서 다시 선택해 주세요.",
         },
         { status: 400 },
       );
@@ -177,6 +177,7 @@ export async function POST(request: NextRequest) {
       existingSecrets = await prisma.submission.findUnique({
         where: { userId: session.user.id },
         select: {
+          홈페이지스타일: true,
           해외결제카드앞면URL: true,
           해외결제카드뒷면URL: true,
           해외결제카드유효기간: true,
@@ -184,6 +185,11 @@ export async function POST(request: NextRequest) {
           GmailPW: true,
         },
       }) as Record<string, unknown> | null;
+    }
+    // 다른 정보만 저장할 때 기존 신청의 스타일을 지우지 않는다.
+    const previousStyle = existingSecrets?.홈페이지스타일;
+    if (body.홈페이지스타일 === undefined && typeof previousStyle === "string" && isPaidHomepageStyle(previousStyle)) {
+      updateData.홈페이지스타일 = previousStyle;
     }
     let plaintextUpdate: Record<string, string | null | undefined>;
     try {

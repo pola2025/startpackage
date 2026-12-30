@@ -75,7 +75,7 @@ export const WIZARD_STEPS: WizardStepConfig[] = [
     id: "marketing",
     title: "마케팅 계정 정보",
     shortTitle: "마케팅",
-    description: "마케팅 대행에 필요한 계정 정보를 입력해주세요",
+    description: "기본 지원과 홈페이지 연결에 필요한 계정 정보를 입력해주세요",
     estimatedTime: "약 2분",
     isRequired: false,
     fields: ["InstagramID", "InstagramPW", "네이버검색광고ID", "네이버검색광고PW", "솔라피ID", "솔라피PW", "GmailID", "GmailPW"],

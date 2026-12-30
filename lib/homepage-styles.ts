@@ -132,8 +132,16 @@ const LEGACY_HOMEPAGE_STYLE_NAMES: Record<string, string> = {
   "https://startpackagedemo5.vercel.app/": "유료옵션 3",
 };
 
+export function getPreviousHomepageStyleName(url?: string | null) {
+  if (!isPaidHomepageStyle(url)) return null;
+  return getHomepageStyleName(url)?.replace("유료옵션", "이전 옵션") ?? null;
+}
+
 export function getHomepageStyleName(url?: string | null) {
   const normalizedUrl = normalizeHomepageStyleUrl(url);
+
+  const labelIndex = PAID_HOMEPAGE_STYLE_LABELS.indexOf(normalizeHomepageStyleLabel(url));
+  if (labelIndex >= 0) return LEGACY_HOMEPAGE_STYLE_NAMES[PAID_HOMEPAGE_STYLE_URLS[labelIndex]];
 
   const matched = HOMEPAGE_STYLE_OPTIONS.find(
     (style) => normalizeHomepageStyleUrl(style.url) === normalizedUrl,

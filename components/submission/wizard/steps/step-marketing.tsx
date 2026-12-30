@@ -58,7 +58,7 @@ export function StepMarketing({ formData, onChange, errors = {} }: StepMarketing
     <StepCard>
       <StepHeader
         title="마케팅 계정 정보"
-        description="마케팅 대행에 필요한 계정 정보입니다"
+        description="기본 지원과 홈페이지 연결에 필요한 계정 정보입니다"
         icon="📱"
         badge={<OptionalBadge />}
       />
@@ -67,7 +67,7 @@ export function StepMarketing({ formData, onChange, errors = {} }: StepMarketing
       <SecurityNotice type="marketing" compact />
 
       <StepNotice type="info">
-        이 단계는 선택사항입니다. 마케팅 서비스 이용 시 필요합니다.
+        이 단계는 선택사항입니다. 필요한 계정만 입력해 주세요.
       </StepNotice>
 
       <div className="space-y-6">
@@ -78,7 +78,7 @@ export function StepMarketing({ formData, onChange, errors = {} }: StepMarketing
             인스타그램 계정
           </p>
           <p className="text-xs text-gray-400">
-            💡 인스타그램 마케팅 대행에 필요합니다
+            💡 인스타그램 계정 연결에 필요합니다
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <StepField label="아이디" error={errors.InstagramID}>
@@ -112,7 +112,7 @@ export function StepMarketing({ formData, onChange, errors = {} }: StepMarketing
             네이버 검색광고 계정
           </p>
           <p className="text-xs text-gray-400">
-            💡 네이버 키워드 광고 대행에 필요합니다
+            💡 네이버 검색광고 설정 지원에 필요합니다
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <StepField label="아이디" error={errors.네이버검색광고ID}>

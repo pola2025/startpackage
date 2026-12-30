@@ -54,13 +54,11 @@ describe("HomepageStyleExplorer", () => {
     expect(onSelect).toHaveBeenCalledWith("https://example.com/new");
   });
 
-  it("유료 스타일은 볼 수 있지만 선택할 수 없다", () => {
+  it("이전 유료 스타일은 탭과 미리보기에서 제외한다", () => {
     const onSelect = vi.fn();
     render(<HomepageStyleExplorer options={options} onSelect={onSelect} />);
-    fireEvent.click(screen.getByRole("tab", { name: /유료 스타일/ }));
-    const paidButton = screen.getByRole("button", { name: "선택 불가 · 개별문의" });
-    expect(paidButton).toBeDisabled();
-    fireEvent.click(paidButton);
+    expect(screen.queryByRole("tab", { name: /유료 스타일/ })).toBeNull();
+    expect(screen.getAllByRole("tab")).toHaveLength(2);
     expect(onSelect).not.toHaveBeenCalled();
   });
 
@@ -100,8 +98,8 @@ describe("HomepageStyleExplorer", () => {
     fireEvent.keyDown(currentTab, { key: "ArrowRight" });
     expect(screen.getByRole("tab", { name: /신규 스타일/ })).toHaveAttribute("aria-selected", "true");
     fireEvent.keyDown(screen.getByRole("tab", { name: /신규 스타일/ }), { key: "End" });
-    expect(screen.getByRole("tab", { name: /유료 스타일/ })).toHaveAttribute("aria-selected", "true");
-    fireEvent.keyDown(screen.getByRole("tab", { name: /유료 스타일/ }), { key: "Home" });
+    expect(screen.getByRole("tab", { name: /신규 스타일/ })).toHaveAttribute("aria-selected", "true");
+    fireEvent.keyDown(screen.getByRole("tab", { name: /신규 스타일/ }), { key: "Home" });
     expect(currentTab).toHaveAttribute("aria-selected", "true");
   });
 

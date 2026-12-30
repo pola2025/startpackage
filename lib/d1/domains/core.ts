@@ -1,3 +1,4 @@
+import { isPaidHomepageStyle } from "@/lib/homepage-styles";
 import { DataServiceError, type Database, type SqlValue } from "../database";
 import { createSignup, type SignupInput } from "../commands/signup";
 import { confirmDesign, type ConfirmInput } from "../commands/confirm-design";
@@ -680,6 +681,9 @@ async function updateUserSlackChannel(db: Database, input: CoreInput): Promise<u
 function securedSubmissionInput(input: CoreInput, key?: string): CoreInput {
   if (!input.data || typeof input.data !== "object" || Array.isArray(input.data)) {
     throw new DataServiceError(400, "Invalid submission data");
+  }
+  if ("홈페이지스타일" in input.data && isPaidHomepageStyle(String(input.data.홈페이지스타일 ?? ""))) {
+    throw new DataServiceError(400, "현재 선택할 수 없는 스타일입니다. 목록에서 다시 선택해 주세요.");
   }
   const data = encryptSubmissionSecrets(dropMaskedSecretFields(input.data), userId(input), key);
   return { ...input, data };

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { History } from "lucide-react";
-import { getHomepageStyleName } from "@/lib/homepage-styles";
+import { getHomepageStyleName, getPreviousHomepageStyleName } from "@/lib/homepage-styles";
 import { SUBMISSION_SLACK_FIELDS } from "@/lib/notification/submissionSlackFields";
 
 interface Entry {
@@ -42,7 +42,7 @@ const VALUE_NAMES: Record<string, string> = {
 
 function display(field: string, value?: string | null) {
   if (!value) return "삭제";
-  if (field === "홈페이지스타일") return getHomepageStyleName(value) || value;
+  if (field === "홈페이지스타일") return getPreviousHomepageStyleName(value) || getHomepageStyleName(value) || value;
   if (field === "MetaSetupType") return VALUE_NAMES[value] ?? value;
   return value;
 }

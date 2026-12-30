@@ -8,7 +8,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Facebook,
@@ -21,11 +20,6 @@ import {
   TrendingUp,
   Info,
 } from "lucide-react";
-import {
-  ONLINE_MARKETING_BILLING_WEEKS,
-  ONLINE_MARKETING_TOTAL_PRICE,
-  formatWon,
-} from "@/lib/marketing-pricing";
 
 export default function MetaAdsPage() {
   return (
@@ -457,58 +451,13 @@ export default function MetaAdsPage() {
         </CardContent>
       </Card>
 
-      {/* 비용 안내 */}
-      <Card className="border-gold-200 bg-gold-50 shadow-sm">
-        <CardHeader className="p-4 md:p-6">
-          <CardTitle className="text-navy-900 flex items-center gap-2 text-base md:text-lg">
-            <DollarSign className="w-4 h-4 md:w-5 md:h-5" />
-            서비스 비용 안내
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="p-4 md:p-6 pt-0 md:pt-0">
-          <div className="space-y-2 md:space-y-3">
-            <div className="bg-white border border-green-200 rounded-lg p-3 md:p-4">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 flex-1 min-w-0">
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-semibold text-green-900 text-sm md:text-base whitespace-nowrap">
-                      마케팅 지원 기간 중
-                    </h4>
-                  </div>
-                  <p className="text-xl md:text-2xl font-bold text-green-600 whitespace-nowrap">
-                    무료
-                  </p>
-                </div>
-                <Badge className="bg-green-600 text-xs whitespace-nowrap flex-shrink-0">
-                  지원 서비스
-                </Badge>
-              </div>
-            </div>
-            <div className="bg-white border border-gold-200 rounded-lg p-3 md:p-4">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 flex-1 min-w-0">
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-semibold text-navy-900 text-sm md:text-base whitespace-nowrap">
-                      지원 기간 종료 후
-                    </h4>
-                  </div>
-                  <div className="flex items-baseline gap-1">
-                    <p className="text-base md:text-2xl font-bold text-navy-900">
-                      {ONLINE_MARKETING_BILLING_WEEKS}주 {formatWon(ONLINE_MARKETING_TOTAL_PRICE)}원
-                    </p>
-                    <p className="text-[10px] md:text-sm text-gray-600">
-                      (VAT 포함)
-                    </p>
-                  </div>
-                </div>
-                <Badge className="bg-navy-900 text-xs whitespace-nowrap flex-shrink-0">
-                  유료 서비스
-                </Badge>
-              </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      <Alert className="border-green-200 bg-green-50">
+        <CheckCircle2 className="h-4 w-4 text-green-700" />
+        <AlertDescription className="text-sm text-green-900">
+          <strong>기본 지원 안내</strong>
+          <p>마케팅 지원 기간에는 광고 설정을 무료로 도와드립니다. 광고비는 회원님의 결제 수단으로 Meta에 직접 납부합니다.</p>
+        </AlertDescription>
+      </Alert>
 
       {/* 문의하기 버튼 */}
       <div className="flex justify-center pb-4 md:pb-0">

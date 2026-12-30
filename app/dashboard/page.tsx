@@ -9,7 +9,6 @@ import { canConfirmDesign, requiresShippingStep } from "@/lib/design-confirm";
 import { redirect } from "next/navigation";
 import { formatDday } from "@/lib/utils";
 import PrintRequestButton from "./print-request-button";
-import MarketingExtensionDialog from "./marketing-extension-dialog";
 import { ensureUserWorkflows } from "@/lib/ensureUserWorkflows";
 import { normalizeDashboardDates } from "@/lib/dashboard/serialization";
 import ProjectProgress from "@/components/dashboard/project-progress";
@@ -51,7 +50,6 @@ type DashboardUser = Prisma.UserGetPayload<{
     cohort: true;
     submission: true;
     workflows: true;
-    marketingExtensionRequests: true;
     communicationThreads: { include: { messages: true } };
   };
 }>;
@@ -80,12 +78,6 @@ export default async function UserDashboard() {
       submission: true,
       workflows: {
         orderBy: { createdAt: "asc" },
-      },
-      marketingExtensionRequests: {
-        orderBy: {
-          requestDate: "desc",
-        },
-        take: 1,
       },
       communicationThreads: {
         include: {
@@ -340,27 +332,6 @@ export default async function UserDashboard() {
     });
   }
 
-  // 9. 마케팅 지원 연장 신청
-  if (marketingEndDate) {
-    const now = new Date();
-    const daysRemaining = Math.ceil(
-      (marketingEndDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24),
-    );
-    const hasPendingExtension = user.marketingExtensionRequests.some(
-      (req) => req.status === "pending",
-    );
-    if (daysRemaining <= 7 && daysRemaining > 0 && !hasPendingExtension) {
-      notifications.push({
-        id: "marketing-extension",
-        priority: 3,
-        type: "warning",
-        message: "마케팅 지원 연장 신청이 가능합니다",
-        link: "/dashboard#marketing-extension",
-        badge: "연장신청",
-      });
-    }
-  }
-
   // 10. 제작 완료 확인
   const completedWorkflows = user.workflows.filter(
     (w) =>
@@ -378,36 +349,6 @@ export default async function UserDashboard() {
       badge: "완료확인",
     });
   });
-
-  // 11. 마케팅 연장 승인됨
-  const approvedExtension = user.marketingExtensionRequests.find(
-    (req) => req.status === "approved",
-  );
-  if (approvedExtension) {
-    notifications.push({
-      id: "extension-approved",
-      priority: 3,
-      type: "success",
-      message: "마케팅 지원 연장이 승인되었습니다",
-      link: "/dashboard",
-      badge: "승인완료",
-    });
-  }
-
-  // 12. 마케팅 연장 거절됨
-  const rejectedExtension = user.marketingExtensionRequests.find(
-    (req) => req.status === "rejected",
-  );
-  if (rejectedExtension) {
-    notifications.push({
-      id: "extension-rejected",
-      priority: 3,
-      type: "warning",
-      message: "마케팅 지원 연장이 거절되었습니다",
-      link: "/dashboard/status",
-      badge: "확인필요",
-    });
-  }
 
   // 14. 인쇄물 주문 가능
   const orderableWorkflows = user.workflows.filter(
@@ -650,7 +591,6 @@ export default async function UserDashboard() {
       {/* Marketing Support — 아코디언 (기본 접힘) */}
       {marketingStartDate && marketingEndDate && (
         <details
-          id="marketing-extension"
           className="bg-white border border-gray-200 rounded-lg"
         >
           <summary className="flex items-center gap-2 p-3 md:p-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
@@ -715,41 +655,6 @@ export default async function UserDashboard() {
                 );
               })}
             </div>
-
-            {/* 연장 신청 */}
-            {(() => {
-              const now = new Date();
-              const daysRemaining = Math.ceil(
-                (marketingEndDate.getTime() - now.getTime()) /
-                  (1000 * 60 * 60 * 24),
-              );
-              const hasPendingRequest = user.marketingExtensionRequests.some(
-                (req) => req.status === "pending",
-              );
-
-              if (hasPendingRequest) {
-                return (
-                  <div className="flex items-center gap-2 p-2 bg-gold-50 border border-gold-200 rounded-lg text-xs text-gold-700">
-                    <Clock className="w-3.5 h-3.5" />
-                    연장 신청 검토 중
-                  </div>
-                );
-              }
-
-              return (
-                <div className="flex items-center justify-between p-2 bg-gov-blue-50 rounded border border-gov-blue-100">
-                  <div className="text-xs">
-                    <span className="text-gray-600">남은 기간: </span>
-                    <span
-                      className={`font-bold ${daysRemaining <= 7 ? "text-amber-600" : "text-gov-blue"}`}
-                    >
-                      {daysRemaining > 0 ? `${daysRemaining}일` : "종료됨"}
-                    </span>
-                  </div>
-                  <MarketingExtensionDialog currentEndDate={marketingEndDate} />
-                </div>
-              );
-            })()}
           </div>
         </details>
       )}

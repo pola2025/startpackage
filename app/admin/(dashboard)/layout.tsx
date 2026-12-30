@@ -15,7 +15,6 @@ import {
   Package,
   Menu,
   X,
-  Megaphone,
   MessageSquare,
   Shield,
   Zap,
@@ -84,11 +83,6 @@ const navigation = [
     name: "Meta 설정요청",
     href: "/admin/meta-setup",
     icon: Facebook,
-  },
-  {
-    name: "마케팅 연장",
-    href: "/admin/marketing-extensions",
-    icon: Megaphone,
   },
   {
     name: "커뮤니케이션",

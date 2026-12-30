@@ -116,7 +116,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            "유료옵션은 Meta 광고 유료 결제 시 제공되며 개별문의가 필요합니다.",
+            "현재 선택할 수 없는 스타일입니다. 목록에서 다시 선택해 주세요.",
         },
         { status: 400 },
       );

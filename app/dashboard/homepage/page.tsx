@@ -31,6 +31,7 @@ import { HomepageStyleExplorer } from "@/components/submission/homepage-style-ex
 import {
   HOMEPAGE_STYLE_OPTIONS,
   getHomepageStyleName,
+  getPreviousHomepageStyleName,
   isPaidHomepageStyle,
 } from "@/lib/homepage-styles";
 import { MASKED_SECRET } from "@/lib/security/submission-secret-mask";
@@ -179,7 +180,7 @@ export default function HomepageSettingsPage() {
     if (!canSave) return;
     if (isPaidHomepageStyle(selectedWebsiteStyle)) {
       alert(
-        "유료옵션은 개별문의가 필요하여 신청 화면에서 바로 선택할 수 없습니다.",
+        "현재 선택할 수 없는 스타일입니다. 목록에서 다시 선택해 주세요.",
       );
       return;
     }
@@ -528,7 +529,11 @@ export default function HomepageSettingsPage() {
               선택한 스타일과 컬러 컨셉
             </Label>
 
-            {/* 선택된 스타일 표시 */}
+            {!selectedWebsiteStyle && isPaidHomepageStyle(data?.홈페이지스타일) && (
+              <p className="text-sm text-gray-700">
+                기존 신청 내역 · {getPreviousHomepageStyleName(data?.홈페이지스타일)}
+              </p>
+            )}
             {selectedWebsiteStyle && (
               <div className="p-3 rounded-lg bg-white border border-green-300">
                 <p className="text-sm font-medium text-gray-700 mb-1">
