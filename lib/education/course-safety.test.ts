@@ -89,6 +89,13 @@ describe("11장 해킹과 스미싱 사례", () => {
     }
   });
 
+  it("알려진 수법으로 만든 화면에는 연도를 적지 않는다", () => {
+    const doc = loadDeck(preview, "#/3");
+    const known = Array.from(doc.querySelectorAll(".sf")).filter((box) => box.querySelector(".sf-tag")?.textContent?.includes("알려진 수법"));
+    expect(known).toHaveLength(8);
+    for (const box of known) expect(box.querySelector(".sf-box")?.textContent).not.toMatch(/20\d\d년/);
+  });
+
   it("두 쪽으로 나눈 메일은 틀 크기와 제목이 같고 둘째 쪽만 아래로 내린다", () => {
     const doc = loadDeck(preview, "#/3");
     const slides = Array.from(doc.querySelectorAll(".slide"));

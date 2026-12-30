@@ -173,8 +173,8 @@
 
   /* ---------- Meta Business Suite ---------- */
   const SHOP = "OO경영컨설팅";
-  const suite = (url, rail, body) =>
-    frame("suite", real("실제 화면과 같은 배치로 만들었습니다"), [1100, 750],
+  const suite = (tag, url, rail, body) =>
+    frame("suite", real(tag), [1100, 750],
       browser("Meta Business Suite", img("meta-glyph.svg", ""), url, `<div class="mb">${rail}<div class="mb-main">${body}</div></div>`));
   const picker = `<span class="mb-pick"><i>OO</i>${SHOP}${ic("arrow_drop_down", 22)}</span>`;
   const railIcons = `<div class="mb-rail">${img("meta-glyph.svg", "")}<span class="on">${ic("speed", 22)}</span>${ic("menu", 22)}<div>${ic("help", 21)}${ic("settings", 21)}${ic("notifications", 21)}${ic("search", 21)}</div></div>`;
@@ -185,13 +185,14 @@
       slide(ey, title, desc, gmail(mail, view), { safety: "wide", note: legend(points), links });
     const got = (month, who = "메일") => scam(`2026년 ${month}에 실제로 받은 ${who}을 다시 만든 화면입니다`);
     const more = (mail) => scam(`앞 쪽과 같은 「${mail}」 메일의 아래쪽입니다`);
+    const alike = "배치를 참고해 만든 화면입니다. 실제 문구는 다를 수 있습니다";
     const known = scam("알려진 수법으로 다시 만든 화면입니다");
     const me = "office@my-company.example";
     const metaFoot = "Meta Platforms, Inc., Attention: Community Support, 1 Meta Way, Menlo Park, CA 94025";
 
     /* ---------- 받은 메일: 본문은 원본 그대로, 주소만 가림 ---------- */
     const copyright = (pins) => ({
-      cls: "m-copy", color: "#1a73e8", sender: "Μеtа-Аccount-Tеаm", from: mailbox("support"), date: "8월 28일 (금) 오전 11:02",
+      cls: "m-copy", color: "#1a73e8", sender: "Μеtа-Аccount-Tеаm", from: mailbox("support", ".de"), date: "8월 28일 (금) 오전 11:02",
       subject: "페이지 콘텐츠 저작권 침해 안내", pins,
       body: `<div class="sheet"><div class="logo">${META}</div>
         <small>저작권 안내</small><h3>페이지 콘텐츠 저작권 침해 안내</h3>
@@ -203,7 +204,7 @@
         <dl><dt>연결된 이메일 주소</dt><dd>${me}</dd><dt>상태</dt><dd class="on">처리 대기 중</dd></dl>
         <h4 class="end">해당 요청을 완료하지 않을 경우 페이지 운영에 영향을 줄 수 있습니다.${pins.threat || ""}</h4>
         <span class="btn">콘텐츠 확인${pins.button || ""}</span>
-        <footer>본 이메일은 자동으로 발송되었습니다. 회신하지 마시기 바랍니다.<br>수신 주소: ${me}<br>© 2026 Meta Platform, Community Support | 125 Market Street, San Francisco, CA 94105, United States${pins.foot || ""}</footer></div><p class="un">If you no longer wish to receive these emails, <u>unsubscribe</u>.</p>`,
+        <footer>본 이메일은 자동으로 발송되었습니다. 회신하지 마시기 바랍니다.<br>수신 주소: ${me}<br>© 2026 Meta Platform, Community Support | 9900 Market Street, San Francisco, CA, United States${pins.foot || ""}</footer></div><p class="un">If you no longer wish to receive these emails, <u>unsubscribe</u>.</p>`,
     });
     const stopped = (pins) => ({
       cls: "m-stop", color: "#8430ce", sender: "Meta Business Support", from: mailbox("notice"), date: "11월 11일 (수) 오전 9:04",
@@ -233,7 +234,7 @@
         <footer>이 이메일은 다음 주소로 발송되었습니다: <em>${me}</em>. 계정 보안을 위해 이 이메일을 다른 사람에게 전달하지 마세요.${pins.foot || ""}<br>© 2026 Meta. Meta Platforms, Inc., 1601 Willow Rd. Menlo Park, CA 94025</footer>`,
     });
     const identity = (pins) => ({
-      cls: "m-id", color: "#c5221f", sender: "Meta Policy Team", from: mailbox("policy"), date: "12월 21일 (월) 오전 8:05",
+      cls: "m-id", color: "#c5221f", sender: "Meta Policy Team", from: mailbox("policy", ".net"), date: "12월 21일 (월) 오전 8:05",
       subject: "광고 계정 활성 상태 유지를 위한 신원 확인 안내", pins,
       body: `<div class="sheet"><div class="logo">${META}</div><div class="in"><h3>광고 계정 활성 상태 유지를 위한 신원 확인 안내</h3>
         <p>2026년 12월 22일부터 신원 확인 절차가 완료되지 않은 경우 광고 계정의 운영 권한이 제한됩니다. 이 경우 광고 캠페인 게재 일시 중단, 광고 도구 접근 제한 또는 정보가 확인될 때까지 계정을 일시 정지하는 등의 필요한 조치가 적용됩니다.${pins.date || ""}</p>
@@ -243,17 +244,17 @@
         <footer>이 이메일은 다음 주소로 발송되었습니다 <em>${me}</em>. - 본 메시지는 Meta 보안 시스템에서 자동으로 생성되었습니다. 이 이메일에 회신하지 마십시오.${pins.foot || ""}<br>${metaFoot}</footer></div>`,
     });
     const tax = (pins) => ({
-      cls: "m-tax", color: "#1967d2", sender: "스마트빌", from: mailbox("info", ".jp"), date: "12월 15일 (화) 오전 9:24",
-      subject: "전자세금계산서 발급 완료 안내", pins, file: "RKM-0000-0000.zip",
+      cls: "m-tax", color: "#1967d2", sender: "스마트빌", from: mailbox("info"), date: "12월 15일 (화) 오전 9:24",
+      subject: "전자세금계산서 발급 완료 안내", pins, file: "INV-20261215-0482.zip",
       body: `<div class="sheet"><header><small>전자세금계산서（국세청 홈택스 연동）</small><h3>전자세금계산서 발급 완료 안내</h3><p>스마트빌（SmartBill） / 전자세금계산서 발급 ASP</p></header>
         <div class="in"><div class="hi">안녕하세요.<br>이번 거래와 관련하여 전자세금계산서가 발급되었음을 안내드립니다.<br><b>상세 내용은 첨부된 세금계산서 PDF를 확인해 주세요.</b>${pins.pdf || ""}</div>
-        <table><tr><td>청구 금액（합계）</td><td class="sum"><strong>296,715</strong> 원 <span>（VAT 포함）</span></td></tr><tr><td>인보이스 번호</td><td class="no">RKM-20261215-5700</td></tr><tr><td>발행일</td><td><b>2026년 12월 15일</b></td></tr></table>
+        <table><tr><td>청구 금액（합계）</td><td class="sum"><strong>184,250</strong> 원 <span>（VAT 포함）</span></td></tr><tr><td>인보이스 번호</td><td class="no">INV-20261215-0482</td></tr><tr><td>발행일</td><td><b>2026년 12월 15일</b></td></tr></table>
         <div class="info"><small>발급 플랫폼 정보</small><strong>스마트빌（SmartBill） <span>（BusinessOn Communication）</span></strong><p>스마트빌은 BusinessOn Communication이 운영하는 전자세금계산서 발급 ASP 서비스입니다. 국세청 전자세금계산서 제도에 대응하며, SAP 등 ERP 시스템과의 연동을 지원합니다.</p></div>
         <div class="tip">본 메일에는 전자세금계산서 PDF 파일이 첨부되어 있습니다.<br>첨부 파일을 다운로드하여 내용을 확인해 주세요.<br>문의 사항은 스마트빌 고객지원 또는 담당자에게 연락해 주세요.${pins.open || ""}</div></div>
         <footer>스마트빌（SmartBill） 자동 발송<br>본 전자세금계산서는 국세청 전자세금계산서 제도에 따라 발급되었습니다.<br>© 2026 스마트빌 / BusinessOn Communication</footer></div>`,
     });
     const password = (pins) => ({
-      cls: "m-pw", color: "#5f6368", sender: "Security Management Team", from: mailbox("admin", ".net"), date: "10월 13일 (화) 오후 1:34",
+      cls: "m-pw", color: "#5f6368", sender: "Security Management Team", from: mailbox("admin"), date: "10월 13일 (화) 오후 1:34",
       subject: "계정 비밀번호 갱신 안내", pins,
       body: `<div class="sheet"><span class="noimg">${ic("image", 18)}</span><h3><b>비밀번호 만료</b> 예정 안내.</h3>
         <p>안녕, 전자 메일 암호 오늘 10월13일2026 만료됩니다.${pins.odd || ""}<br>암호를 변경하거나 현재 암호를 계속 사용할 수 있습니다.</p>
@@ -267,17 +268,17 @@
       body: `<p>안녕하세요.</p>
         <p>이번에 받은 상품이 도착 당시부터 손상되어 있었던 것으로 보여 문의드립니다. 개봉 후 제품 내부를 확인했을 때 심한 파손이 발견되었고, 제품을 정상적으로 사용할 수 없는 상태였습니다.${pins.vague || ""}</p>
         <p>문제 상황을 정확히 전달드리기 위해 개봉 과정은 영상으로 촬영했고, 파손 부위는 사진으로 자세히 남겼습니다. 관련 파일은 용량이 커서 이메일에 첨부하지 못해 아래 링크에 업로드했습니다.</p>
-        <p>${link("/Complete_Unboxing_And_Damage_Inspection.mp4")}${pins.link || ""}</p>
+        <p>${link("/unboxing_video.mp4")}${pins.link || ""}</p>
         <p>확인 후 교환, 환불 또는 적절한 해결 절차를 안내해 주시면 감사하겠습니다. 절차 진행에 필요한 사항이 있다면 알려 주시면 빠르게 대응하겠습니다.</p>
         <p>감사합니다.</p><p>한서윤</p>`,
     });
     const legal = (pins) => ({
-      cls: "m-law", color: "#3c4043", sender: "법무법인 새별마루", from: mailbox("ip.notice"), date: "12월 22일 (화) 오후 4:36",
+      cls: "m-law", color: "#3c4043", sender: "법무법인 OO", from: mailbox("ip.notice"), date: "12월 22일 (화) 오후 4:36",
       subject: "지식재산권 침해에 따른 소명 자료 제출 요청", pins,
-      body: `<div class="sheet"><p class="when">발송일: <b>2026년 12월 22일</b></p>
+      body: `<div class="sheet"><p class="when">발송일: <b>12월 22일</b></p>
         <p>수신자, <em>${me}</em></p>
         <dl><dt>회사명:</dt><dd>${SHOP}</dd><dt>웹사이트:</dt><dd><em>http://my-company.example</em></dd></dl>
-        <p>저희 법무법인 새별마루는 저작권 소유자의 공식 법률 대리인입니다. 본 서한은 귀하의 Facebook 페이지와 광고에서 확인된 심각한 저작권 침해 행위에 대해 통지하는 것입니다.${pins.claim || ""}</p>
+        <p>저희 법무법인 OO는 저작권 소유자의 공식 법률 대리인입니다. 본 서한은 귀하의 Facebook 페이지와 광고에서 확인된 심각한 저작권 침해 행위에 대해 통지하는 것입니다.${pins.claim || ""}</p>
         <div class="why"><h4>침해 내용 설명</h4><p>본 서한에는 광고 서비스 제공업체와의 협의 기록 및 증거 자료가 첨부되어 있습니다. 귀하의 정보는 양측에서 기밀로 유지되며, 분쟁 및 법적 절차에서 증거로만 사용됩니다.</p><span class="doc">저작권 침해 증거 자료.pdf${pins.link || ""}</span></div>
         <p>본 서한을 받은 날부터 3일 이내에 소명 자료를 제출하지 않으시면 민형사상 조치를 진행하겠습니다.${pins.threat || ""}</p></div>`,
     });
@@ -296,7 +297,7 @@
 
     const signals = copyright({ name: pin(1), from: pin(2) });
     signals.cls = "m-stop m-sum";
-    signals.file = "RKM-0000-0000.zip";
+    signals.file = "INV-20261215-0482.zip";
     signals.pins.file = pin(5, "left:-34px;top:62px");
     signals.body = `<div class="sheet"><h3>페이지 콘텐츠 저작권 침해 안내</h3>
       <p class="end">본 통지 수신 후 48시간 이내에 조치를 취하지 않을 경우, 계정 및 연결된 페이지가 영구적으로 차단됩니다.${pin(3, "left:-50px;top:2px")}</p>
@@ -319,14 +320,14 @@
         ])),
       slide("메신저 · Instagram DM", "저작권을 어겼다는<br><em>메시지 요청</em>",
         "모르는 계정이 보낸 DM은 메시지 요청으로 들어옵니다. 수락하지 않고 아래의 삭제나 차단을 누르면 됩니다.",
-        phone("ig", known, "10:27", instagram("Copyright Help", "notice.rights.0927", "support", "(금) 오전 10:25",
+        phone("ig", known, "10:27", instagram("Copyright Help", `notice.${blur("rgh·ts")}`, "support", "(금) 오전 10:25",
           said(`⚠️ 메타 정책 지원팀 공지<br>귀하의 게시물에서 저작권 침해가 감지되었습니다.<br>이의가 있으시면 24시간 안에 아래 양식을 작성해 주십시오.${pin(2, "right:-34px;top:92px")}<br>${link("/appeal-form")}<br>조치하지 않으면 계정이 차단됩니다.`, igAva("support")), pin(1, "right:-6px;top:10px")), [
           ["새 Instagram 계정입니다", "Meta 지원팀이라면 새로 만든 계정으로 연락하지 않습니다."],
           ["시간을 정해 재촉합니다", "24시간이라는 말로 생각할 틈을 주지 않습니다."],
         ])),
       slide("메신저 · Instagram DM", "파란 배지를<br><em>준다는 제안</em>",
         "좋은 소식처럼 다가오는 유형입니다. 인증 배지는 Instagram 앱의 설정에서 직접 신청합니다.",
-        phone("ig", known, "2:06", instagram("Verified Badge", "badge.center.kr", "check_circle", "(화) 오후 2:03",
+        phone("ig", known, "2:06", instagram("Verified Badge", `badge.${blur("cen·er")}`, "check_circle", "(화) 오후 2:03",
           said(`축하합니다! 🎉<br>인증 배지 발급 대상으로 선정되셨습니다.<br>지금 신청하시면 비용은 없습니다.${pin(1, "right:-34px;top:80px")}<br>아래에서 로그인해 주세요.<br>${link("/badge")}${pin(2, "right:-34px;top:130px")}<br>신청 기한은 오늘까지입니다.`, igAva("check_circle")), ""), [
           ["먼저 준다고 연락합니다", "인증 배지는 내가 앱에서 신청하는 것이고 DM으로 나누어 주지 않습니다."],
           ["로그인을 시킵니다", "배지 신청 화면처럼 꾸민 가짜 로그인 화면이 열립니다."],
@@ -345,13 +346,13 @@
         "날짜와 위반 내용까지 적혀 있어 진짜처럼 보입니다. 과태료는 경찰청교통민원24에 직접 들어가서 확인하세요.",
         phone("sm", known, "2:04", sms(`0063${blur("9175·30")}`,
           `<time>12월 1일 화요일</time>`
-          + text(`[국제발신]<br>[경찰청] 과태료 납부 안내<br>귀하께서 운행하신 차량이 과속으로 단속되어 안내드립니다.<br><br>위반 사유: 구간단속 속도위반<br>위반 일시: 2026년 11월 29일${pin(1, "right:-35px;top:153px")}<br><br>아래 링크를 통해 납부 내역을 확인하시기 바랍니다.<br>${link("/1tZ")}${pin(2, "right:-35px;top:222px")}`, "오후 2:02"), ""), [
+          + text(`[국제발신]<br>[경찰청] 과태료 납부 안내<br>귀하께서 운행하신 차량이 과속으로 단속되어 안내드립니다.<br><br>위반 사유: 구간단속 속도위반<br>위반 일시: 11월 29일${pin(1, "right:-35px;top:153px")}<br><br>아래 링크를 통해 납부 내역을 확인하시기 바랍니다.<br>${link("/1tZ")}${pin(2, "right:-35px;top:222px")}`, "오후 2:02"), ""), [
           ["그럴듯한 내용이 들어 있습니다", "여러 사람에게 같은 내용을 보냅니다. 누군가는 그날 운전을 했습니다."],
           ["짧은 주소를 보냅니다", "누르면 고지서를 보려면 앱을 설치하라고 합니다. 설치하면 휴대폰이 넘어갑니다."],
         ])),
       slide("스미싱 · 카카오톡", "슬픈 소식으로 오는<br><em>모바일 부고장</em>",
         "아는 사람의 이름으로도 옵니다. 누르기 전에 보낸 사람에게 전화로 먼저 확인하세요.",
-        phone("kk", known, "8:52", kakao("김도현", "2026년 12월 28일 월요일",
+        phone("kk", known, "8:52", kakao("김도현", "12월 28일 월요일",
           talk("김도현", [`[부고]<br>아버님께서 오늘 새벽 별세하셨기에 삼가 알려드립니다.<br>빈소는 부고장을 확인해 주세요.<br>${link("/bugo")}${pin(2, "right:-32px;top:88px")}`], "오전 8:47")
           + reply("누구신가요?", "오전 8:49")
           + talk("김도현", [`번호가 바뀌었어요.${pin(3, "right:-36px;top:-22px")}`], "오전 8:50"), pin(1, "right:-6px;top:-10px")), [
@@ -361,8 +362,8 @@
         ])),
       slide("스미싱 · 카카오톡", "세금을 안 냈다는<br><em>가짜 고지서</em>",
         "국세청을 사칭한 카카오톡입니다. 세금은 홈택스나 손택스 앱에 직접 들어가서 확인하세요.",
-        phone("kk", known, "3:22", kakao("국세 고지 안내", "2026년 12월 29일 화요일",
-          talk("국세 고지 안내", [`[국세청] 미납 세금 안내<br>종합소득세 미납 내역이 확인되었습니다.<br>납부 기한: 2026년 12월 31일${pin(2, "right:-32px;top:88px")}<br>미납 시 재산이 압류될 수 있습니다.`, `전자고지서 확인${pin(3, "right:-32px;top:-2px")}<br>${link("/tax")}`], "오후 3:18"), pin(1, "right:-6px;top:-10px")), [
+        phone("kk", known, "3:22", kakao("국세 고지 안내", "12월 29일 화요일",
+          talk("국세 고지 안내", [`[국세청] 미납 세금 안내<br>종합소득세 미납 내역이 확인되었습니다.<br>납부 기한: 12월 31일${pin(2, "right:-32px;top:88px")}<br>미납 시 재산이 압류될 수 있습니다.`, `전자고지서 확인${pin(3, "right:-32px;top:-2px")}<br>${link("/tax")}`], "오후 3:18"), pin(1, "right:-6px;top:-10px")), [
           ["개인 계정이 보냈습니다", "국세청의 카카오톡은 인증 표시가 붙은 공식 채널에서 옵니다."],
           ["기한과 압류로 겁을 줍니다", "놀라서 바로 누르게 만드는 말입니다."],
           ["고지서를 링크로 보냅니다", "앱을 직접 열어 확인하면 진짜인지 바로 알 수 있습니다."],
@@ -419,7 +420,7 @@
         [{ label: "안랩 주의 안내 기사", href: "https://byline.network/2025/06/26-471/" }]),
       mailSlide("받은 메일 · 세금계산서 1", "세금계산서가 왔다는<br><em>스마트빌 사칭 메일</em>",
         "스마트빌을 사칭한 메일입니다. 금액과 번호까지 있어 거래처에서 보낸 것처럼 보입니다.", [
-          ["보낸 주소를 보세요", "이름은 스마트빌인데 주소는 일본 도메인입니다."],
+          ["보낸 주소를 보세요", "이름은 스마트빌인데 @ 뒤는 스마트빌이 아닙니다."],
           ["PDF를 확인하라고 합니다", "정작 붙어 있는 파일은 PDF가 아닙니다. 다음 쪽에서 확인하세요."],
         ], tax({ from: pin(1), pdf: pin(2, "left:-34px;top:62px") }), { tag: got("12월"), height: 845 }),
       mailSlide("받은 메일 · 세금계산서 2", "PDF라더니<br><em>압축 파일입니다</em>",
@@ -449,7 +450,7 @@
 
       slide("가장 중요한 확인 1", "링크는 닫고<br><em>직접 들어가세요</em>",
         "메일이 아무리 진짜 같아도 주소창에 직접 입력해서 들어가면 됩니다.",
-        suite(`business.facebook.com/latest/home${pin(1)}`,
+        suite("실제 화면과 같은 배치로 만들었습니다", `business.facebook.com/latest/home${pin(1)}`,
           `<div class="mb-side"><div class="mb-logo">${img("meta-glyph.svg", "")}<b>Meta<br>Business Suite</b></div>${picker}${pin(2, "left:206px;top:73px")}${[["home-fill", "홈"], ["notifications", "알림"], ["chat_bubble", "받은 메시지함"], ["library_books", "콘텐츠"], ["handshake", "크리에이터 마케팅"], ["calendar_month", "플래너"], ["campaign", "광고"], ["bar_chart", "인사이트"], ["paid", "수익화"], ["menu", "모든 도구"]].map(([icon, name], i) => `<div class="mb-row${i ? "" : " on"}">${ic(icon, 19)}${name}${i === 1 ? pin(3, "left:98px;top:5px") : ""}</div>`).join("")}<div class="mb-foot">${[["search", "검색"], ["settings", "설정"], ["help", "고객 센터"]].map(([icon, name]) => `<div class="mb-row">${ic(icon, 19)}${name}</div>`).join("")}</div></div>`,
           `<div class="mb-hero"><i>OO</i><div><h3>${SHOP}</h3><span>Facebook 페이지 편집</span></div><p>Facebook 팔로워<b>${img("facebook-glyph.svg", "")}1,204</b></p></div>
            <div class="mb-btns"><b>${ic("post", 17)}게시물 만들기</b><span>${ic("campaign-fill", 17)}광고 만들기</span><span>${ic("movie-fill", 17)}릴스 만들기</span><span>${ic("add_circle", 17)}스토리 만들기</span></div>
@@ -461,28 +462,28 @@
             ["주소를 직접 입력합니다", "business.facebook.com이라고 칩니다."],
             ["내 비즈니스 포트폴리오를 고릅니다", "회사 이름이 맞는지 확인합니다."],
             ["알림을 누릅니다", "제한이나 신고가 있으면 여기에 옵니다."],
-            ["홈의 알림 리스트도 확인합니다", "비어 있으면 그 메일은 사기입니다."],
+            ["홈의 알림 리스트도 확인합니다", "같은 내용이 없으면 사기로 보고 메일 속 단추를 누르지 마세요."],
           ]),
         }),
       slide("가장 중요한 확인 2", "비즈니스 지원 홈에<br><em>같은 내용이 있나요?</em>",
         "Meta는 이 화면에서 메일, 문자, 전화가 진짜인지 확인할 수 있다고 안내합니다.",
-        suite(`facebook.com/business-support-home${pin(1)}`, railIcons,
+        suite(alike, `facebook.com/business-support-home${pin(1)}`, railIcons,
           `<div class="mb-title"><h2>계정 개요</h2>${picker}${pin(2, "left:384px;top:7px")}</div>
            <div class="mb-card bs-ai"><u></u><b>안녕하세요. 무엇을 도와드릴까요?</b><div><p>질문하기...</p><span>${ic("image", 17)}이미지 추가</span><span>${ic("add", 17)}광고 선택</span><em>${ic("arrow_back", 18)}</em></div></div>
-           <div class="mb-card bs-list"><h4>계정 관련 최근 문제<span>${ic("calendar_month", 17)}지난 30일${ic("arrow_drop_down", 20)}</span></h4><small>지난 30일 (2026년 12월 1일 ~ 2026년 12월 30일)</small><p>Meta 광고 규정이나 다른 규정을 준수하지 않아 확인이 필요한 계정과 자산을 검토하세요.</p><div class="bs-tab"><b>미해결${pin(3, "left:-30px;top:6px")}</b><span>해결됨</span></div><div class="bs-none">${ic("check_circle", 40)}<b>표시할 문제가 없습니다</b></div></div>`), {
+           <div class="mb-card bs-list"><h4>계정 관련 최근 문제<span>${ic("calendar_month", 17)}지난 30일${ic("arrow_drop_down", 20)}</span></h4><small>지난 30일 (12월 1일 ~ 12월 30일)</small><p>Meta 광고 규정이나 다른 규정을 준수하지 않아 확인이 필요한 계정과 자산을 검토하세요.</p><div class="bs-tab"><b>미해결${pin(3, "left:-30px;top:6px")}</b><span>해결됨</span></div><div class="bs-none">${ic("check_circle", 40)}<b>표시할 문제가 없습니다</b></div></div>`), {
           safety: "wide",
           note: legend([
             ["비즈니스 지원 홈을 엽니다", "facebook.com/business-support-home을 직접 입력합니다."],
             ["내 포트폴리오를 고릅니다", "광고 계정과 페이지 상태가 함께 나옵니다."],
-            ["미해결 칸을 확인합니다", "아무것도 없으면 그 메일은 사기입니다. 지우면 끝입니다."],
+            ["미해결 칸을 확인합니다", "다른 포트폴리오가 있으면 함께 보세요. 같은 내용이 없으면 사기로 보고 메일 속 단추를 누르지 마세요."],
           ]),
           links: [{ label: "Meta 비즈니스 지원 홈 안내", href: supportGuide }],
         }),
       slide("가장 중요한 확인 3", "진짜 제한이라면<br><em>여기에 나옵니다</em>",
         "실제로 제한되면 상태와 할 일이 이 화면에 함께 나옵니다. 메일 단추가 아니라 여기에서 처리합니다.",
-        suite("facebook.com/business-support-home", railIcons,
+        suite(alike, "facebook.com/business-support-home", railIcons,
           `<div class="mb-title crumbs"><span>계정 개요</span>/<span>비즈니스 포트폴리오</span>/<h2>광고 계정</h2></div>
-           <div class="bs-two"><div class="mb-card bs-acct"><i>${ic("view_list", 32)}</i><div><h4>${SHOP} 광고 계정</h4><small>광고 계정 ID: 000000000000000</small><p>${ic("lock-fill", 16)}제한됨 · 2026년 12월 28일${pin(1, "left:212px;top:0")}</p></div><p>이 광고 계정은 Meta 광고 규정을 준수하지 않아 광고 기능이 제한되었습니다. 제한 조치가 잘못되었다고 생각하면 검토를 요청할 수 있습니다.</p><hr><h5>제한 사항</h5><p class="no">${ic("lock-fill", 16)}광고를 게재할 수 없습니다</p></div>
+           <div class="bs-two"><div class="mb-card bs-acct"><i>${ic("view_list", 32)}</i><div><h4>${SHOP} 광고 계정</h4><small>광고 계정 ID: 000000000000000</small><p>${ic("lock-fill", 16)}제한됨 · 12월 28일${pin(1, "left:146px;top:0")}</p></div><p>이 광고 계정은 Meta 광고 규정을 준수하지 않아 광고 기능이 제한되었습니다. 제한 조치가 잘못되었다고 생각하면 검토를 요청할 수 있습니다.</p><hr><h5>제한 사항</h5><p class="no">${ic("lock-fill", 16)}광고를 게재할 수 없습니다</p></div>
            <div class="mb-card bs-do"><h4>취할 수 있는 조치</h4><div><i>${ic("report", 19)}</i><p>제한 조치 결정에 동의하지 않으면 검토를 요청하세요.</p></div><b>검토 요청${pin(2, "left:-30px;top:7px")}</b><div><i>${ic("help", 19)}</i><p>도움이 더 필요하면 지원팀에 문의하세요.</p></div><span>지원팀에 문의</span></div></div>`), {
           safety: "wide",
           note: legend([
