@@ -25,44 +25,76 @@ function loadDeck(file: string, hash: string) {
 }
 
 describe("11장 해킹과 스미싱 사례", () => {
-  it("책자 3~13쪽에 사례가 나오고 14~15쪽에서 토큰을 연결한다", () => {
+  it("책자 3~28쪽에 사례가 나오고 29~30쪽에서 토큰을 연결한다", () => {
     const doc = loadDeck(course + "/chapter-08h-ads.html", "#/3");
     const next = doc.querySelector<HTMLButtonElement>("#next")!;
-    expect(doc.querySelector("#total")?.textContent).toBe("24");
+    expect(doc.querySelector("#total")?.textContent).toBe("39");
     const slides = Array.from(doc.querySelectorAll(".slide"));
-    expect(slides).toHaveLength(24);
-    expect(slides.slice(2, 13).every((slide) => slide.classList.contains("safety"))).toBe(true);
-    expect(slides[13].textContent).toContain("토큰은 비밀번호와 같습니다. 메신저와 메일로 달라고 하면 주지 않습니다.");
-    expect(slides[14].querySelector("[data-copy]")).not.toBeNull();
-    expect(slides[16].textContent).toContain("이걸로 광고 설정해 줘");
+    expect(slides).toHaveLength(39);
+    expect(slides.slice(2, 28).every((slide) => slide.classList.contains("safety"))).toBe(true);
+    expect(slides[28].textContent).toContain("토큰은 비밀번호와 같습니다. 메신저와 메일로 달라고 하면 주지 않습니다.");
+    expect(slides[29].querySelector("[data-copy]")).not.toBeNull();
+    expect(slides[31].textContent).toContain("이걸로 광고 설정해 줘");
     expect(doc.querySelector("#current")?.textContent).toBe("03");
     next.click();
     expect(doc.querySelector("#current")?.textContent).toBe("04");
+  });
+
+  it("차례의 11장 링크가 전체 쪽수 안에 있고 토큰 쪽으로 이어진다", () => {
+    const nav = read(course + "/assets/chapter-navigation.js");
+    const pages = Array.from(nav.matchAll(/chapter-08h-ads\.html#\/(\d+)/g), (match) => Number(match[1]));
+    expect(pages.length).toBeGreaterThan(20);
+    expect(Math.max(...pages)).toBeLessThanOrEqual(39);
+    expect(nav).toMatch(/title:'토큰 붙여넣기'[^}]*#\/30'/);
+    expect(nav).toMatch(/title:'해킹과 스미싱 사례'[^}]*#\/3'/);
+    expect(nav).toMatch(/title:'파일로 광고 만들기'[^}]*#\/32'/);
+    expect(read(course + "/meta-training-chapters.html")).toContain('"chapter-08h-ads.html":39');
   });
 
   it("추가분 보기에서 원래 번호로 이동하며 양쪽 끝에서 멈춘다", () => {
     const doc = loadDeck(preview, "#/3");
     const prev = doc.querySelector<HTMLButtonElement>("#prev")!;
     const next = doc.querySelector<HTMLButtonElement>("#next")!;
-    expect(doc.querySelectorAll(".slide")).toHaveLength(11);
+    expect(doc.querySelectorAll(".slide")).toHaveLength(26);
+    expect(doc.querySelector("#total")?.textContent).toBe("39");
     expect(doc.querySelector("#current")?.textContent).toBe("03");
     expect(prev.disabled).toBe(true);
-    for (let i = 0; i < 11; i++) next.click();
-    expect(doc.querySelector("#current")?.textContent).toBe("13");
+    for (let i = 0; i < 26; i++) next.click();
+    expect(doc.querySelector("#current")?.textContent).toBe("28");
     expect(next.disabled).toBe(true);
   });
 
-  it("모든 사기 화면에 표식을 붙이고 주소와 단추를 작동시키지 않는다", () => {
+  it("사기 화면마다 화면 틀 바깥에 표식이 있고 화면 안에는 누를 것이 없다", () => {
     const doc = loadDeck(preview, "#/3");
-    const examples = doc.querySelectorAll(".safe-phone, .safe-mail");
-    expect(examples).toHaveLength(12);
-    for (const example of examples) {
-      expect(example.querySelector(".safe-warning")?.textContent).toBe("사기 예시");
-      expect(example.querySelector("a, button, input, form, iframe, [onclick], [tabindex]")).toBeNull();
-      for (const address of example.querySelectorAll(".safe-address")) {
-        if (address.textContent?.includes("@")) expect(address.textContent).toMatch(/@notice\.invalid$/);
-        else expect(address.textContent).toMatch(/\.invalid(?:\/|$)/);
+    const scams = doc.querySelectorAll(".sf.phone, .sf.mail");
+    expect(scams).toHaveLength(21);
+    expect(doc.querySelectorAll(".sf")).toHaveLength(24);
+    for (const scam of scams) expect(scam.querySelector(".sf-tag > .safe-warning")?.textContent).toBe("사기 예시");
+    for (const box of doc.querySelectorAll(".sf-box")) {
+      expect(box.querySelector(".sf-tag, .safe-warning")).toBeNull();
+      expect(box.querySelector("a, button, input, form, iframe, [href], [onclick], [data-go], [tabindex]")).toBeNull();
+    }
+  });
+
+  it("주소는 가리거나 .example 만 쓰고 우리 정보를 넣지 않는다", () => {
+    const doc = loadDeck(preview, "#/3");
+    for (const box of doc.querySelectorAll(".sf.phone .sf-box, .sf.mail .sf-box")) {
+      for (const hidden of box.querySelectorAll(".sf-blur")) {
+        expect(hidden.textContent).toContain("·");
+        hidden.remove();
       }
+      const text = box.textContent!;
+      for (const [, host] of text.matchAll(/(?:https?:\/\/|@)([\w-]+(?:\.[\w-]+)+)/g)) expect(host).toMatch(/^my-company\.example/);
+      expect(text).not.toMatch(/polarad|mkt@|01\d-?\d{3,4}-?\d{4}/i);
+    }
+  });
+
+  it("화면 위 번호 점과 옆 설명의 개수가 같다", () => {
+    const doc = loadDeck(preview, "#/3");
+    for (const slide of doc.querySelectorAll(".slide")) {
+      if (!slide.querySelector(".sf")) continue;
+      const pins = Array.from(slide.querySelectorAll(".sf-box .sf-pin"), (pin) => Number(pin.textContent)).sort();
+      expect(pins).toEqual(Array.from(slide.querySelectorAll(".sf-legend > li"), (_, i) => i + 1));
     }
   });
 });

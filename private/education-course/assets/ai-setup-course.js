@@ -1045,6 +1045,7 @@ const gptHome = (prof, extra = "") =>
     nextButton.disabled = !NAV && index === slides.length - 1;
     history.replaceState(null, "", `#/${pageNumber(index)}`);
     if (slides[index].classList.contains("safety")) window.scrollTo(0, 0);
+    slides[index].querySelectorAll("[data-scroll]").forEach((el) => (el.scrollTop = el.dataset.scroll));
   }
   function move(d) {
     if (NAV && d < 0 && index === 0) {
