@@ -89,6 +89,20 @@ describe("11장 해킹과 스미싱 사례", () => {
     }
   });
 
+  it("두 쪽으로 나눈 메일은 틀 크기와 제목이 같고 둘째 쪽만 아래로 내린다", () => {
+    const doc = loadDeck(preview, "#/3");
+    const slides = Array.from(doc.querySelectorAll(".slide"));
+    for (const page of [11, 13, 15, 17, 20]) {
+      const [top, below] = [slides[page - 3], slides[page - 2]];
+      const subject = top.querySelector(".gm-subject h2")!.textContent!;
+      expect(below.querySelector(".gm-subject h2")?.textContent).toBe(subject);
+      expect(below.querySelector(".sf-tag")?.textContent).toContain(subject);
+      expect(below.querySelector(".sf")?.getAttribute("style")).toBe(top.querySelector(".sf")?.getAttribute("style"));
+      expect(top.querySelector<HTMLElement>(".gm-scroll")?.dataset.scroll).toBe("0");
+      expect(Number(below.querySelector<HTMLElement>(".gm-scroll")?.dataset.scroll)).toBeGreaterThan(0);
+    }
+  });
+
   it("화면 위 번호 점과 옆 설명의 개수가 같다", () => {
     const doc = loadDeck(preview, "#/3");
     for (const slide of doc.querySelectorAll(".slide")) {

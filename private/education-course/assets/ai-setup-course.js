@@ -1045,7 +1045,9 @@ const gptHome = (prof, extra = "") =>
     nextButton.disabled = !NAV && index === slides.length - 1;
     history.replaceState(null, "", `#/${pageNumber(index)}`);
     if (slides[index].classList.contains("safety")) window.scrollTo(0, 0);
-    slides[index].querySelectorAll("[data-scroll]").forEach((el) => (el.scrollTop = el.dataset.scroll));
+    // 둘째 쪽은 메일이 위에서부터 내려가는 모습으로 앞 쪽과 이어진다.
+    const shown = slides[index];
+    setTimeout(() => shown.querySelectorAll("[data-scroll]").forEach((el) => (el.scrollTop = el.dataset.scroll)), 500);
   }
   function move(d) {
     if (NAV && d < 0 && index === 0) {

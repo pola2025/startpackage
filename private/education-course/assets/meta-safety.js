@@ -137,13 +137,13 @@
   /* ---------- 휴대폰 ---------- */
   const status = (time) =>
     `<div class="ph-st"><span>${time}</span><i></i><div>${ic("wifi", 15)}${ic("signal_cellular_alt", 15)}<b>74</b></div></div>`;
-  const softkeys = '<div class="ph-nav"><svg viewBox="0 0 24 24"><path d="M6 5v14M12 5v14M18 5v14"/></svg><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="4.5"/></svg><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></div>';
+  const softkeys = '<div class="ph-nav"><i></i></div>';
   const phone = (app, tag, time, inner, points) =>
-    frame("phone", tag, [376, 756], `<div class="ph ${app}">${status(time)}${inner}${softkeys}</div>`, legend(points));
+    frame("phone", tag, [376, 676], `<div class="ph ${app}">${status(time)}${inner}${softkeys}</div>`, legend(points));
 
   const messenger = (name, date, rows) =>
     `<div class="ph-head">${ic("arrow_back", 24)}<span class="ph-ava">${img("facebook-glyph.svg", "")}</span><div><b>${name}</b><small>비즈니스 채팅</small></div>${ic("sell-fill", 23)}${ic("info-fill", 23)}</div>
-     <div class="ph-chat"><div class="fb-who">${img("facebook-glyph.svg", "")}<b>${name}</b></div><time>${date}</time>${rows}</div>
+     <div class="ph-chat"><time>${date}</time>${rows}</div>
      <div class="ph-type">${ic("photo_camera-fill", 23)}${ic("image-fill", 23)}${ic("mic-fill", 23)}${ic("sms-fill", 23)}<span>메시지${ic("mood-fill", 21)}</span>${ic("thumb_up-fill", 23)}</div>`;
   const said = (text, last = "") => `<div class="say">${last}<div>${text}</div></div>`;
   const mine = (text) => `<div class="say me"><div>${text}</div></div>`;
@@ -184,6 +184,7 @@
     const mailSlide = (ey, title, desc, points, mail, view, links) =>
       slide(ey, title, desc, gmail(mail, view), { safety: "wide", note: legend(points), links });
     const got = (month, who = "메일") => scam(`2026년 ${month}에 실제로 받은 ${who}을 다시 만든 화면입니다`);
+    const more = (mail) => scam(`앞 쪽과 같은 「${mail}」 메일의 아래쪽입니다`);
     const known = scam("알려진 수법으로 다시 만든 화면입니다");
     const me = "office@my-company.example";
     const metaFoot = "Meta Platforms, Inc., Attention: Community Support, 1 Meta Way, Menlo Park, CA 94025";
@@ -309,9 +310,9 @@
       slide("메신저 · Facebook 페이지", "페이지로 온<br><em>가짜 고객지원</em>",
         "페이지로 들어온 메시지는 보낸 이름과 프로필 사진을 누구나 꾸밀 수 있습니다. Meta는 메신저로 인증 코드를 묻지 않습니다.",
         phone("fb", known, "9:41", messenger(`Meta 정책 지원팀`, "12월 28일 오전 9:12",
-          said(`${pin(1, "right:-32px;top:6px")}⚠️ 페이지 관리자님께 알려드립니다.<br>귀하의 Facebook 페이지가 커뮤니티 가이드라인을 위반한 것으로 감지되어 곧 비활성화됩니다.<br>오류라고 생각되시면 아래에서 페이지 소유권을 확인해 주십시오.<br>${link("/page-appeal")}${pin(2, "right:-32px;top:138px")}<br>24시간 안에 확인하지 않으면 페이지가 영구 삭제됩니다.`, fbDot)
+          said(`${pin(1, "right:-32px;top:6px")}⚠️ 페이지 관리자님께 알립니다.<br>귀하의 페이지가 커뮤니티 규정을 위반하여 곧 비활성화됩니다.<br>오류라고 생각되시면 아래에서 소유권을 확인해 주십시오.<br>${link("/page-appeal")}${pin(2, "right:-32px;top:138px")}<br>24시간 안에 확인하지 않으면 영구 삭제됩니다.`, fbDot)
           + mine("Meta에서 보내신 건가요?")
-          + said(`네, Meta 공식 지원팀입니다. 로그인 이메일과 문자로 받은 인증 코드를 보내 주시면 바로 풀어 드리겠습니다.${pin(3, "right:-32px;top:30px")}`, fbDot)), [
+          + said(`네, Meta 공식 지원팀입니다. 문자로 받은 인증 코드를 보내 주시면 바로 풀어 드리겠습니다.${pin(3, "right:-32px;top:30px")}`, fbDot)), [
           ["로고와 이름은 믿지 마세요", "누구나 페이지 이름을 Meta 정책 지원팀으로 지을 수 있습니다."],
           ["링크는 열지 마세요", "가짜 로그인 화면이 열리고 비밀번호가 그대로 넘어갑니다."],
           ["인증 코드는 보내지 마세요", "코드를 보내는 순간 계정의 주인이 바뀝니다."],
@@ -319,14 +320,14 @@
       slide("메신저 · Instagram DM", "저작권을 어겼다는<br><em>메시지 요청</em>",
         "모르는 계정이 보낸 DM은 메시지 요청으로 들어옵니다. 수락하지 않고 아래의 삭제나 차단을 누르면 됩니다.",
         phone("ig", known, "10:27", instagram("Copyright Help", "notice.rights.0927", "support", "(금) 오전 10:25",
-          said(`⚠️ 메타 정책 지원팀 중요 공지<br>안녕하세요, 관리자님! 귀하의 게시물에서 저작권이 있는 자료를 사용한 사실이 감지되었습니다.<br>이의가 있으시면 24시간 안에 아래 양식을 작성해 주십시오.${pin(2, "right:-34px;top:92px")}<br>${link("/appeal-form")}<br>조치를 취하지 않으실 경우 계정이 영구 차단됩니다.`, igAva("support")), pin(1, "right:-6px;top:10px")), [
+          said(`⚠️ 메타 정책 지원팀 공지<br>귀하의 게시물에서 저작권 침해가 감지되었습니다.<br>이의가 있으시면 24시간 안에 아래 양식을 작성해 주십시오.${pin(2, "right:-34px;top:92px")}<br>${link("/appeal-form")}<br>조치하지 않으면 계정이 차단됩니다.`, igAva("support")), pin(1, "right:-6px;top:10px")), [
           ["새 Instagram 계정입니다", "Meta 지원팀이라면 새로 만든 계정으로 연락하지 않습니다."],
           ["시간을 정해 재촉합니다", "24시간이라는 말로 생각할 틈을 주지 않습니다."],
         ])),
       slide("메신저 · Instagram DM", "파란 배지를<br><em>준다는 제안</em>",
         "좋은 소식처럼 다가오는 유형입니다. 인증 배지는 Instagram 앱의 설정에서 직접 신청합니다.",
         phone("ig", known, "2:06", instagram("Verified Badge", "badge.center.kr", "check_circle", "(화) 오후 2:03",
-          said(`축하합니다! 🎉<br>회원님의 계정이 Meta 인증 배지를 받을 수 있는 조건을 충족했습니다.<br>지금 신청하시면 배지 발급 비용은 없습니다.${pin(1, "right:-34px;top:70px")}<br>아래에서 로그인하고 배지를 활성화해 주세요.<br>${link("/verified-badge")}${pin(2, "right:-34px;top:150px")}<br>신청 기한은 오늘까지입니다.`, igAva("check_circle")), ""), [
+          said(`축하합니다! 🎉<br>인증 배지 발급 대상으로 선정되셨습니다.<br>지금 신청하시면 비용은 없습니다.${pin(1, "right:-34px;top:80px")}<br>아래에서 로그인해 주세요.<br>${link("/badge")}${pin(2, "right:-34px;top:130px")}<br>신청 기한은 오늘까지입니다.`, igAva("check_circle")), ""), [
           ["먼저 준다고 연락합니다", "인증 배지는 내가 앱에서 신청하는 것이고 DM으로 나누어 주지 않습니다."],
           ["로그인을 시킵니다", "배지 신청 화면처럼 꾸민 가짜 로그인 화면이 열립니다."],
         ])),
@@ -335,7 +336,7 @@
         phone("sm", known, "5:14", sms(`0035${blur("0194·72")}`,
           `<time>12월 29일 화요일</time>`
           + text(`[국제발신]${pin(2, "right:-34px;top:4px")}<br>택배 기사예요. 택배 정보가 잘못됐어요. 정보 좀 갱신해 주세요.<br>${link("/kr")}${pin(3, "right:-34px;top:44px")}`, "오후 5:05")
-          + text("오늘 안에 수정하지 않으시면 물건이 반송됩니다.", "오후 5:06"), pin(1, "right:86px;top:19px")), [
+          + text("오늘 안에 수정하지 않으시면 물건이 반송됩니다.", "오후 5:06"), pin(1, "right:52px;top:19px")), [
           ["저장되지 않은 번호입니다", "갤럭시는 모르는 번호에 이 안내를 띄웁니다. 바로 아래에서 차단하고 신고할 수 있습니다."],
           ["[국제발신]이 붙었습니다", "국내 택배 기사는 해외에서 문자를 보내지 않습니다."],
           ["링크를 누르게 합니다", "개인정보를 묻거나 나쁜 앱을 설치하게 합니다."],
@@ -344,16 +345,16 @@
         "날짜와 위반 내용까지 적혀 있어 진짜처럼 보입니다. 과태료는 경찰청교통민원24에 직접 들어가서 확인하세요.",
         phone("sm", known, "2:04", sms(`0063${blur("9175·30")}`,
           `<time>12월 1일 화요일</time>`
-          + text(`[국제발신]<br>[경찰청] 교통 과태료 납부 안내<br><br>안녕하세요.<br>귀하께서 운행하신 차량이 과속으로 단속되어 안내드립니다.<br><br>위반 사유: 구간단속 속도위반<br>위반 일시: 2026년 11월 29일${pin(1, "right:-34px;top:164px")}<br><br>아래 링크를 통해 과태료 납부 내역을 확인하시기 바랍니다.<br>${link("/1tZ")}${pin(2, "right:-34px;top:236px")}`, "오후 2:02"), ""), [
+          + text(`[국제발신]<br>[경찰청] 과태료 납부 안내<br>귀하께서 운행하신 차량이 과속으로 단속되어 안내드립니다.<br><br>위반 사유: 구간단속 속도위반<br>위반 일시: 2026년 11월 29일${pin(1, "right:-35px;top:153px")}<br><br>아래 링크를 통해 납부 내역을 확인하시기 바랍니다.<br>${link("/1tZ")}${pin(2, "right:-35px;top:222px")}`, "오후 2:02"), ""), [
           ["그럴듯한 내용이 들어 있습니다", "여러 사람에게 같은 내용을 보냅니다. 누군가는 그날 운전을 했습니다."],
           ["짧은 주소를 보냅니다", "누르면 고지서를 보려면 앱을 설치하라고 합니다. 설치하면 휴대폰이 넘어갑니다."],
         ])),
       slide("스미싱 · 카카오톡", "슬픈 소식으로 오는<br><em>모바일 부고장</em>",
         "아는 사람의 이름으로도 옵니다. 누르기 전에 보낸 사람에게 전화로 먼저 확인하세요.",
         phone("kk", known, "8:52", kakao("김도현", "2026년 12월 28일 월요일",
-          talk("김도현", [`[부고]<br>아버님께서 오늘 새벽 별세하셨기에 삼가 알려드립니다.<br>빈소와 발인 일정은 모바일 부고장을 확인해 주세요.<br>${link("/bugo")}${pin(2, "right:-32px;top:88px")}`], "오전 8:47")
-          + reply("누구신지 여쭤봐도 될까요?", "오전 8:49")
-          + talk("김도현", [`번호가 바뀌어서 새로 연락드립니다.${pin(3, "right:-32px;top:8px")}`, "장례식장 위치만 확인 부탁드려요."], "오전 8:50"), pin(1, "right:-6px;top:-10px")), [
+          talk("김도현", [`[부고]<br>아버님께서 오늘 새벽 별세하셨기에 삼가 알려드립니다.<br>빈소는 부고장을 확인해 주세요.<br>${link("/bugo")}${pin(2, "right:-32px;top:88px")}`], "오전 8:47")
+          + reply("누구신가요?", "오전 8:49")
+          + talk("김도현", [`번호가 바뀌었어요.${pin(3, "right:-36px;top:-22px")}`], "오전 8:50"), pin(1, "right:-6px;top:-10px")), [
           ["카카오톡이 먼저 알려 줍니다", "친구가 아닌 사람이 말을 걸면 이런 경고와 주황색 프로필이 나옵니다."],
           ["부고장 링크는 누르지 마세요", "나쁜 앱을 설치하게 하고 내 연락처로 같은 문자를 퍼뜨립니다."],
           ["번호가 바뀌었다고 합니다", "예전부터 알던 번호로 전화해 확인하세요."],
@@ -361,7 +362,7 @@
       slide("스미싱 · 카카오톡", "세금을 안 냈다는<br><em>가짜 고지서</em>",
         "국세청을 사칭한 카카오톡입니다. 세금은 홈택스나 손택스 앱에 직접 들어가서 확인하세요.",
         phone("kk", known, "3:22", kakao("국세 고지 안내", "2026년 12월 29일 화요일",
-          talk("국세 고지 안내", [`[국세청] 미납 세금 안내<br><br>귀하의 종합소득세 미납 내역이 확인되었습니다.<br>납부 기한: 2026년 12월 31일${pin(2, "right:-32px;top:88px")}<br>미납 시 가산세가 부과되고 재산이 압류될 수 있습니다.`, `전자고지서 확인${pin(3, "right:-32px;top:-2px")}<br>${link("/hometax")}`], "오후 3:18"), pin(1, "right:-6px;top:-10px")), [
+          talk("국세 고지 안내", [`[국세청] 미납 세금 안내<br>종합소득세 미납 내역이 확인되었습니다.<br>납부 기한: 2026년 12월 31일${pin(2, "right:-32px;top:88px")}<br>미납 시 재산이 압류될 수 있습니다.`, `전자고지서 확인${pin(3, "right:-32px;top:-2px")}<br>${link("/tax")}`], "오후 3:18"), pin(1, "right:-6px;top:-10px")), [
           ["개인 계정이 보냈습니다", "국세청의 카카오톡은 인증 표시가 붙은 공식 채널에서 옵니다."],
           ["기한과 압류로 겁을 줍니다", "놀라서 바로 누르게 만드는 말입니다."],
           ["고지서를 링크로 보냅니다", "앱을 직접 열어 확인하면 진짜인지 바로 알 수 있습니다."],
@@ -377,7 +378,7 @@
           ["페이지가 위험하다고 합니다", "어떤 게시물이 문제인지는 끝까지 적지 않습니다."],
           ["단추를 누르게 합니다", "누르지 말고 비즈니스 지원 홈에 직접 들어가서 확인하세요."],
           ["회사 주소가 틀렸습니다", "Meta 본사는 샌프란시스코가 아니라 멘로파크에 있습니다."],
-        ], copyright({ threat: pin(1, side(-1)), button: pin(2, side(9)), foot: pin(3, side(46)) }), { tag: got("8월"), scroll: 528 }),
+        ], copyright({ threat: pin(1, side(-1)), button: pin(2, side(9)), foot: pin(3, side(46)) }), { tag: more("페이지 콘텐츠 저작권 침해 안내"), height: 737, scroll: 535 }),
       mailSlide("받은 메일 · 광고 중단 1", "광고가 멈췄다는<br><em>Meta 사칭 메일</em>",
         "광고를 하는 사람이 가장 놀랄 말을 제목에 씁니다.", [
           ["보낸 주소를 보세요", "이름은 Meta Business Support인데 @ 뒤는 모르는 회사입니다."],
@@ -388,7 +389,7 @@
           ["시간이 없다고 합니다", "48시간 안에 하지 않으면 영구 차단된다고 겁을 줍니다."],
           ["소유권을 인증하라고 합니다", "여기에 넣은 비밀번호와 인증 코드가 그대로 넘어갑니다."],
           ["다른 사람에게 알리지 말라고 합니다", "주변에 물어보지 못하게 막는 말입니다. 바로 물어보세요."],
-        ], stopped({ threat: pin(1, side(2)), button: pin(2, side(11)), foot: pin(3, "left:-36px;top:18px") }), { tag: got("11월"), height: 741, scroll: 9999 }),
+        ], stopped({ threat: pin(1, side(2)), button: pin(2, side(11)), foot: pin(3, "left:-36px;top:18px") }), { tag: more("귀하의 광고 액세스 권한이 제한되었습니다."), height: 757, scroll: 341 }),
       mailSlide("받은 메일 · 비정상 활동 1", "신고가 들어왔다는<br><em>Meta 사칭 메일</em>",
         "맞춤법도 문장도 자연스럽습니다. 글만 읽어서는 가려내기 어렵습니다.", [
           ["보낸 주소를 보세요", "이름은 Meta Policies Team인데 @ 뒤는 Meta가 아닙니다."],
@@ -398,7 +399,7 @@
         "진짜 제한이라면 비즈니스 지원 홈에 같은 내용이 있습니다.", [
           ["상태를 확인하라고 합니다", "확인은 이 단추가 아니라 business.facebook.com에서 합니다."],
           ["전달하지 말라고 합니다", "주변에 물어보지 못하게 막는 말입니다."],
-        ], unusual({ button: pin(1, side(11)), foot: pin(2, "left:-36px;top:0") }), { tag: got("12월"), height: 748, scroll: 9999 }),
+        ], unusual({ button: pin(1, side(11)), foot: pin(2, "left:-36px;top:0") }), { tag: more("비즈니스 계정 비정상 활동 알림"), height: 797, scroll: 558 }),
       mailSlide("받은 메일 · 신원 확인 1", "신원을 확인하라는<br><em>Meta 사칭 메일</em>",
         "12월 21일에 와서 다음 날부터 제한한다고 합니다.", [
           ["보낸 주소를 보세요", "이름은 Meta Policy Team인데 @ 뒤는 Meta가 아닙니다."],
@@ -408,7 +409,7 @@
         "신원 확인이라는 말에 신분증 사진과 카드 정보를 올리면 다른 범죄에도 쓰입니다.", [
           ["여기서 확인하지 마세요", "신분증, 카드, 비밀번호를 이 단추 뒤의 화면에 넣지 않습니다."],
           ["답장도 하지 마세요", "답장하면 읽는 사람이 있는 주소라는 것을 알려 주게 됩니다."],
-        ], identity({ button: pin(1, "left:-34px;top:11px"), foot: pin(2, "left:-24px;top:18px") }), { tag: got("12월"), scroll: 303 }),
+        ], identity({ button: pin(1, "left:-34px;top:11px"), foot: pin(2, "left:-24px;top:18px") }), { tag: more("광고 계정 활성 상태 유지를 위한 신원 확인 안내"), height: 750, scroll: 303 }),
       mailSlide("메일 · 법무법인 사칭", "법률 대리인이라는<br><em>가짜 법무법인 메일</em>",
         "실제 법무법인 이름을 도용하기도 합니다. 연락처는 직접 검색해서 확인하세요.", [
           ["어떤 저작물인지 없습니다", "침해했다고만 하고 사진이나 글을 알려 주지 않습니다."],
@@ -425,7 +426,7 @@
         "세금계산서는 홈택스에서 직접 조회하세요. 모르는 거래면 거래처에 전화로 물어보세요.", [
           ["내려받으라고 합니다", "본문은 PDF 파일이 첨부되어 있다고 합니다."],
           ["첨부는 ZIP 파일입니다", "압축을 풀면 나쁜 프로그램이 실행됩니다. 열지 말고 지우세요."],
-        ], tax({ open: pin(1, "left:-34px;top:24px"), file: pin(2, "left:-34px;top:62px") }), { tag: got("12월"), scroll: 9999 }),
+        ], tax({ open: pin(1, "left:-34px;top:24px"), file: pin(2, "left:-34px;top:62px") }), { tag: more("전자세금계산서 발급 완료 안내"), height: 845, scroll: 9999 }),
       mailSlide("받은 메일 · 비밀번호 만료", "비밀번호가 오늘<br><em>끝난다는 메일</em>",
         "웍스모바일을 사칭한 메일입니다. 메일 비밀번호를 빼앗으면 거래처와 나눈 메일까지 모두 새어 나갑니다.", [
           ["말투가 이상합니다", "안녕, 전자 메일 암호 오늘 만료됩니다. 번역기로 쓴 문장입니다."],
