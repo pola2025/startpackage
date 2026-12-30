@@ -28,8 +28,11 @@ vi.mock("@/lib/d1/core-client", () => ({ callCore }));
 vi.mock("@/lib/d1/route-errors", () => ({ dataServiceErrorResponse: () => null }));
 vi.mock("@/lib/notification/homepageRequest", () => ({ sendHomepageRequestNotifications: notify }));
 vi.mock("@/lib/notification/notificationService", () => ({ handleSubmissionComplete: notify }));
+vi.mock("@/lib/notification/submissionNotifications", () => ({ notifySubmissionChanges: notify }));
 
 import { GET as homepageGet, POST as homepage } from "../homepage/route";
+import { POST as submit } from "../submission/route";
+import { POST as autosave } from "../submission/autosave/route";
 import { POST as requestPrint } from "../submission/request-print/route";
 import { DELETE as deleteDesignHistory } from "./workflows/[workflowId]/design-history/route";
 import { encryptSubmissionSecrets } from "@/lib/security/submission-secrets";
@@ -57,6 +60,53 @@ beforeEach(() => {
 });
 
 describe("remaining D1 route reachability", () => {
+  it.each([
+    "https://jsbizfunding.kr/",
+    "https://startpackage-demo4.vercel.app/",
+    "https://richway-biz.com/?preview=1",
+    "https://startpackagedemo5.vercel.app/",
+    "유료옵션 2",
+  ])("blocks retired style %s on all three entry points before writes or notices", async (홈페이지스타일) => {
+    const style = { 홈페이지스타일 };
+    const responses = [
+      await homepage(jsonRequest({
+        ...style,
+        홈페이지제작방식: "외부서비스",
+        해외결제카드앞면URL: "SLACK_ONLY",
+        해외결제카드유효기간: "12/30",
+        해외결제카드CVC: "123",
+        GmailID: "test@example.invalid",
+        GmailPW: "••••••••",
+      }) as never),
+      await submit(jsonRequest(style)),
+      await autosave(jsonRequest(style)),
+    ];
+    for (const response of responses) {
+      expect(response.status).toBe(400);
+      expect(await response.json()).toEqual({ error: "현재 선택할 수 없는 스타일입니다. 목록에서 다시 선택해 주세요." });
+    }
+    expect(callDataService).not.toHaveBeenCalled();
+    expect(callCore).not.toHaveBeenCalled();
+    expect(notify).not.toHaveBeenCalled();
+  });
+
+  it("keeps the original style when a previous applicant edits other fields", async () => {
+    const 홈페이지스타일 = "https://startpackagedemo5.vercel.app/";
+    callDataService.mockResolvedValueOnce({ 홈페이지스타일 });
+    const response = await homepage(jsonRequest({
+      홈페이지제작방식: "외부서비스",
+      해외결제카드앞면URL: "SLACK_ONLY",
+      해외결제카드유효기간: "12/30",
+      해외결제카드CVC: "123",
+      GmailID: "test@example.invalid",
+      GmailPW: "fixture",
+    }) as never);
+    expect(response.status).toBe(200);
+    expect(callDataService).toHaveBeenCalledWith("content-domain/homepage-update", {
+      userId: "user-1", changes: expect.objectContaining({ 홈페이지스타일 }),
+    });
+  });
+
   it("routes homepage POST through content-domain without Prisma", async () => {
     const response = await homepage(jsonRequest({
       홈페이지제작방식: "외부서비스",
