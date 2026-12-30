@@ -134,6 +134,7 @@
         note: "“게재 시작”이라고 말하기 전에는 광고비가 나가지 않습니다.",
         html: `<div class="cards"><div class="card on"><small>1 · 처음 한 번만</small><strong>토큰 붙여넣기</strong><p>메일로 받은 값을 넣고 설정 파일을 읽으라고 합니다.</p></div><div class="card on"><small>2 · 광고할 때마다</small><strong>이미지나 영상 넣기</strong><p>파일을 창에 끌어다 놓고 “이걸로 광고 설정해 줘”라고 합니다.</p></div><div class="card on"><small>3 · 확인한 뒤</small><strong>“게재 시작” 답하기</strong><p>만들어진 광고를 보고 괜찮으면 답합니다.</p></div></div>`,
       },
+      ...window.AI_SETUP_PARTS.MetaSafety(h),
       ...window.AI_SETUP_PARTS.G(h, true),
       {
         ey: "STEP 04",

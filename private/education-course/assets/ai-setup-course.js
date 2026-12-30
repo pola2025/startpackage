@@ -927,7 +927,7 @@ const gptHome = (prof, extra = "") =>
     });
   const scenes = SC[part];
   const lessonSlide = (s, i) =>
-    `<section class="slide" data-title="${esc(s.ey)}"><div class="lesson"><div class="lesson-copy"><span class="step-no">${preTag(s)}${s.ey}</span><h1>${s.title}</h1><p>${s.desc}</p>${s.mode ? `<span class="mode ${s.tone || "set"}">${s.mode}</span>` : ""}${s.note ? `<div class="note">${s.note}</div>` : ""}${copyBlock(s.copy)}${linkBlock(s.links)}</div><div class="screen-stage">${s.screen(Math.min(i + 1, scenes.length - 1))}</div></div></section>`;
+    `<section class="slide${s.safety ? ` safety ${s.safety === true ? "" : s.safety}` : ""}" data-title="${esc(s.ey)}"><div class="lesson"><div class="lesson-copy"><span class="step-no">${preTag(s)}${s.ey}</span><h1>${s.title}</h1><p>${s.desc}</p>${s.mode ? `<span class="mode ${s.tone || "set"}">${s.mode}</span>` : ""}${s.note ? `<div class="note">${s.note}</div>` : ""}${copyBlock(s.copy)}${linkBlock(s.links)}</div><div class="screen-stage">${s.screen(Math.min(i + 1, scenes.length - 1))}</div></div></section>`;
   const stage = document.getElementById("stage");
   stage.innerHTML = scenes
     .map((s, i) => {
@@ -1031,23 +1031,27 @@ const gptHome = (prof, extra = "") =>
       nextLabel: "다음 챕터",
     },
   }[part];
-  total.textContent = String(slides.length).padStart(2, "0");
+  const firstPage = Number(document.body.dataset.firstPage || 1);
+  const pageNumber = (i) => firstPage + i;
+  total.textContent = String(document.body.dataset.chapterTotal || slides.length).padStart(2, "0");
   function show(n) {
     index = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach((s, i) => s.classList.toggle("active", i === index));
-    current.textContent = String(index + 1).padStart(2, "0");
+    current.textContent = String(pageNumber(index)).padStart(2, "0");
     progress.style.width = `${((index + 1) / slides.length) * 100}%`;
-    prevButton.textContent = index === 0 ? "이전 챕터" : "이전";
-    nextButton.textContent =
-      index === slides.length - 1 ? NAV.nextLabel : "다음";
-    history.replaceState(null, "", `#/${index + 1}`);
+    prevButton.textContent = index === 0 && NAV ? "이전 챕터" : "이전";
+    nextButton.textContent = index === slides.length - 1 && NAV ? NAV.nextLabel : "다음";
+    prevButton.disabled = !NAV && index === 0;
+    nextButton.disabled = !NAV && index === slides.length - 1;
+    history.replaceState(null, "", `#/${pageNumber(index)}`);
+    if (slides[index].classList.contains("safety")) window.scrollTo(0, 0);
   }
   function move(d) {
-    if (d < 0 && index === 0) {
+    if (NAV && d < 0 && index === 0) {
       location.href = NAV.prev;
       return;
     }
-    if (d > 0 && index === slides.length - 1) {
+    if (NAV && d > 0 && index === slides.length - 1) {
       location.href = NAV.next;
       return;
     }
@@ -1109,6 +1113,6 @@ const gptHome = (prof, extra = "") =>
     if (e.key.toLowerCase() === "r") show(index);
     if (e.key.toLowerCase() === "f") document.getElementById("full").click();
   });
-  const want = parseInt(location.hash.split("/")[1], 10) || 1;
-  show(want >= 999 ? slides.length - 1 : Math.max(0, want - 1));
+  const want = parseInt(location.hash.split("/")[1], 10) || firstPage;
+  show(want >= 999 ? slides.length - 1 : want - firstPage);
 })();
