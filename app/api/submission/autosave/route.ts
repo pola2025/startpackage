@@ -1,9 +1,10 @@
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import { NextResponse } from "next/server";
-import { isPaidHomepageStyle } from "@/lib/homepage-styles";
+import { isNewRetiredHomepageStyleSelection, isPaidHomepageStyle, isRetiredHomepageStyle, RETIRED_HOMEPAGE_STYLE_MESSAGE } from "@/lib/homepage-styles";
 import { isD1RuntimeEnabled } from "@/lib/d1/runtime";
 import { callCore } from "@/lib/d1/core-client";
+import { callDataService } from "@/lib/d1/service-client";
 import { dropMaskedSecretFields, encryptSubmissionSecrets } from "@/lib/security/submission-secrets";
 import { dataServiceErrorResponse } from "@/lib/d1/route-errors";
 
@@ -107,11 +108,6 @@ export async function POST(request: Request) {
       }
     }
 
-    // 저장할 데이터가 없으면 조기 리턴
-    if (Object.keys(filteredData).length === 0) {
-      return NextResponse.json({ success: true, message: "No data to save" });
-    }
-
     if (isPaidHomepageStyle(String(filteredData.홈페이지스타일 || ""))) {
       return NextResponse.json(
         {
@@ -122,7 +118,23 @@ export async function POST(request: Request) {
       );
     }
 
-    if (isD1RuntimeEnabled()) {
+    const useD1 = isD1RuntimeEnabled();
+    const requestedStyle = String(filteredData.홈페이지스타일 ?? "");
+    if (isRetiredHomepageStyle(requestedStyle)) {
+      const saved = useD1
+        ? await callDataService<{ 홈페이지스타일?: string }>("content-domain/homepage-get", { userId })
+        : await prisma.submission.findUnique({ where: { userId }, select: { 홈페이지스타일: true } });
+      if (isNewRetiredHomepageStyleSelection(requestedStyle, saved?.홈페이지스타일)) {
+        return NextResponse.json({ error: RETIRED_HOMEPAGE_STYLE_MESSAGE }, { status: 400 });
+      }
+      delete filteredData.홈페이지스타일;
+    }
+
+    if (Object.keys(filteredData).length === 0) {
+      return NextResponse.json({ success: true, message: "No data to save" });
+    }
+
+    if (useD1) {
       const submission = await callCore<Record<string, unknown>>("submission-save", userId, {
         userId,
         data: { ...filteredData, lastAutoSaveAt: Date.now() },

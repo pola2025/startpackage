@@ -332,61 +332,8 @@ export default function WorkflowActions({ workflow }: WorkflowActionsProps) {
                       >
                         <ExternalLink className="w-4 h-4" />
                         <span className="text-sm">
-                          {(() => {
-                            const styles = [
-                              {
-                                url: "https://www.jnipartners.co.kr",
-                                name: "스타일 1",
-                              },
-                              {
-                                url: "https://bizcoaching.co.kr/",
-                                name: "스타일 2",
-                              },
-                              {
-                                url: "https://startpackage-demo-style3.vercel.app/",
-                                name: "스타일 3",
-                              },
-                              {
-                                url: "https://biznuri.co.kr/",
-                                name: "스타일 4",
-                              },
-                              {
-                                url: "https://www.wiztion.com/",
-                                name: "스타일 5",
-                              },
-                              {
-                                url: "https://brpartners.kr/",
-                                name: "스타일 6",
-                              },
-                              {
-                                url: "https://startpackagedemo.vercel.app/",
-                                name: "스타일 7",
-                              },
-                              {
-                                url: "https://hopebizgroup.com/",
-                                name: "스타일 8",
-                              },
-                              {
-                                url: "https://gopartners.cc/",
-                                name: "스타일 9",
-                              },
-                              // 레거시 (이전 데이터 호환용)
-                              {
-                                url: "https://startpackage-demo2.vercel.app/",
-                                name: "스타일 8",
-                              },
-                              {
-                                url: "https://startpackage-demo3.vercel.app/",
-                                name: "스타일 9",
-                              },
-                            ];
-                            return (
-                              getHomepageStyleName(submission.홈페이지스타일) ||
-                              styles.find(
-                                (s) => s.url === submission.홈페이지스타일,
-                              )?.name || submission.홈페이지스타일
-                            );
-                          })()}
+                          {getHomepageStyleName(submission.홈페이지스타일) ||
+                            submission.홈페이지스타일}
                         </span>
                       </a>
                     ) : (

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
-import { isPaidHomepageStyle } from "@/lib/homepage-styles";
+import { isNewRetiredHomepageStyleSelection, isPaidHomepageStyle, isRetiredHomepageStyle, RETIRED_HOMEPAGE_STYLE_MESSAGE } from "@/lib/homepage-styles";
 import { isD1RuntimeEnabled } from "@/lib/d1/runtime";
 import { callDataService } from "@/lib/d1/service-client";
 import { dataServiceErrorResponse } from "@/lib/d1/route-errors";
@@ -188,7 +188,14 @@ export async function POST(request: NextRequest) {
     }
     // 다른 정보만 저장할 때 기존 신청의 스타일을 지우지 않는다.
     const previousStyle = existingSecrets?.홈페이지스타일;
-    if (body.홈페이지스타일 === undefined && typeof previousStyle === "string" && isPaidHomepageStyle(previousStyle)) {
+    if (isNewRetiredHomepageStyleSelection(result.data.홈페이지스타일, previousStyle)) {
+      return NextResponse.json({ error: RETIRED_HOMEPAGE_STYLE_MESSAGE }, { status: 400 });
+    }
+    if (typeof previousStyle === "string" && (
+      isRetiredHomepageStyle(result.data.홈페이지스타일) ||
+      (body.홈페이지스타일 === undefined &&
+        (isPaidHomepageStyle(previousStyle) || isRetiredHomepageStyle(previousStyle)))
+    )) {
       updateData.홈페이지스타일 = previousStyle;
     }
     let plaintextUpdate: Record<string, string | null | undefined>;

@@ -107,6 +107,49 @@ describe("remaining D1 route reachability", () => {
     });
   });
 
+  it.each([
+    "https://startpackage-demo-style3.vercel.app/",
+    "https://brpartners.kr/",
+    "https://startpackagedemo.vercel.app/",
+    "https://hopebizgroup.com/",
+    "https://gopartners.cc/",
+  ])("rejects a new request for %s while preserving that URL for its previous applicant", async (savedStyle) => {
+    const homepageFields = {
+      홈페이지제작방식: "외부서비스",
+      해외결제카드앞면URL: "SLACK_ONLY",
+      해외결제카드유효기간: "12/30",
+      해외결제카드CVC: "123",
+      GmailID: "test@example.invalid",
+      GmailPW: "fixture",
+    };
+    const requestStyle = { 홈페이지스타일: savedStyle + "?from=preview", 홈페이지컬러컨셉: "#31566A" };
+    callDataService.mockResolvedValue({});
+    expect((await homepage(jsonRequest({ ...homepageFields, ...requestStyle }) as never)).status).toBe(400);
+    expect((await submit(jsonRequest(requestStyle))).status).toBe(400);
+    expect((await autosave(jsonRequest(requestStyle))).status).toBe(400);
+    expect(callDataService.mock.calls.map(([operation]) => operation)).toEqual(
+      Array(3).fill("content-domain/homepage-get"),
+    );
+    expect(callCore).not.toHaveBeenCalled();
+    expect(notify).not.toHaveBeenCalled();
+
+    callDataService.mockImplementation(async (operation) =>
+      operation === "content-domain/homepage-get" ? { 홈페이지스타일: savedStyle } : { notification: {} },
+    );
+    expect((await homepage(jsonRequest({ ...homepageFields, ...requestStyle }) as never)).status).toBe(200);
+    expect((await submit(jsonRequest(requestStyle))).status).toBe(200);
+    expect((await autosave(jsonRequest(requestStyle))).status).toBe(200);
+    expect(callDataService).toHaveBeenCalledWith("content-domain/homepage-update", {
+      userId: "user-1", changes: expect.objectContaining({ 홈페이지스타일: savedStyle }),
+    });
+    expect(callCore.mock.calls).toHaveLength(2);
+    expect(callCore.mock.calls[0][2].data).toMatchObject({
+      홈페이지컬러컨셉: "#31566A", 홈페이지스타일: savedStyle,
+    });
+    expect(callCore.mock.calls[1][2].data.홈페이지컬러컨셉).toBe("#31566A");
+    expect(callCore.mock.calls[1][2].data).not.toHaveProperty("홈페이지스타일");
+  });
+
   it("routes homepage POST through content-domain without Prisma", async () => {
     const response = await homepage(jsonRequest({
       홈페이지제작방식: "외부서비스",

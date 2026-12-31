@@ -13,14 +13,11 @@ import styles from "./homepage-style-explorer.module.css";
 
 type ViewportMode = "desktop" | "mobile";
 type FrameStatus = "loading" | "responded" | "failed";
-type ExplorerStyleOption = HomepageStyleOption & {
-  previewUrl?: string;
-  description?: string;
-  pageCount?: number;
-  category?: "current" | "new";
-  previewImage?: string;
-  previewImageMobile?: string;
-  localSnapshotFallback?: boolean;
+type StyleCategory = NonNullable<HomepageStyleOption["category"]>;
+const categoryLabels: Record<StyleCategory, string> = {
+  current: "기존",
+  new: "신규",
+  interactive: "인터랙션 강화형",
 };
 
 export interface HomepageStyleExplorerProps {
@@ -32,9 +29,7 @@ export interface HomepageStyleExplorerProps {
 
 function getDefaultUrl(options: HomepageStyleOption[], value?: string) {
   if (value && options.some((option) => option.url === value)) return value;
-  const firstNew = options.find(
-    (option) => (option as ExplorerStyleOption).category === "new",
-  );
+  const firstNew = options.find((option) => option.category === "new");
   return firstNew?.url || options[0]?.url || "";
 }
 
@@ -88,8 +83,11 @@ export function HomepageStyleExplorer({
     }
   }, [activeUrl, options, value]);
 
-  const activeIndex = options.findIndex((option) => option.url === activeUrl);
-  const active = options[activeIndex] as ExplorerStyleOption | undefined;
+  const active = options.find((option) => option.url === activeUrl);
+  const activeCategory = active?.category ?? "new";
+  const categories = [...new Set(options.map((option) => option.category ?? "new"))];
+  const visibleOptions = options.filter((option) => (option.category ?? "new") === activeCategory);
+  const activeIndex = visibleOptions.findIndex((option) => option.url === activeUrl);
   const useLocalSnapshot = Boolean(
     active &&
       isLocalHost === true &&
@@ -137,7 +135,7 @@ export function HomepageStyleExplorer({
   };
 
   const moveToTab = (index: number) => {
-    const option = options[index];
+    const option = visibleOptions[index];
     if (!option) return;
     activatePreview(option.url);
     window.requestAnimationFrame(() => tabRefs.current[index]?.focus());
@@ -148,11 +146,11 @@ export function HomepageStyleExplorer({
     index: number,
   ) => {
     let nextIndex = index;
-    if (event.key === "ArrowRight") nextIndex = (index + 1) % options.length;
+    if (event.key === "ArrowRight") nextIndex = (index + 1) % visibleOptions.length;
     else if (event.key === "ArrowLeft")
-      nextIndex = (index - 1 + options.length) % options.length;
+      nextIndex = (index - 1 + visibleOptions.length) % visibleOptions.length;
     else if (event.key === "Home") nextIndex = 0;
-    else if (event.key === "End") nextIndex = options.length - 1;
+    else if (event.key === "End") nextIndex = visibleOptions.length - 1;
     else return;
     event.preventDefault();
     moveToTab(nextIndex);
@@ -184,9 +182,26 @@ export function HomepageStyleExplorer({
 
   return (
     <section className={styles.explorer} aria-label="홈페이지 스타일 탐색기">
+      {categories.length > 1 ? (
+        <div className={styles.categories} role="group" aria-label="홈페이지 스타일 묶음">
+          {categories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              className={styles.tab}
+              aria-pressed={category === activeCategory}
+              onClick={() => {
+                const first = options.find((option) => (option.category ?? "new") === category);
+                if (first && category !== activeCategory) activatePreview(first.url);
+              }}
+            >
+              {categoryLabels[category]}
+            </button>
+          ))}
+        </div>
+      ) : null}
       <div className={styles.tabs} role="tablist" aria-label="홈페이지 스타일">
-        {options.map((option, index) => {
-          const item = option as ExplorerStyleOption;
+        {visibleOptions.map((option, index) => {
           const isActive = option.url === active.url;
           return (
             <button
@@ -205,9 +220,6 @@ export function HomepageStyleExplorer({
               onKeyDown={(event) => handleTabKeyDown(event, index)}
             >
               <span>{option.name}</span>
-              {item.category === "new" ? (
-                <small className={styles.newBadge}>신규</small>
-              ) : null}
             </button>
           );
         })}

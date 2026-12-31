@@ -4,8 +4,6 @@ import { Globe } from "lucide-react";
 import { HomepageStyleExplorer } from "@/components/submission/homepage-style-explorer";
 import { HOMEPAGE_STYLE_OPTIONS } from "@/lib/homepage-styles";
 
-const FREE_SAMPLES = HOMEPAGE_STYLE_OPTIONS.filter((style) => !style.paid);
-
 export function SamplesGallery() {
   return (
     <div className="min-h-screen bg-gray-50">
@@ -19,14 +17,14 @@ export function SamplesGallery() {
             홈페이지 제작 샘플
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
-            {FREE_SAMPLES.length}개 스타일을 탭으로 바꿔가며 실제 홈페이지의
+            {HOMEPAGE_STYLE_OPTIONS.length}개 스타일을 탭으로 바꿔가며 실제 홈페이지의
             메뉴와 상세 페이지를 직접 살펴보세요.
           </p>
         </div>
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
-        <HomepageStyleExplorer options={FREE_SAMPLES} />
+        <HomepageStyleExplorer options={HOMEPAGE_STYLE_OPTIONS} />
         <p className="mt-8 text-center text-xs leading-relaxed text-gray-500">
           본 샘플은 스타일 참고용이며, 실제 제작물은 업체별 컬러와 콘텐츠에 맞춰
           제작됩니다.

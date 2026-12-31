@@ -9,9 +9,10 @@ import {
 import { submissionPartialSchema } from "@/lib/schemas/submission.schema";
 import { ZodError } from "zod";
 import { formatPhoneNumber } from "@/lib/utils";
-import { isPaidHomepageStyle } from "@/lib/homepage-styles";
+import { isNewRetiredHomepageStyleSelection, isPaidHomepageStyle, isRetiredHomepageStyle, RETIRED_HOMEPAGE_STYLE_MESSAGE } from "@/lib/homepage-styles";
 import { isD1RuntimeEnabled } from "@/lib/d1/runtime";
 import { callCore } from "@/lib/d1/core-client";
+import { callDataService } from "@/lib/d1/service-client";
 import { notifySubmissionChanges } from "@/lib/notification/submissionNotifications";
 import { dataServiceErrorResponse } from "@/lib/d1/route-errors";
 import { decryptSubmissionSecrets, dropMaskedSecretFields, encryptSubmissionSecrets, maskSubmissionSecretsDeep } from "@/lib/security/submission-secrets";
@@ -128,7 +129,19 @@ export async function POST(request: Request) {
         );
       }
 
-      if (isD1RuntimeEnabled()) {
+      const useD1 = isD1RuntimeEnabled();
+      const requestedStyle = validatedData.홈페이지스타일;
+      if (isRetiredHomepageStyle(requestedStyle)) {
+        const saved = useD1
+          ? await callDataService<{ 홈페이지스타일?: string }>("content-domain/homepage-get", { userId })
+          : await prisma.submission.findUnique({ where: { userId }, select: { 홈페이지스타일: true } });
+        if (isNewRetiredHomepageStyleSelection(requestedStyle, saved?.홈페이지스타일)) {
+          return NextResponse.json({ error: RETIRED_HOMEPAGE_STYLE_MESSAGE }, { status: 400 });
+        }
+        validatedData.홈페이지스타일 = saved?.홈페이지스타일;
+      }
+
+      if (useD1) {
         const storedResult = await callCore<Record<string, unknown>>("submission-save", userId, {
           userId,
           data: validatedData,

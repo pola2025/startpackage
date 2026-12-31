@@ -8,7 +8,7 @@ const options = [
     url: "https://example.com/current",
     previewUrl: "/samples/current/index.html",
     name: "기존 스타일",
-    category: "current",
+    category: "new",
   },
   {
     url: "https://example.com/new",
@@ -51,7 +51,7 @@ describe("HomepageStyleExplorer", () => {
     render(<HomepageStyleExplorer options={options} onSelect={onSelect} />);
     fireEvent.click(screen.getByRole("button", { name: "이 스타일 선택" }));
     expect(onSelect).toHaveBeenCalledTimes(1);
-    expect(onSelect).toHaveBeenCalledWith("https://example.com/new");
+    expect(onSelect).toHaveBeenCalledWith("https://example.com/current");
   });
 
   it("이전 유료 스타일은 탭과 미리보기에서 제외한다", () => {
@@ -59,7 +59,27 @@ describe("HomepageStyleExplorer", () => {
     render(<HomepageStyleExplorer options={options} onSelect={onSelect} />);
     expect(screen.queryByRole("tab", { name: /유료 스타일/ })).toBeNull();
     expect(screen.getAllByRole("tab")).toHaveLength(2);
+    expect(screen.queryByRole("group", { name: "홈페이지 스타일 묶음" })).toBeNull();
     expect(onSelect).not.toHaveBeenCalled();
+  });
+
+  it("두 번째 스타일 묶음이 생기면 묶음 탐색을 표시하고 선택값은 유지한다", () => {
+    const onSelect = vi.fn();
+    render(<HomepageStyleExplorer
+      options={[...options, {
+        url: "https://example.com/interactive",
+        name: "인터랙션 예시",
+        category: "interactive",
+      }]}
+      value="https://example.com/new"
+      onSelect={onSelect}
+    />);
+    fireEvent.click(screen.getByRole("button", { name: "인터랙션 강화형" }));
+    expect(screen.getByRole("tab", { name: "인터랙션 예시" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.queryByRole("tab", { name: "신규 스타일" })).toBeNull();
+    expect(onSelect).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "신규" }));
+    expect(screen.getByRole("tab", { name: "신규 스타일" })).toBeInTheDocument();
   });
 
   it("활성 스타일의 실제 iframe 하나만 렌더링한다", async () => {
@@ -105,10 +125,10 @@ describe("HomepageStyleExplorer", () => {
 
   it("disabled는 선택만 막고 스타일 탐색은 허용한다", () => {
     const onSelect = vi.fn();
-    render(<HomepageStyleExplorer options={options} onSelect={onSelect} disabled />);
-    expect(screen.getByRole("button", { name: "이 스타일 선택" })).toBeDisabled();
+    render(<HomepageStyleExplorer options={options} value="https://example.com/new" onSelect={onSelect} disabled />);
     fireEvent.click(screen.getByRole("tab", { name: "기존 스타일" }));
     expect(screen.getByRole("tab", { name: "기존 스타일" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("button", { name: "이 스타일 선택" })).toBeDisabled();
     expect(onSelect).not.toHaveBeenCalled();
   });
 
@@ -156,11 +176,11 @@ describe("HomepageStyleExplorer", () => {
     render(
       <HomepageStyleExplorer
         options={options}
-        value="https://retired.example.com"
+        value="https://example.com/retired"
         onSelect={onSelect}
       />,
     );
-    expect(screen.getByRole("tab", { name: /신규 스타일/ })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "기존 스타일" })).toHaveAttribute("aria-selected", "true");
     expect(onSelect).not.toHaveBeenCalled();
   });
 

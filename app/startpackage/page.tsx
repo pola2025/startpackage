@@ -1,5 +1,7 @@
 "use client";
 
+import { HOMEPAGE_STYLE_OPTIONS } from "@/lib/homepage-styles";
+
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { ImageModal } from "@/components/ui/image-modal";
@@ -606,29 +608,13 @@ export default function StartPackagePage() {
               홈페이지 스타일
             </h2>
             <p className="text-xs md:text-lg text-gray-600">
-              6가지 스타일 중 선호하는 디자인을 선택하세요
+              {HOMEPAGE_STYLE_OPTIONS.length}가지 스타일 중 선호하는 디자인을 선택하세요
             </p>
           </div>
 
           {/* 모바일: 네비게이션 버튼 + 단일 카드 / 데스크탑: 그리드 */}
           {(() => {
-            const styles = [
-              { url: "https://www.jnipartners.co.kr", name: "스타일 1" },
-              { url: "https://bizcoaching.co.kr/", name: "스타일 2" },
-              { url: "https://startpackage-demo-style3.vercel.app/", name: "스타일 3" },
-              { url: "https://biznuri.co.kr/", name: "스타일 4" },
-              { url: "https://www.wiztion.com/", name: "스타일 5" },
-              { url: "https://brpartners.kr/", name: "스타일 6" },
-              { url: "https://startpackagedemo.vercel.app/", name: "스타일 7" },
-              {
-                url: "https://hopebizgroup.com/",
-                name: "스타일 8",
-              },
-              {
-                url: "https://gopartners.cc/",
-                name: "스타일 9",
-              },
-            ];
+            const styles = HOMEPAGE_STYLE_OPTIONS;
             return (
               <>
                 {/* 모바일 네비게이션 버튼 */}
@@ -658,7 +644,7 @@ export default function StartPackagePage() {
                       }}
                     >
                       <iframe
-                        src={styles[activeStyle].url}
+                        src={styles[activeStyle].previewUrl ?? styles[activeStyle].url}
                         className="w-full h-full origin-top-left pointer-events-none"
                         style={{
                           width: "300%",
@@ -676,7 +662,7 @@ export default function StartPackagePage() {
                         {styles[activeStyle].name}
                       </p>
                       <a
-                        href={styles[activeStyle].url}
+                        href={styles[activeStyle].previewUrl ?? styles[activeStyle].url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="bg-navy-900 text-white px-3 py-1.5 rounded-lg text-sm font-medium flex items-center gap-1.5 hover:bg-navy-800 transition-colors"
@@ -702,7 +688,7 @@ export default function StartPackagePage() {
                         }}
                       >
                         <iframe
-                          src={style.url}
+                          src={style.previewUrl ?? style.url}
                           className="w-full h-full origin-top-left pointer-events-none"
                           style={{
                             width: "300%",
@@ -720,7 +706,7 @@ export default function StartPackagePage() {
                           {style.name}
                         </p>
                         <a
-                          href={style.url}
+                          href={style.previewUrl ?? style.url}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="bg-navy-900 text-white px-3 py-1.5 rounded-lg text-sm font-medium flex items-center gap-1.5 hover:bg-navy-800 transition-colors"

@@ -5,7 +5,7 @@ export type HomepageStyleOption = {
   previewUrl?: string;
   description?: string;
   pageCount?: number;
-  category?: "current" | "new";
+  category?: "current" | "new" | "interactive";
   localSnapshotFallback?: boolean;
   previewImage?: string;
   previewImageMobile?: string;
@@ -14,16 +14,16 @@ export type HomepageStyleOption = {
 export const RETIRED_HOMEPAGE_STYLES = [
   { url: "https://www.jnipartners.co.kr", name: "스타일 1" },
   { url: "https://bizcoaching.co.kr/", name: "스타일 2" },
+  { url: "https://startpackage-demo-style3.vercel.app/", name: "스타일 3" },
   { url: "https://biznuri.co.kr/", name: "스타일 4" },
   { url: "https://www.wiztion.com/", name: "스타일 5" },
+  { url: "https://brpartners.kr/", name: "스타일 6" },
+  { url: "https://startpackagedemo.vercel.app/", name: "스타일 7" },
+  { url: "https://hopebizgroup.com/", name: "스타일 8" },
+  { url: "https://gopartners.cc/", name: "스타일 9" },
 ] as const;
 
 export const HOMEPAGE_STYLE_OPTIONS: HomepageStyleOption[] = [
-  { url: "https://startpackage-demo-style3.vercel.app/", name: "스타일 3", category: "current", localSnapshotFallback: true, previewImage: "/samples/current-style-previews/existing-3-desktop.png", previewImageMobile: "/samples/current-style-previews/existing-3-mobile.png" },
-  { url: "https://brpartners.kr/", name: "스타일 6", category: "current", localSnapshotFallback: true, previewImage: "/samples/current-style-previews/existing-6-desktop.png", previewImageMobile: "/samples/current-style-previews/existing-6-mobile.png" },
-  { url: "https://startpackagedemo.vercel.app/", name: "스타일 7", category: "current" },
-  { url: "https://hopebizgroup.com/", name: "스타일 8", category: "current", localSnapshotFallback: true, previewImage: "/samples/current-style-previews/existing-8-desktop.png", previewImageMobile: "/samples/current-style-previews/existing-8-mobile.png" },
-  { url: "https://gopartners.cc/", name: "스타일 9", category: "current", localSnapshotFallback: true, previewImage: "/samples/current-style-previews/existing-9-desktop.png", previewImageMobile: "/samples/current-style-previews/existing-9-mobile.png" },
   {
     url: "https://polaai.co.kr/samples/funding/selection/index.html",
     previewUrl: "/samples/funding/selection/index.html",
@@ -112,10 +112,14 @@ export function isPaidHomepageStyle(url?: string | null) {
 //
 // 목록에서 뺀 URL 도 여기에 남겨야 한다. 지우기만 하면 그 URL 을 고른 기존 제출건이
 // `getHomepageStyleName` 에서 null 이 되어 어드민에 스타일 이름이 사라진다.
-const LEGACY_HOMEPAGE_STYLE_NAMES: Record<string, string> = {
+const PAID_HOMEPAGE_STYLE_NAMES: Record<string, string> = {
   "https://jsbizfunding.kr/": "유료옵션 1",
   "https://startpackage-demo4.vercel.app/": "유료옵션 2",
   "https://richway-biz.com/": "유료옵션 3",
+  "https://startpackagedemo5.vercel.app/": "유료옵션 3",
+};
+
+const RETIRED_HOMEPAGE_STYLE_NAMES: Record<string, string> = {
   ...Object.fromEntries(RETIRED_HOMEPAGE_STYLES.map((style) => [style.url, style.name])),
   "https://startpackage-demo2.vercel.app/": "스타일 8",
   "https://startpackage-demo3.vercel.app/": "스타일 9",
@@ -128,9 +132,26 @@ const LEGACY_HOMEPAGE_STYLE_NAMES: Record<string, string> = {
   "https://ksupport-center.imweb.me/": "스타일 4",
   "https://fpbiz.imweb.me/": "스타일 6",
   "https://www.k-eai.kr/index.html": "스타일 6",
-  // 유료옵션 3 이력 — startpackagedemo5 → richway-biz.com
-  "https://startpackagedemo5.vercel.app/": "유료옵션 3",
 };
+
+export function isRetiredHomepageStyle(url?: string | null) {
+  const normalizedUrl = normalizeHomepageStyleUrl(url);
+  return Object.keys(RETIRED_HOMEPAGE_STYLE_NAMES).some(
+    (retiredUrl) => normalizeHomepageStyleUrl(retiredUrl) === normalizedUrl,
+  );
+}
+
+export const RETIRED_HOMEPAGE_STYLE_MESSAGE =
+  "현재 선택할 수 없는 스타일입니다. 목록에서 다시 선택해 주세요.";
+
+export function isNewRetiredHomepageStyleSelection(
+  requested?: string | null,
+  saved?: unknown,
+) {
+  return isRetiredHomepageStyle(requested) &&
+    normalizeHomepageStyleUrl(requested) !==
+      normalizeHomepageStyleUrl(typeof saved === "string" ? saved : null);
+}
 
 export function getPreviousHomepageStyleName(url?: string | null) {
   if (!isPaidHomepageStyle(url)) return null;
@@ -141,14 +162,17 @@ export function getHomepageStyleName(url?: string | null) {
   const normalizedUrl = normalizeHomepageStyleUrl(url);
 
   const labelIndex = PAID_HOMEPAGE_STYLE_LABELS.indexOf(normalizeHomepageStyleLabel(url));
-  if (labelIndex >= 0) return LEGACY_HOMEPAGE_STYLE_NAMES[PAID_HOMEPAGE_STYLE_URLS[labelIndex]];
+  if (labelIndex >= 0) return PAID_HOMEPAGE_STYLE_NAMES[PAID_HOMEPAGE_STYLE_URLS[labelIndex]];
 
   const matched = HOMEPAGE_STYLE_OPTIONS.find(
     (style) => normalizeHomepageStyleUrl(style.url) === normalizedUrl,
   )?.name;
   if (matched) return matched;
 
-  const legacy = Object.entries(LEGACY_HOMEPAGE_STYLE_NAMES).find(
+  const legacy = Object.entries({
+    ...PAID_HOMEPAGE_STYLE_NAMES,
+    ...RETIRED_HOMEPAGE_STYLE_NAMES,
+  }).find(
     ([legacyUrl]) => normalizeHomepageStyleUrl(legacyUrl) === normalizedUrl,
   )?.[1];
 

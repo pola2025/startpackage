@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HOMEPAGE_STYLE_OPTIONS, RETIRED_HOMEPAGE_STYLES, getHomepageStyleName, getPreviousHomepageStyleName, isPaidHomepageStyle } from '../homepage-styles';
+import { HOMEPAGE_STYLE_OPTIONS, RETIRED_HOMEPAGE_STYLES, getHomepageStyleName, getPreviousHomepageStyleName, isNewRetiredHomepageStyleSelection, isPaidHomepageStyle } from '../homepage-styles';
 
 describe('homepage replacement catalog', () => {
   it('excludes retired choices and keeps their historical labels', () => {
@@ -7,12 +7,15 @@ describe('homepage replacement catalog', () => {
       expect(HOMEPAGE_STYLE_OPTIONS.some(option => option.url === retired.url)).toBe(false);
       expect(getHomepageStyleName(retired.url + '/')).toBe(retired.name);
     }
-    expect(RETIRED_HOMEPAGE_STYLES.map(option => option.name)).toEqual(['스타일 1', '스타일 2', '스타일 4', '스타일 5']);
+    expect(RETIRED_HOMEPAGE_STYLES.map(option => option.name)).toEqual([
+      '스타일 1', '스타일 2', '스타일 3', '스타일 4', '스타일 5',
+      '스타일 6', '스타일 7', '스타일 8', '스타일 9',
+    ]);
   });
-  it('offers only five retained and five new basic styles', () => {
-    expect(HOMEPAGE_STYLE_OPTIONS).toHaveLength(10);
-    expect(HOMEPAGE_STYLE_OPTIONS.filter(option => !option.paid)).toHaveLength(10);
-    expect(HOMEPAGE_STYLE_OPTIONS.filter(option => option.category === 'current').map(option => option.name)).toEqual(['스타일 3', '스타일 6', '스타일 7', '스타일 8', '스타일 9']);
+  it('offers only the five new styles with their full names', () => {
+    expect(HOMEPAGE_STYLE_OPTIONS.map(option => option.name)).toEqual([
+      '신규 1 · 선택형', '신규 2 · 대화형', '신규 3 · 제안형', '신규 4 · 비교형', '신규 5 · 브리핑형',
+    ]);
     expect(HOMEPAGE_STYLE_OPTIONS.filter(option => option.category === 'new')).toHaveLength(5);
     expect(HOMEPAGE_STYLE_OPTIONS.filter(option => option.paid)).toHaveLength(0);
     expect(new Set(HOMEPAGE_STYLE_OPTIONS.map(option => option.url)).size).toBe(HOMEPAGE_STYLE_OPTIONS.length);
@@ -20,6 +23,14 @@ describe('homepage replacement catalog', () => {
       expect(getHomepageStyleName(option.url)).toBe(option.name);
       expect(isPaidHomepageStyle(option.url)).toBe(false);
     }
+  });
+  it('blocks retired URLs as new selections while accepting the same saved URL', () => {
+    for (const { url } of RETIRED_HOMEPAGE_STYLES) {
+      expect(isNewRetiredHomepageStyleSelection(url)).toBe(true);
+      expect(isNewRetiredHomepageStyleSelection(url, url + '?history=1')).toBe(false);
+    }
+    expect(isNewRetiredHomepageStyleSelection('https://jmbiz.imweb.me/', 'https://brpartners.kr/')).toBe(true);
+    expect(isNewRetiredHomepageStyleSelection(HOMEPAGE_STYLE_OPTIONS[0].url)).toBe(false);
   });
   it('keeps pre-existing demo and excluded paid URL compatibility', () => {
     expect(getHomepageStyleName('https://jmbiz.imweb.me/')).toBe('스타일 3');
