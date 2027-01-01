@@ -8,15 +8,17 @@ describe('homepage replacement catalog', () => {
       expect(getHomepageStyleName(retired.url + '/')).toBe(retired.name);
     }
     expect(RETIRED_HOMEPAGE_STYLES.map(option => option.name)).toEqual([
-      '스타일 1', '스타일 2', '스타일 3', '스타일 4', '스타일 5',
-      '스타일 6', '스타일 7', '스타일 8', '스타일 9',
+      '이전 스타일 1', '이전 스타일 2', '이전 스타일 3', '이전 스타일 4', '이전 스타일 5',
+      '이전 스타일 6', '이전 스타일 7', '이전 스타일 8', '이전 스타일 9',
     ]);
   });
-  it('offers only the five new styles with their full names', () => {
+  it('numbers the ten selectable styles in one sequence', () => {
     expect(HOMEPAGE_STYLE_OPTIONS.map(option => option.name)).toEqual([
-      '신규 1 · 선택형', '신규 2 · 대화형', '신규 3 · 제안형', '신규 4 · 비교형', '신규 5 · 브리핑형',
+      '스타일 1 · 선택형', '스타일 2 · 대화형', '스타일 3 · 제안형', '스타일 4 · 비교형', '스타일 5 · 브리핑형',
+      '스타일 6 · 계획서형', '스타일 7 · 큰글자형', '스타일 8 · 분석형', '스타일 9 · 거리형', '스타일 10 · 일정형',
     ]);
     expect(HOMEPAGE_STYLE_OPTIONS.filter(option => option.category === 'new')).toHaveLength(5);
+    expect(HOMEPAGE_STYLE_OPTIONS.filter(option => option.category === 'interactive')).toHaveLength(5);
     expect(HOMEPAGE_STYLE_OPTIONS.filter(option => option.paid)).toHaveLength(0);
     expect(new Set(HOMEPAGE_STYLE_OPTIONS.map(option => option.url)).size).toBe(HOMEPAGE_STYLE_OPTIONS.length);
     for (const option of HOMEPAGE_STYLE_OPTIONS) {
@@ -33,8 +35,8 @@ describe('homepage replacement catalog', () => {
     expect(isNewRetiredHomepageStyleSelection(HOMEPAGE_STYLE_OPTIONS[0].url)).toBe(false);
   });
   it('keeps pre-existing demo and excluded paid URL compatibility', () => {
-    expect(getHomepageStyleName('https://jmbiz.imweb.me/')).toBe('스타일 3');
-    expect(getHomepageStyleName('https://startpackage-demo2.vercel.app/')).toBe('스타일 8');
+    expect(getHomepageStyleName('https://jmbiz.imweb.me/')).toBe('이전 스타일 3');
+    expect(getHomepageStyleName('https://startpackage-demo2.vercel.app/')).toBe('이전 스타일 8');
     expect(getHomepageStyleName('https://jsbizfunding.kr/')).toBe('유료옵션 1');
     expect(getHomepageStyleName('https://startpackage-demo4.vercel.app/')).toBe('유료옵션 2');
     expect(getHomepageStyleName('https://richway-biz.com/')).toBe('유료옵션 3');

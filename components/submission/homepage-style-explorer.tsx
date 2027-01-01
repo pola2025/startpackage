@@ -16,7 +16,7 @@ type FrameStatus = "loading" | "responded" | "failed";
 type StyleCategory = NonNullable<HomepageStyleOption["category"]>;
 const categoryLabels: Record<StyleCategory, string> = {
   current: "기존",
-  new: "신규",
+  new: "안내형",
   interactive: "인터랙션 강화형",
 };
 

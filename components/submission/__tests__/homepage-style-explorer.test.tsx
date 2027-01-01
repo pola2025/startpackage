@@ -78,7 +78,7 @@ describe("HomepageStyleExplorer", () => {
     expect(screen.getByRole("tab", { name: "인터랙션 예시" })).toHaveAttribute("aria-selected", "true");
     expect(screen.queryByRole("tab", { name: "신규 스타일" })).toBeNull();
     expect(onSelect).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: "신규" }));
+    fireEvent.click(screen.getByRole("button", { name: "안내형" }));
     expect(screen.getByRole("tab", { name: "신규 스타일" })).toBeInTheDocument();
   });
 
