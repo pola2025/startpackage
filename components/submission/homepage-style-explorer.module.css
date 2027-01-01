@@ -32,6 +32,7 @@
   font-size: 13px;
   font-weight: 700;
   line-height: 1.35;
+  word-break: keep-all;
   text-align: center;
   transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }
@@ -49,7 +50,7 @@
 .summary { min-width: 0; }
 .titleLine { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
 .titleLine h3 { margin: 0; color: var(--explorer-navy); font-size: 17px; line-height: 1.4; letter-spacing: -.02em; }
-.summary p { max-width: 62ch; margin: 4px 0 0; color: var(--explorer-muted); font-size: 12px; line-height: 1.6; }
+.summary p { word-break: keep-all; max-width: 62ch; margin: 4px 0 0; color: var(--explorer-muted); font-size: 12px; line-height: 1.6; }
 
 .tools { flex: none; display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
 .viewportSwitch { display: inline-flex; padding: 3px; border: 1px solid var(--explorer-line); border-radius: 8px; background: #f4f7f9; }

@@ -624,7 +624,7 @@ export default function StartPackagePage() {
                       <button
                         key={style.name}
                         onClick={() => setActiveStyle(index)}
-                        className={`py-2 px-3 rounded-lg text-sm font-medium transition-all ${
+                        className={`break-keep py-2 px-3 rounded-lg text-sm font-medium transition-all ${
                           activeStyle === index
                             ? "bg-[#16255e] text-white"
                             : "bg-gray-100 text-gray-600 hover:bg-gray-200"
@@ -689,6 +689,7 @@ export default function StartPackagePage() {
                       >
                         <iframe
                           src={style.previewUrl ?? style.url}
+                          loading="lazy"
                           className="w-full h-full origin-top-left pointer-events-none"
                           style={{
                             width: "300%",
